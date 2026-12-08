@@ -1,0 +1,18 @@
+# TEIKEI – offen
+
+Fassung 1.0 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude)
+
+Öffentliche Ablage der TEIKEI Intelligence. Jeder Chat, jedes Konto und der TEIKEI Konnektor kann hier lesen – ohne Anmeldung und ohne Verbindung.
+
+## Was hier liegt
+
+- [regeln-dynamisch.md](regeln-dynamisch.md) – «Regeln der TEIKEI Intelligence – dynamisch». Jeder Chat liest sie vor seiner ersten Antwort ganz. Zum Lesen ohne Anmeldung: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md
+- [konnektor/](konnektor/) – was der manuelle TEIKEI Konnektor braucht.
+
+## Was hier nie liegt
+
+Keine Mailadressen, keine Schlüssel oder Zugangsdaten, keine Preise, keine Verträge, keine Personennamen ohne Zustimmung. Vor jedem Speichern wird das geprüft.
+
+## Gleicher Wortlaut an anderen Orten
+
+Die Regelseite liegt gleich lautend auch in der Ablage (Dropbox), im Repository teikei-intelligence und im Wiki. Wer sie ändert, führt alle Orte im selben Zug nach.
