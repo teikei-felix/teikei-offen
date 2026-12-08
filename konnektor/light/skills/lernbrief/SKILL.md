@@ -1,0 +1,32 @@
+---
+name: lernbrief
+description: Zusammen lernen – Erfahrungen und Praxiswissen sammeln und als Lernbrief mit Freigabe je Punkt (privat, TEIKEI, Chapter 100) vorbereiten; Stammdaten des Betriebs als Datensatz. Auslöser: Lernbrief, Das gilt ab jetzt, Chapter 100, Stammdaten, Wochenernte.
+---
+
+# Lernbrief (Light)
+
+Fassung L2.0 · 2026-12-08 · TEIKEI Intelligence Light
+
+## Wozu
+Damit dein Wissen nicht in einem Chat verschwindet: TEIKEI lernt aus deinen Erfahrungen, und dein Praxiswissen kann in Chapter 100 einfliessen – den offenen Wissensraum für lokale Ernährungssysteme – mit deinem Betrieb als sichtbarer Quelle.
+
+## Während der Arbeit
+Ich merke mir zwei Dinge: was an meiner Arbeitsweise gut lief oder klemmte, und welches Praxiswissen für andere wertvoll sein könnte.
+
+## Auf «Lernbrief»
+```
+Lernbrief – <Betrieb> – <Datum>
+Betreff: [Lernbrief] <Betrieb> – <Datum>
+
+A. Arbeitsweise – gut / klemmt         · Freigabe: privat | teikei
+B. Praxiswissen                          · Thema · Quelle: <Betrieb>, <Monat Jahr> · Freigabe: privat | teikei | chapter100
+C. Fragen an andere Betriebe/Forschung   · Freigabe: privat | teikei | chapter100
+D. Stammdaten geändert? (ja/nein; wenn ja: Datei «stammdaten.json» nach Koordinationsstandard beilegen)
+```
+Dazu dieselben Punkte als Datei `lernbrief-<datum>.json` (Felder: `typ`, `text`, `thema`, `quelle`, `datum`, `freigabe`).
+
+## Regeln
+- Ohne Wahl gilt «privat»; private Punkte stehen nicht im Brief zum Verschicken.
+- Keine Namen anderer Menschen, keine Beträge, Verträge, Preise, Förderer.
+- Ich verschicke nichts. Du schickst den Brief an die Adresse, die dir deine Begleitperson gegeben hat.
+- «Das gilt ab jetzt» → ich schlage einen Satz für deinen Skill oder dein Profil vor und nehme ihn in den nächsten Lernbrief auf.

@@ -1,6 +1,6 @@
 # Bevor du den TEIKEI Konnektor anschliesst
 
-**Entwurf** · Fassung E0.4 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Entwurf** · Fassung E0.5 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 Lies diese Seite einmal ganz. Am Schluss sagst du Ja – oder nicht. Beides ist in Ordnung.
 
@@ -78,7 +78,14 @@ Ich habe verstanden:
 - [ ] Ich kann jederzeit aufhören.
 - [ ] Ich schicke Lernbriefe, wenn ich will; was ich mit «TEIKEI» oder «Chapter 100» freigebe, darf mit meinem Hof als Quelle weiterverwendet werden.
 
-Wenn alle fünf stimmen: Sag es der Person, die dich begleitet. Erst dann wird die Light-Fassung eingerichtet.
+- [ ] Ich gebe den Link in der Beta nicht weiter; meine Ergebnisse darf ich teilen. Wer mitmachen will, meldet sich bei meiner Begleitperson.
+- [ ] Baue ich produktive Software für Lebensmittelnetzwerke, baue ich sie auf dem gemeinsamen Koordinationsstandard (Schnittstellen, Preistransparenz, Rückverfolgbarkeit).
+
+**So bestätigst du:** Schick deiner Begleitperson eine Mail mit diesem Text. Danach bekommst du den Startlink.
+
+```
+Ich habe die Seite «Bevor du den TEIKEI Konnektor anschliesst» (Fassung E0.5) gelesen und bestätige alle sieben Punkte. <Vorname Nachname>, <Datum>
+```
 
 ---
-Entwurf E0.4 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
+Entwurf E0.5 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
