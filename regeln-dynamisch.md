@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.3** vom 2026-12-08 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.4** vom 2026-12-08 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -29,7 +29,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 ## B. So wird gearbeitet
 
-11. **Erste Antwort jedes Chats:** Kennung und Chatname nach festem Schema vergeben, Kartenordner in der Ablage anlegen (oder den bestehenden zur Kennung nehmen). Nur ausserhalb von Projekten zusätzlich ein Abend-Wecker (21:00). (5b, 8c)
+11. **Erste Antwort jedes Chats:** Kennung und Chatname nach festem Schema vergeben, Kartenordner in der Ablage anlegen (oder den bestehenden zur Kennung nehmen). Nur ausserhalb von Projekten zusätzlich ein Abend-Wecker (21:00). Jeder Verweis auf einen Chat – im Chat, auf Karten, in Übergaben, Weckern und Registern – nennt immer Konto, Chatname, Kennung und Link; fehlt das Konto, gilt der Verweis als unvollständig. (5b, 8c)
 12. **Der Stand steht auf der Arbeitskarte**, nicht im Kopf der KI: Ziel, Stand, nächster Schritt, Entscheide – nach jedem Schritt nachführen. (Kern B)
 13. **Checkliste zur Situation** vor der Arbeit aus dem Wiki laden: [Checklisten je Situation](/de/intern/teikei-organisation/operations/handbuecher/ki-handbuch/teikei-intelligence/checklisten).
 14. **Sprachmodus:** Fragen zu Stand, Ablage, Regeln oder Anweisungen nie aus dem Gedächtnis beantworten; zuerst «Gib mir einen Moment, ich sehe nach», dann mit Fundort antworten. Im Sprachgespräch gilt der Baustein «sprachgespraech» (stopp · Pause · weitermachen). (6a)
@@ -57,6 +57,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.4 | 2026-12-08 | Zeile 11: jeder Verweis auf einen Chat nennt Konto, Chatname, Kennung und Link. Grund: Finding Level 2 der Produktverantwortung 08.12.2026 15:04 («in welchem Konto wikigärtner») – Übergabe an den Chat «Wikigärtner Auftrag 2026-12-08» war ohne Konto vermerkt. | Satz in Zeile 11 entfernen. |
 | D1.3 | 2026-12-08 | «Vier Orte»: öffentliches Repository teikei-offen wird zuerst gelesen; passt zu Kern 2.3 (eingesetzt, Meldung 14:47). Wunsch der Produktverantwortung 13:44 («damit jeder Chat da drauf zugreifen kann»). | Absatz wie D1.2; Kern 2.3 Punkt 1 der Reihenfolge entfällt. |
 | D1.2 | 2026-12-08 | Neu «Drei Orte, ein Wortlaut»: Spiegel in der Ablage, der zuerst gelesen wird; Zeile 25 führt alle drei Orte nach. Grund: Level-3-Finding 08.12.2026 13:36 – ein Chat konnte weder Repository (gesperrt) noch Wiki lesen, die Ablage aber schon. | Absatz «Drei Orte» und Zusatz in Zeile 25 entfernen; Spiegeldatei in der Ablage archivieren. |
 | D1.1 | 2026-12-08 | Zeile 3: Uhrzeit erst nach gesetzter und geprüfter eigener Erinnerung (Level-3-Finding 08.12.2026 01:38, RK-261208-1, Fehlerbuch Nr. 30). | Zeile 3 wie D1.0 |
