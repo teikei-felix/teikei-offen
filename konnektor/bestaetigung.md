@@ -1,6 +1,6 @@
 # Bevor du den TEIKEI Konnektor anschliesst
 
-**Beta-Zugang** · Fassung B1.0 vom 2026-12-08 · abgenommen von der Produktverantwortung Agora am 2026-12-08 · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Beta-Zugang** · Fassung B1.1 vom 2026-12-08 · abgenommen von der Produktverantwortung Agora am 2026-12-08 · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 Diese Seite ist der Zugang zur Beta-Version. Sie ist zugleich eine Lernseite: Mit dem, was wir hier gemeinsam lernen, wird der TEIKEI Konnektor fertig gebaut und veröffentlicht. Lies sie einmal ganz. Am Schluss sagst du Ja – oder nicht. Beides ist in Ordnung.
 
@@ -35,7 +35,7 @@ Eine Art, mit KI zu arbeiten – keine Firma und keine Plattform. Vier Sätze tr
 
 Chapter 100 ist ein offener Wissensraum für lokale, lebensfördernde Ernährungssysteme: Höfe, Gemeinschaften, Forschung und Netzwerke verbinden ihr Wissen, und wer beiträgt, bleibt als Quelle sichtbar. Die TEIKEI Intelligence soll diesen Raum mit Leben füllen und durchsuchbar machen – immer mit Quelle und menschlichem Urteil. Mehr: https://wiki.chapter100.org/de/home
 
-Im TEIKEI Wiki entsteht dazu ein Bereich «Chapter 100» mit Bild und Animation, gleich neben dem Bereich «TEIKEI Konnektor» (noch nicht gebaut; der Link folgt hier).
+Im TEIKEI Wiki erklärt eine Seite mit Bild zum Antippen, wie eine Erfahrung vom Hof ins Regal kommt – gleich neben dem TEIKEI Konnektor: https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/chapter-100
 
 ## 5. Vom Beta-Zugang zum Konnektor
 
