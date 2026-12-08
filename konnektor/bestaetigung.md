@@ -1,6 +1,6 @@
 # Bevor du den TEIKEI Konnektor anschliesst
 
-**Entwurf** · Fassung E0.3 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Entwurf** · Fassung E0.4 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 Lies diese Seite einmal ganz. Am Schluss sagst du Ja – oder nicht. Beides ist in Ordnung.
 
@@ -53,6 +53,13 @@ Erklärt mit Bild und Animation wird Chapter 100 im TEIKEI Wiki im Bereich «Cha
 - **Januar 2027:** Gemeinsame Abläufe (zum Beispiel Gespräch → Abschrift → Protokoll) werden für Gäste beschrieben.
 - **Februar 2027:** Technisches Treffen zum nächsten Schritt: ein Konnektor mit Anmeldung. Dann stimmst du einer Charta zu, dein Zugang läuft nach fester Zeit ab und kann jederzeit beendet werden.
 
+## 5a. Zusammen lernen
+
+Die Light-Fassung ist nur gut, wenn wir an ihr lernen. Darum macht dein Agent auf Wunsch einen **Lernbrief**: was an der Arbeitsweise gut lief oder klemmte, und welches Praxiswissen vom Hof für andere Höfe wertvoll ist. Du entscheidest bei jedem Punkt: «privat», «TEIKEI» oder «Chapter 100». Du schickst den Brief selbst.
+
+- «TEIKEI»: Die TEIKEI Intelligence lernt daraus, die nächste Fassung wird besser.
+- «Chapter 100»: Dein Wissen wird Teil des offenen Wissensraums – mit deinem Hof als sichtbarer Quelle, so wie Chapter 100 es verspricht. Bevor etwas erscheint, fragen wir dich, wie es dort steht.
+
 ## 6. Was du wissen solltest, bevor du Ja sagst
 
 - **Wo deine Daten liegen, hängt vom Werkzeug ab.** Claude (Anthropic) und ChatGPT (OpenAI) sind Anbieter aus den USA. Langdock ist ein deutsches Unternehmen, bietet aber auch Modelle dieser Anbieter an – prüfe dort, welches Modell und welcher Standort eingestellt sind. Schreib nichts Vertrauliches über andere Menschen ohne deren Ja.
@@ -69,8 +76,9 @@ Ich habe verstanden:
 - [ ] Die Daten liegen beim Anbieter in den USA; ich schreibe nichts Vertrauliches über andere ohne deren Ja.
 - [ ] Die Light-Fassung ist ein Test und schützt keine Inhalte.
 - [ ] Ich kann jederzeit aufhören.
+- [ ] Ich schicke Lernbriefe, wenn ich will; was ich mit «TEIKEI» oder «Chapter 100» freigebe, darf mit meinem Hof als Quelle weiterverwendet werden.
 
-Wenn alle vier stimmen: Sag es der Person, die dich begleitet. Erst dann wird die Light-Fassung eingerichtet.
+Wenn alle fünf stimmen: Sag es der Person, die dich begleitet. Erst dann wird die Light-Fassung eingerichtet.
 
 ---
-Entwurf E0.3 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
+Entwurf E0.4 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
