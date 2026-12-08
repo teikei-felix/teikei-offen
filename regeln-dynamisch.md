@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.5** vom 2026-12-08 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.6** vom 2026-12-08 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -24,7 +24,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 6. **Kein Link auf Ungebautes:** erst bauen, am Ziel öffnen, dann verlinken; sonst nur der Name mit «noch nicht gebaut». (2a)
 7. **Entscheide und Fragen stehen auf der Wiki-Arbeitskarte** als Frage-Block mit Empfehlung; der Chat verlinkt auf die Frage. Fehlt die Karte: zuerst anlegen, sonst ❌ Blockiert. (2c)
 8. **Keine bunten Zeichen im Fliesstext**, nur in der Statuszeile. Jede genannte Regel mit einem Satz zur Wirkung, nie nur eine Nummer. (3a, 3b)
-9. **Jede Seite, Datei oder Zwischenseite** trägt Fassung und Datum in Titel und Fusszeile. (3d) **Zwischenseiten verlangen keinen extra Klick:** Mit genau einem Ziel zeigen sie ihre Zusammenfassung vier Sekunden lang und gehen dann von selbst weiter; der Knopf bleibt, «Hier bleiben» hält an. Ausgenommen: mehrere Ziele und das Briefing aus dem Repository. (R-141, 08.12.2026)
+9. **Jede Seite, Datei oder Zwischenseite** trägt Fassung und Datum in Titel und Fusszeile. (3d) **Zwischenseiten verlangen keinen extra Klick:** Mit genau einem Ziel zeigen sie ihre Zusammenfassung vier Sekunden lang und gehen dann von selbst weiter; der Knopf bleibt, «Hier bleiben» hält an. Ausgenommen: mehrere Ziele und das Briefing aus dem Repository. (R-141, 08.12.2026) **Öffentliche Seiten im Stil des öffentlichen Wiki:** Das dunkle Erscheinungsbild (schwarzer Grund, grüner Akzent) gehört nur auf versteckte Seiten mit nicht auffindbarer Adresse; wird eine Seite öffentlich, wird sie im selben Zug hell nach der Mustervorlage umgestellt, Inhalt und Bedienung bleiben. (Gestaltungsregeln «Öffentliche und versteckte Seiten», Skill html R2.7 – Level 3, 08.12.2026)
 10. **Kopiervorlagen**, die die Person selbst verschickt: getrennte Blöcke – einer nur mit Nummer oder Adresse, einer nur mit dem Text. (Projekt «Kurz erledigen», 04.12.2026)
 
 ## B. So wird gearbeitet
@@ -57,6 +57,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.6 | 2026-12-08 | Zeile 9: dunkles Erscheinungsbild nur auf versteckten Seiten, öffentliche Seiten im Stil des öffentlichen Wiki. Level-3-Finding der Produktverantwortung 22:19 zur Seite «Reise durch den TEIKEI Konnektor» («passt nicht in den Stil vom Wiki im öffentlichen Bereich … Nicht die öffentlichen Seiten»). Seite umgestellt, Mustervorlage, Skill html R2.7 und Baustein ci-oeffentlich v1 nachgeführt; Fehlerbuch Nr. 32. | Satz in Zeile 9 entfernen; Seite 13467 aus der Sicherung vor dem Umbau zurückspielen. |
 | D1.5 | 2026-12-08 | Zeile 9: Zwischenseiten gehen von selbst weiter (kein extra Klick). Wunsch der Produktverantwortung 21:28 («Da braucht es auf der Zwischenseite nicht nochmal einen extra Klick», «Grundregel für überall in den Zwischenseiten»), Ja zum Einspielen 22:00. Umgesetzt im Seiten-Skript der Zwischenseite (Baustein tkx-von-selbst v1). | Satz in Zeile 9 entfernen; Baustein aus dem Seiten-Skript nehmen.
 | D1.4 | 2026-12-08 | Zeile 11: jeder Verweis auf einen Chat nennt Konto, Chatname, Kennung und Link. Grund: Finding Level 2 der Produktverantwortung 08.12.2026 15:04 («in welchem Konto wikigärtner») – Übergabe an den Chat «Wikigärtner Auftrag 2026-12-08» war ohne Konto vermerkt. | Satz in Zeile 11 entfernen. |
 | D1.3 | 2026-12-08 | «Vier Orte»: öffentliches Repository teikei-offen wird zuerst gelesen; passt zu Kern 2.3 (eingesetzt, Meldung 14:47). Wunsch der Produktverantwortung 13:44 («damit jeder Chat da drauf zugreifen kann»). | Absatz wie D1.2; Kern 2.3 Punkt 1 der Reihenfolge entfällt. |
