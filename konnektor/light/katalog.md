@@ -1,6 +1,6 @@
 # Katalog der Skills – TEIKEI Intelligence Light
 
-Fassung L2.0 vom 2026-12-08. Deine KI liest diese Seite auf «Wochenernte» und schlägt dir vor, was zu deiner Arbeit passt. Installieren tust du selbst.
+Fassung L2.1 vom 2026-12-08. Deine KI liest diese Seite auf «Wochenernte» und schlägt dir vor, was zu deiner Arbeit passt. Installieren tust du selbst.
 
 | Skill | Fassung | Passt, wenn du … |
 |---|---|---|

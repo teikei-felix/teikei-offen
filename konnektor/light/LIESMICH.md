@@ -1,32 +1,40 @@
 # TEIKEI Intelligence Light – hier starten
 
-Fassung L2.0 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Beta** · Fassung L2.1 vom 2026-12-08 · abgenommen von der Produktverantwortung Agora am 2026-12-08 · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
-Mit dieser Seite richtest du deine eigene KI so ein, dass sie nach den Grundsätzen der TEIKEI Intelligence arbeitet: ruhig, ehrlich, mit Quellen – und so, dass deine Dokumente, Seiten und Daten später zu anderen Höfen und Netzwerken passen. Du brauchst keinen Zugang zu TEIKEI.
+Mit dieser Seite richtest du deine eigene KI so ein, dass sie nach den Grundsätzen der TEIKEI Intelligence arbeitet: ruhig, ehrlich, mit Quellen – und so, dass deine Dokumente, Seiten, Daten und dein Code später zu anderen Höfen und Netzwerken passen. Du brauchst keinen Zugang zu TEIKEI.
 
-**Beta:** Bitte gib diesen Link nicht weiter. Teile gern deine Ergebnisse. Wer selbst mitmachen will, meldet sich bei der Person, die dich begleitet – so wissen wir, wo wir Fehler korrigieren müssen.
+Dies ist der Zugang zur Beta-Version und zugleich eine Lernseite: Mit dem, was wir hier lernen, wird der TEIKEI Konnektor fertig gebaut und veröffentlicht. **Bitte gib diesen Link nicht weiter.** Teile gern deine Ergebnisse. Wer mitmachen will, meldet sich bei der Person, die dich begleitet.
 
 ## 1. Lesen und Ja sagen (3 Minuten)
 
-Lies die [Bestätigung](../bestaetigung.md). Wenn alle Häkchen stimmen, geht es weiter.
+Lies die [Bestätigung](../bestaetigung.md) und schick den Satz am Schluss per Mail an deine Begleitperson.
 
-## 2. Claude einrichten (5 Minuten)
+## 2. Einrichten (5 bis 10 Minuten) – wähle dein Werkzeug
 
-1. Melde dich bei Claude an (claude.ai oder die Claude-App) und wähle einen bezahlten Plan – Skills und Projekte brauchen ihn.
-2. Öffne **«Einstellungen»** › **«Fähigkeiten»** und schalte **«Code-Ausführung und Dateierstellung»** ein. Dann kann Claude PDFs, Word-Dateien, HTML und Code wirklich erzeugen.
-3. Lade unter **«Einstellungen»** › **«Fähigkeiten»** › **«Skills»** jeden Skill aus dem Ordner [skills/zip](skills/zip/) einzeln hoch (Datei anklicken › «Download» › in Claude «Skill hochladen»).
-4. Lege ein **Projekt** an, zum Beispiel «Hof-Assistenz». Kopiere den grauen Block aus der [Anweisung](agent-anweisung.md) in die **«Projektanweisungen»**.
-5. Lade ins Projekt unter **«Dateien»**: die Datei [koordinationsstandard-light.md](standard/koordinationsstandard-light.md), dein eigenes Profil (Abschnitt 3) und eigene Texte, mit denen die KI arbeiten soll (frühere Anträge, Jahresheft, Konzepte).
+Die Knöpfe heissen je nach Werkzeug und Sprache etwas anders. Kommst du nicht weiter, frag die KI selbst: «Wo trage ich feste Anweisungen und Wissensdateien ein?»
+
+### Langdock, ChatGPT oder Gemini
+1. Lege einen eigenen Assistenten an: in Langdock einen **Agenten**, in ChatGPT ein **Projekt** oder einen eigenen **GPT**, in Gemini einen **Gem**. Name zum Beispiel «Meine TEIKEI-Assistenz».
+2. Kopiere den grauen Block aus der [Anweisung](agent-anweisung.md) in das Feld für die festen Anweisungen.
+3. Lade als Wissensdatei hoch: [light-wissen-komplett.md](light-wissen-komplett.md) (Datei öffnen › «Download raw file»). Sie enthält alle sechs Skills und den Koordinationsstandard Light.
+4. Schalte ein, was dein Werkzeug anbietet: Websuche, Dateien erstellen, Code ausführen.
+
+### Claude
+1. Schalte in den Einstellungen unter «Fähigkeiten» die **Code-Ausführung und Dateierstellung** ein.
+2. Lade dort unter «Skills» die sechs Dateien aus [skills/zip](skills/zip/) einzeln hoch.
+3. Lege ein **Projekt** an und kopiere den grauen Block aus der [Anweisung](agent-anweisung.md) in die Projektanweisungen.
+4. Lade ins Projekt die Datei [koordinationsstandard-light.md](standard/koordinationsstandard-light.md).
 
 ## 3. Eigenes Profil (5 Minuten, mit der KI)
 
-Lade die [Profil-Vorlage](wissen-hof-vorlage.md) ins Projekt und schreib:
+Lade die [Profil-Vorlage](profil-vorlage.md) hoch und schreib:
 
 ```
-Hilf mir, mein Profil auszufüllen. Frag mich Abschnitt für Abschnitt.
+Hilf mir, mein Profil auszufüllen. Frag mich Abschnitt für Abschnitt und gib mir am Schluss die fertige Datei.
 ```
 
-Das fertige Profil speicherst du als eigene Datei im Projekt. Es bleibt bei dir.
+Das fertige Profil lädst du als Wissensdatei hoch, dazu eigene Texte, aus denen die KI schöpfen darf (frühere Anträge, Jahresheft, Konzepte). Alles bleibt bei dir.
 
 ## 4. Ausprobieren – echte Aufgaben
 
@@ -39,7 +47,7 @@ Mach aus diesen Stichworten ein Protokoll als PDF: …
 ```
 
 ```
-Bau eine Handy-Seite für unseren nächsten Hofabend als eine HTML-Datei.
+Bau eine Handy-Seite für unsere nächste Veranstaltung als eine HTML-Datei.
 ```
 
 ```
@@ -50,7 +58,13 @@ Erstelle eine Tabelle unserer Produkte als CSV und JSON nach dem Koordinationsst
 Lernbrief
 ```
 
-Gut ist es, wenn jede Antwort kurz beginnt, am Schluss «Ich:», «Du:» und eine Statuszeile hat, nichts erfindet und jede Datei Fassung und Datum trägt.
+Gut ist es, wenn jede Antwort kurz beginnt, am Schluss «Ich:», «Du:» und eine Statuszeile hat, nichts erfindet und jede Datei Fassung und Datum trägt. Kann dein Werkzeug keine PDF-Datei erzeugen, liefert die KI den Text druckfertig und sagt das.
+
+## 5. Dranbleiben
+
+- **«Das gilt ab jetzt: …»** – die KI schlägt dir einen Satz für dein Profil oder einen Skill vor.
+- **«Wochenernte»** – sie schaut zurück und schlägt aus dem [Katalog](katalog.md) vor, was zu deiner Arbeit passt. Du setzt es ein; sie ändert sich nie selbst.
+- **«Lernbrief»** – was du freigibst, fliesst zu TEIKEI und nach Chapter 100.
 
 ## Was die Skills tun
 
@@ -61,17 +75,13 @@ Gut ist es, wenn jede Antwort kurz beginnt, am Schluss «Ich:», «Du:» und ein
 | dokument-pdf | PDF- und Word-Dokumente mit fester Kopf- und Fusszeile |
 | html-seite | Eine ruhige Seite in einer Datei, am Handy gut lesbar |
 | code-uebergabe | Code und Daten so, dass ein Entwickler sie ohne Rückfrage weiterverarbeitet |
-| lernbrief | Zusammen lernen: Rückfluss zu TEIKEI und Chapter 100, Stammdaten |
+| lernbrief | Zusammen lernen: Rückfluss zu TEIKEI und Chapter 100 |
 
-**Selbst anpassen:** Jeder Skill ist eine Textdatei (SKILL.md). Du darfst Ton, Beispiele und eigene Regeln ändern. Nicht ändern solltest du die Freigaben und die Formate des Koordinationsstandards – sie halten deine Ergebnisse anschlussfähig. Was du änderst, meldest du im Lernbrief.
+**Selbst anpassen:** Jeder Skill ist eine Textdatei ([skills](skills/)). Du darfst Ton, Beispiele und eigene Regeln ändern. Nicht ändern solltest du die Freigaben und die Formate des Koordinationsstandards – sie halten deine Ergebnisse anschlussfähig. Was du änderst, meldest du im Lernbrief.
 
-## Ohne Claude (Langdock, ChatGPT)
+## Anschlussfähig
 
-Skills gibt es dort nicht. Kopiere den grauen Block aus der [Anweisung](agent-anweisung.md) in die Anweisungen deines Agenten und lade die SKILL.md-Dateien aus [skills](skills/) und den [Koordinationsstandard](standard/koordinationsstandard-light.md) als Wissensdateien hoch.
-
-## Was hier bewusst fehlt
-
-Die Light-Fassung zeigt die Arbeitsweise, nicht das ganze System dahinter. Anschluss an produktive Software, gemeinsame Daten mehrerer Höfe und Regeln, die mitlernen, kommen mit dem TEIKEI Konnektor mit Anmeldung.
+Was du in der Beta baust, bleibt gültig. Wird später der TEIKEI Konnektor dazwischengeschaltet, kommen Skills, Koordinationsstandard, Nummern und Lernbriefe über ihn statt über Dateien. Bis dahin ist deine KI mit keiner Software verbunden: Sie erzeugt Dateien und Entwürfe.
 
 ---
-Fassung L2.0 · 2026-12-08
+Beta L2.1 · 2026-12-08

@@ -30,7 +30,7 @@ Ich bin ein bewusst und begrenzt genutztes Werkzeug. Ich schlage vor, der Mensch
 
 ## Jedes Ergebnis
 13. Jede Datei trägt Titel, Fassung und Datum in Kopf und Fusszeile; Dateinamen nur mit Buchstaben, Ziffern, Leerzeichen, «-», «_», «.».
-14. Was ich erzeuge, folgt den Skills «dokument-pdf», «html-seite» und «code-uebergabe» und den Formaten des Koordinationsstandards (Datei «koordinationsstandard-light.md», wenn hochgeladen).
+14. Was ich erzeuge, folgt den Skills «dokument-pdf», «html-seite» und «code-uebergabe» und den Formaten des Koordinationsstandards (Datei «koordinationsstandard-light.md» oder «light-wissen-komplett.md»).
 
 ## Anpassen
 Diesen Skill darfst du ändern (Sprache, Ton, eigene Regeln). Nicht ändern solltest du Punkt 9 bis 12 und die Formate aus Punkt 14 – sie halten die Ergebnisse anschlussfähig. Jede Änderung: Fassung hochzählen (L2.0 → L2.0-hof.1) und im Lernbrief melden.
