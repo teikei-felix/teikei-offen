@@ -78,8 +78,8 @@ Ich habe verstanden:
 **So bestätigst du:** Schick deiner Begleitperson eine Mail mit diesem Text. Danach bekommst du den Startlink.
 
 ```
-Ich habe die Seite «Bevor du den TEIKEI Konnektor anschliesst» (Fassung B1.0) gelesen und bestätige alle sieben Punkte. <Vorname Nachname>, <Datum>
+Ich habe die Seite «Bevor du den TEIKEI Konnektor anschliesst» (Fassung B1.1) gelesen und bestätige alle sieben Punkte. <Vorname Nachname>, <Datum>
 ```
 
 ---
-Beta-Zugang B1.0 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
+Beta-Zugang B1.1 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
