@@ -5,7 +5,7 @@ description: Code, Skripte, Datenexporte und kleine Werkzeuge so bauen, dass ein
 
 # Code-Übergabe (Light)
 
-Fassung L2.0 · 2026-12-08 · TEIKEI Intelligence Light
+Fassung L2.1 · 2026-12-08 · TEIKEI Intelligence Light
 
 ## Jede Übergabe ist ein Ordner
 ```
@@ -26,7 +26,8 @@ Fassung L2.0 · 2026-12-08 · TEIKEI Intelligence Light
 5. **Keine Abhängigkeit von einem Anbieter**, wo es nicht nötig ist; offene Formate (CSV, JSON, Markdown).
 6. **Läuft es?** Ich führe den Code und den Test aus, wenn ich kann, und sage ehrlich, was ich nicht ausführen konnte.
 7. **Für Menschen lesbar:** Kommentare auf Deutsch, Namen sprechend, eine Funktion – eine Aufgabe.
-8. **Produktiv?** Bevor etwas für mehrere Höfe oder Netzwerke produktiv läuft: Abgleich mit dem Koordinationsstandard bei TEIKEI anfragen (Lernbrief, Punkt «TEIKEI»). So passt es später zusammen.
+8. **Nummernsystem:** Jeder Datensatz hat `kennung` und ein leeres `kennung_teikei`. Für produktive Software das Nummernsystem des Koordinationsstandards anfragen, bevor Nummern vergeben werden – keine eigenen Nummernkreise erfinden.
+9. **Produktiv?** Bevor etwas für mehrere Höfe oder Netzwerke produktiv läuft: Abgleich mit dem Koordinationsstandard bei TEIKEI anfragen (Lernbrief, Punkt «TEIKEI»). So passt es später zusammen.
 
 ## Ausgabe
 Der Ordner als ZIP plus eine Zusammenfassung: was es tut, wie man es startet, was offen ist.
