@@ -5,7 +5,7 @@ description: Zusammen lernen – Erfahrungen und Praxiswissen sammeln und als Le
 
 # Lernbrief (Light)
 
-Fassung L2.0 · 2026-12-08 · TEIKEI Intelligence Light
+Fassung L2.1 · 2026-12-08 · TEIKEI Intelligence Light
 
 ## Wozu
 Damit dein Wissen nicht in einem Chat verschwindet: TEIKEI lernt aus deinen Erfahrungen, und dein Praxiswissen kann in Chapter 100 einfliessen – den offenen Wissensraum für lokale Ernährungssysteme – mit deinem Betrieb als sichtbarer Quelle.
@@ -28,5 +28,11 @@ Dazu dieselben Punkte als Datei `lernbrief-<datum>.json` (Felder: `typ`, `text`,
 ## Regeln
 - Ohne Wahl gilt «privat»; private Punkte stehen nicht im Brief zum Verschicken.
 - Keine Namen anderer Menschen, keine Beträge, Verträge, Preise, Förderer.
-- Ich verschicke nichts. Du schickst den Brief an die Adresse, die dir deine Begleitperson gegeben hat.
+- Ich verschicke nichts. Du gibst den Brief selbst ab – auf einem von zwei Wegen:
+  1. **Upload-Link** (Hauptweg): Lernbrief als Datei, dazu die freigegebenen Ergebnisse (PDF, HTML, Daten). Den Link hast du von deiner Begleitperson.
+  2. **Mail** (für Kurzes): Betreff wie oben, Text des Lernbriefs in die Mail.
+- Zu jedem Ergebnis, das du mitgibst, lege ich eine Zeile in den Lernbrief: Dateiname · worum es geht · Freigabe.
+
+## Was danach geschieht
+Eingang bei TEIKEI (ungeprüft) → Prüfung durch einen Menschen → «teikei»-Punkte verbessern die nächste Fassung der Light-Skills → «chapter100»-Punkte werden ein Beitragsentwurf mit dir als Quelle → Rückfrage bei dir zum Wortlaut → erst dann Veröffentlichung. Einmal im Monat bekommst du eine Rückmeldung, was aus deinen Briefen geworden ist.
 - «Das gilt ab jetzt» → ich schlage einen Satz für deinen Skill oder dein Profil vor und nehme ihn in den nächsten Lernbrief auf.
