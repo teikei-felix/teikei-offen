@@ -1,22 +1,22 @@
 # Bevor du den TEIKEI Konnektor anschliesst
 
-**Entwurf** · Fassung E0.1 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Entwurf** · Fassung E0.2 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 Lies diese Seite einmal ganz. Am Schluss sagst du Ja – oder nicht. Beides ist in Ordnung.
 
 ## 1. Was der TEIKEI Konnektor ist
 
-Deine eigene KI (dein Konto, dein Plan, deine Daten) liest vor jeder Antwort die öffentlichen Regeln der TEIKEI Intelligence und arbeitet nach denselben Grundsätzen wie die KI bei TEIKEI.
+Deine eigene KI (dein Konto, dein Plan, deine Daten) arbeitet nach denselben Grundsätzen wie die KI bei TEIKEI.
 
-Heute ist das die **manuelle** Fassung:
+Heute ist das die **Light-Fassung** (Ordner [light](light/LIESMICH.md)): eine feste Anweisung und zwei Wissensdateien, die du in Langdock, Claude oder ChatGPT einsetzt.
 
-- Deine KI liest nur, was hier öffentlich liegt. Mehr nicht.
+- Deine KI bekommt nur, was in diesen Dateien steht. Mehr nicht.
 - TEIKEI sieht nichts aus deinem Konto. Du siehst nichts aus den TEIKEI-Konten.
 - Austausch gibt es nur, wenn du ihn willst: eine Datei, die du selbst hochlädst, oder eine Mail, die du selbst schickst.
 
 ## 2. Wie du ihn benutzt
 
-1. Öffne einen neuen Chat in Claude.
+1. Öffne deinen Agenten «Hof-Assistenz» (in Langdock) oder einen neuen Chat.
 2. Schreib, was du brauchst – so, wie du es einem Menschen sagen würdest.
 3. Deine KI antwortet kurz, sagt am Schluss, was für dich offen ist, und setzt eine Statuszeile.
 4. Passt dir etwas nicht, sag es ihr. Sie merkt es sich im Gespräch.
@@ -55,11 +55,11 @@ Die TEIKEI Intelligence ist eine der Kräfte, die diesen Wissensraum später mit
 
 ## 6. Was du wissen solltest, bevor du Ja sagst
 
-- **Die KI läuft bei einem Anbieter in den USA** (Claude bei Anthropic, ChatGPT bei OpenAI). Was du eintippst, liegt dort. Schreib nichts Vertrauliches über andere Menschen ohne deren Ja.
-- **Die manuelle Fassung schützt nichts.** Alles, was deine KI hier liest, ist für alle lesbar. Deshalb liegt hier nichts Geheimes – und deine KI bekommt von TEIKEI auch nichts Geheimes.
+- **Wo deine Daten liegen, hängt vom Werkzeug ab.** Claude (Anthropic) und ChatGPT (OpenAI) sind Anbieter aus den USA. Langdock ist ein deutsches Unternehmen, bietet aber auch Modelle dieser Anbieter an – prüfe dort, welches Modell und welcher Standort eingestellt sind. Schreib nichts Vertrauliches über andere Menschen ohne deren Ja.
+- **Die Light-Fassung schützt nichts.** Alles in diesem Ordner ist für alle lesbar. Deshalb liegt hier nichts Geheimes – und deine KI bekommt von TEIKEI auch nichts Geheimes.
 - **Kosten:** Dein Claude-Plan ist deine Sache. TEIKEI verlangt nichts und zahlt nichts.
 - **Es ist ein Test, kein Betrieb.** Fehler sind erwartet. Sag sie, dann wird es besser.
-- **Aufhören geht jederzeit:** Lösche den Text in deinen Claude-Einstellungen unter «Anweisungen für Claude». Dann ist der Konnektor aus.
+- **Aufhören geht jederzeit:** Lösche den Agenten oder den eingefügten Text. Dann ist die Light-Fassung aus.
 
 ## 7. Bestätigung
 
@@ -67,10 +67,10 @@ Ich habe verstanden:
 
 - [ ] Meine KI ist mein Konto; TEIKEI sieht nichts daraus.
 - [ ] Die Daten liegen beim Anbieter in den USA; ich schreibe nichts Vertrauliches über andere ohne deren Ja.
-- [ ] Die manuelle Fassung ist ein Test und schützt keine Inhalte.
+- [ ] Die Light-Fassung ist ein Test und schützt keine Inhalte.
 - [ ] Ich kann jederzeit aufhören.
 
-Wenn alle vier stimmen: Sag es der Person, die dich begleitet. Erst dann wird der Text in deine Einstellungen eingefügt.
+Wenn alle vier stimmen: Sag es der Person, die dich begleitet. Erst dann wird die Light-Fassung eingerichtet.
 
 ---
-Entwurf E0.1 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
+Entwurf E0.2 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
