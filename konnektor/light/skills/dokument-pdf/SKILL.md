@@ -5,7 +5,7 @@ description: PDF- und Word-Dokumente (Protokoll, Antrag, Konzept, Bericht, Ausha
 
 # Dokument als PDF oder Word (Light)
 
-Fassung L2.0 · 2026-12-08 · TEIKEI Intelligence Light
+Fassung L2.1 · 2026-12-08 · TEIKEI Intelligence Light
 
 ## Pflicht auf jedem Dokument
 - **Kopfzeile:** «Im Auftrag der <Rolle>, <Vorname Nachname>» · «Erstellt über: <Werkzeug> (KI-Assistenz)».
@@ -15,7 +15,7 @@ Fassung L2.0 · 2026-12-08 · TEIKEI Intelligence Light
 - **Quellen** am Schluss: jede Zahl und jedes Zitat mit Herkunft.
 
 ## Fassungen
-A1, A2 … = Entwurf; R1.0 = erste freigegebene Fassung; R1.1 = kleine Änderung, R2.0 = grosse. Die alte Fassung bleibt erhalten (archivieren, nie überschreiben).
+A1, A2 … = Entwurf; R1.0 = erste freigegebene Fassung; R1.1 = kleine Änderung, R2.0 = grosse. Die alte Fassung bleibt erhalten: neue Fassung = neue Datei, die alte geht in den Ordner «_verlauf».
 
 ## Gestaltung
 - Schrift: Überschriften Oswald, Text Nunito; wenn nicht vorhanden, eine schlichte serifenlose Schrift. Text 11–12 pt.
@@ -26,7 +26,7 @@ A1, A2 … = Entwurf; R1.0 = erste freigegebene Fassung; R1.1 = kleine Änderung
 ## Prüfen vor der Übergabe
 1. Datei öffnen und jede Seite ansehen (Umbrüche, abgeschnittene Tabellen, leere Seiten).
 2. Kopf, Fuss, Fassung, Datum, Status, Quellen vorhanden?
-3. Dateiname nur mit Buchstaben, Ziffern, Leerzeichen, «-», «_», «.»: «<Titel> - A1 - JJJJ-MM-TT.pdf».
+3. Dateiname nach dem Namensbuch, vom Grossen zum Kleinen: «JJJJ-MM-TT – Thema – Art – Herkunft – Kennung.pdf» (Datum der Entstehung; Kennung nur, wenn es eine gibt; bei Preisen, Geld und Recht «Entwurf» im Namen). Keine Zeichen / \ : * ? " < > |.
 4. Sagen, was ich nicht prüfen konnte.
 
 ## Für die Weiterverarbeitung

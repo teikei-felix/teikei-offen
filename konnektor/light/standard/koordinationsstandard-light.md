@@ -1,6 +1,6 @@
 # Koordinationsstandard – Light (Vorab-Fassung)
 
-Fassung L0.3 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+Fassung L0.4 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 **Was das ist:** Die wenigen Formatregeln, die heute schon gelten, damit Dokumente, Seiten, Daten und Code später zusammenpassen. Der Gedanke dahinter: Genormt werden nur die Übergänge – wie bei einer Schraube M10 –, nicht, wie ein Hof oder eine Region innen arbeitet.
 **Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard und der Produzenten-Stammdatensatz. Deren Felder folgen in einer nächsten Fassung. Bis dahin gilt: Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
@@ -9,7 +9,7 @@ Fassung L0.3 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortun
 - Zeichensatz UTF-8. Datum `JJJJ-MM-TT`, Zeit `HH:MM` mit Zeitzone (ISO 8601).
 - Mengen immer mit Einheit in eigenem Feld: `menge` (Zahl, Punkt als Dezimalzeichen) und `einheit` (`kg`, `g`, `l`, `ml`, `stueck`, `kiste`, `palette`).
 - Geldbeträge: `betrag` (Zahl) und `waehrung` (`EUR`, `CHF`); nie in Lernbriefen.
-- Land ausgeschrieben (`Deutschland`, `Schweiz`); Sprache als Kürzel (`de`, `en`). Ein Länderkürzel legt erst der volle Standard fest.
+- Brücken zu fremden Normen, als Felder: `land` nach ISO 3166-1 (`DE`, `CH`, `GR`), `sprache` nach ISO 639-1 (`de`, `en`), `waehrung` nach ISO 4217. Fremde Normen dienen der Übersetzung nach aussen, nicht als Massstab nach innen.
 - Feldnamen klein, ohne Umlaute, mit Unterstrich: `erfasst_am`, `mindest_bestand`.
 - Offene Formate: Markdown, CSV (Trennzeichen `;`, Kopfzeile), JSON.
 
@@ -24,16 +24,36 @@ Fassung L0.3 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortun
 
 Bearbeitung und Quelle bleiben unterscheidbar: Was die KI zusammengefasst hat, ist als solches gekennzeichnet.
 
-## 3. Nummernsystem – es gibt eines
-Der TEIKEI Koordinationsstandard hat ein gemeinsames Nummernsystem: für Teilnehmende, Erzeuger, Artikel und Belege. Es sorgt dafür, dass ein Produkt vom Feld bis zum Abnehmer rückverfolgbar bleibt und dass Daten verschiedener Höfe und Programme zusammenpassen. Der Aufbau der Nummern steht bewusst nicht auf dieser Seite.
+## 3. Namensbuch und Nummernsystem – es gibt sie, und sie gelten schon
 
-- **Wer produktive Software baut** (Datenbank, Warenwirtschaft, Bestellsystem, Schnittstelle), verwendet dieses Nummernsystem von Anfang an. Aufbau und eigene Nummern bekommst du auf Anfrage: im Lernbrief unter «teikei» schreiben «Nummernsystem anfragen» oder deine Begleitperson ansprechen.
-- **Bis dahin:** In jedem Datensatz ein Feld `kennung` vorsehen (Text, eindeutig, ändert sich nie, wird nie für etwas anderes wiederverwendet) und ein Feld `kennung_teikei` leer lassen. So lassen sich die richtigen Nummern später ohne Umbau eintragen.
-- Keine eigenen Nummernkreise erfinden, die wie ein Standard aussehen; vorläufige Kennungen als «vorläufig» kennzeichnen.
-- Jedes Angebot nennt seine **Ebene**: superlokal · lokal · regional · national · europaregional · international.
+Zum Offenen Koordinationsstandard gehört das **Namensbuch**: Benennung und Nummerung für kooperative Ernährungsnetzwerke in Europa. Dazu gehören die **Nummernsysteme**, mit denen die Vernetzung über Länder hinweg arbeitet – für Systemteilnehmer, Höfe und Erzeuger, Artikel, Lose und Belege. Sie sind für ganz Europa ausgelegt, in jeder Sprache. Beides ist noch Entwurf und nicht offen veröffentlicht. Der Aufbau der Nummern steht bewusst nicht auf dieser Seite; eine Nummer bekommst du einzeln, auf Anfrage.
+
+### 3.1 Der Rahmen – sieben Sätze zu Kennungen an der Naht
+Wo zwei Betriebe, Lager oder Programme sich etwas übergeben, gilt für jede Kennung:
+1. **Eindeutig** – eine Kennung meint genau ein Ding.
+2. **Durchgehend** – sie bleibt an jeder Station dieselbe.
+3. **Für immer** – was vergeben ist, bleibt; nie für etwas anderes wiederverwenden.
+4. **Eigenes bleibt eigen** – deine eigenen Nummern behältst du; sie stehen neben der gemeinsamen. Beispiel: Der Hof schreibt «Kiste 7 vom 4. Juli», das Lager «L-0815» – auf dem Lieferschein stehen beide.
+5. **Wer vergibt, führt die Liste.**
+6. **Keine Personen** – Kennungen enthalten keine Namen von Menschen.
+7. **Das Format ist frei** – an der Naht zählt, dass die Kennung hält, nicht wie sie aussieht.
+
+### 3.2 So wendest du es heute an
+- **In jedem Datensatz:** `kennung` (deine eigene; nur A–Z, 0–9 und Bindestrich), `kennung_teikei` (leer, bis vergeben) und `alias` (Liste fremder Nummern mit ihrem System, zum Beispiel GTIN). Fremde und bestehende Nummern werden nie ersetzt, nur daneben gestellt.
+- **Eine Nummer nur, wo sie gebraucht wird:** wenn etwas darauf verweist, wenn es viele gleiche gibt, wenn Gesetz oder Nachweis sie verlangen, wenn sie Umzüge überleben muss oder eine Maschine zuordnen soll. Sonst reichen Datum und Thema.
+- **Namen von Dateien und Ordnern:** vom Grossen zum Kleinen – `JJJJ-MM-TT – Thema – Art – Herkunft – Kennung`. Das Datum meint die Entstehung. Die Kennung steht am Ende, nur wenn es eine gibt.
+- **Name vor Nummer:** Wo ein Mensch liest, steht zuerst der Name, dann die Nummer. Verweise hängen an der Nummer.
+- **Nichts überschreiben, nichts löschen:** neue Fassung = neue Datei; das Alte geht in einen Ordner `_verlauf`.
+- **Ein Ding, ein Ort:** Jede Sache hat genau einen Ordner.
+- **Rollen statt Personen** in Regeln, Registern und Seiten. «Systemteilnehmer», nie «Kunde».
+- **«Entwurf» im Namen** bei allem zu Preisen, Geld, Recht und Verträgen, bis ein Mensch es abnimmt.
+- **Ebene** jedes Angebots: super-lokal · lokal · regional · national · europa-regional · international.
+
+### 3.3 Für produktive Software
+Wer eine Datenbank, eine Warenwirtschaft, ein Bestellsystem oder eine Schnittstelle baut, verwendet die Nummernsysteme von Anfang an: im Lernbrief unter «teikei» schreiben «Nummernsystem anfragen» oder die Begleitperson ansprechen. Bis dahin keine eigenen Nummernkreise erfinden, die wie ein Standard aussehen; vorläufige Kennungen als «vorläufig» kennzeichnen. Prüfstein: Bricht ein Ausbauschritt eine bestehende Nummer, ist er falsch.
 
 ## 4. Betrieb – vorläufige Felder (Vorstufe zum Produzenten-Stammdatensatz)
-`kennung`, `kennung_teikei` (leer, bis vergeben), `name`, `art` (hof · werkstatt), `ebene` (Pflicht, mehrere möglich), `land`, `region`, `standort`, `liefergebiet`, `sprachen`, `erzeugnisse`, `arbeitsweise`, `nachweise` (Zertifikate), `verfuegbarkeit`, `webseite`, `einverstaendnis`, plus die Herkunftsfelder aus Abschnitt 2. Datei: `stammdaten.json`. Nur ausfüllen, was stimmt; leer lassen statt schätzen. Adressen, Mengen, Kosten und Preise gehören nicht in diese Datei.
+`kennung`, `kennung_teikei` (leer, bis vergeben), `alias`, `name`, `art` (hof · werkstatt), `ebene` (Pflicht, mehrere möglich), `land`, `region`, `standort`, `liefergebiet`, `sprachen`, `erzeugnisse`, `arbeitsweise`, `nachweise` (Zertifikate), `verfuegbarkeit`, `webseite`, `einverstaendnis`, plus die Herkunftsfelder aus Abschnitt 2. Datei: `stammdaten.json`. Nur ausfüllen, was stimmt; leer lassen statt schätzen. Adressen, Mengen, Kosten und Preise gehören nicht in diese Datei.
 
 ## 5. Chapter 100
 Ein Beitrag für Chapter 100 braucht: `titel`, `text` (in eigenen Worten), `thema`, `quelle`, `erfasst_am`, `freigabe: chapter100`. Die Kapitelnummer vergibt die Redaktion.
@@ -42,4 +62,4 @@ Ein Beitrag für Chapter 100 braucht: `titel`, `text` (in eigenen Worten), `them
 Schrift: Oswald (Titel), Nunito (Text). Ruhig, viel Weissraum, ein hervorgehobener Handlungsknopf je Seite. Farben (Stand Vorschlag): Schwarz `#000000`, Weiss `#FFFFFF`, Hellgrau `#E3E1DD`, Petrol `#002C3B` (Aktives), Mint `#C2F3C5` (Fragen), Limette `#EDFF6C` nur für den einen Handlungsknopf, Schrift darauf schwarz. Drucke und PDFs immer hell.
 
 ---
-Koordinationsstandard Light · Entwurf L0.3 · 2026-12-08
+Koordinationsstandard Light · Entwurf L0.4 · 2026-12-08
