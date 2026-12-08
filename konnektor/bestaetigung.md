@@ -1,6 +1,6 @@
 # Bevor du den TEIKEI Konnektor anschliesst
 
-**Entwurf** · Fassung E0.2 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Entwurf** · Fassung E0.3 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 Lies diese Seite einmal ganz. Am Schluss sagst du Ja – oder nicht. Beides ist in Ordnung.
 
@@ -42,9 +42,9 @@ Eine Art, mit KI zu arbeiten – keine Firma und keine Plattform. Vier Sätze tr
 
 ## 4. Was Chapter 100 ist
 
-Chapter 100 ist ein offener Wissensraum für lokale, lebensfördernde Ernährungssysteme – eine Bibliothek, in der Höfe, Gemeinschaften, Forschung und Netzwerke ihr Wissen verbinden, ohne dass es ihnen weggenommen wird. Wer etwas beiträgt, bleibt als Quelle sichtbar; verschiedene Sichtweisen dürfen nebeneinander stehen. Die Kapitel 00–99 sammeln die Grundlagen (Boden, Saatgut, Verarbeitung, Logistik), die Kapitel 100–199 das Miteinander (Gemeinschaft, Solawi und CSX, Genossenschaften, Finanzierung, Lernen, Kultur). Chapter 100 steht vor seiner Phase 0: Die Architektur ist entworfen, Trägerschaft und Finanzierung werden aufgebaut. Mehr: https://wiki.chapter100.org/de/home
+Chapter 100 ist ein offener Wissensraum für lokale, lebensfördernde Ernährungssysteme: Höfe, Gemeinschaften, Forschung und Netzwerke verbinden ihr Wissen, und wer beiträgt, bleibt als Quelle sichtbar. Die TEIKEI Intelligence soll diesen Raum später mit Leben füllen und durchsuchbar machen – immer mit Quelle und menschlichem Urteil.
 
-Die TEIKEI Intelligence ist eine der Kräfte, die diesen Wissensraum später mit Leben füllen und durchsuchbar machen sollen – immer mit Quelle und menschlichem Urteil.
+Erklärt mit Bild und Animation wird Chapter 100 im TEIKEI Wiki im Bereich «Chapter 100», gleich neben dem Bereich «TEIKEI Konnektor» (Bereich noch nicht gebaut; der Link folgt hier, sobald er steht).
 
 ## 5. Was in den nächsten Wochen daraus wird (Plan, kein Versprechen)
 
@@ -73,4 +73,4 @@ Ich habe verstanden:
 Wenn alle vier stimmen: Sag es der Person, die dich begleitet. Erst dann wird die Light-Fassung eingerichtet.
 
 ---
-Entwurf E0.2 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
+Entwurf E0.3 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
