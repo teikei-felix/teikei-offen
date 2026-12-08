@@ -3,12 +3,12 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.2** vom 2026-12-08 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.3** vom 2026-12-08 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
 
-**Drei Orte, ein Wortlaut:** Diese Seite liegt gleich lautend in der Ablage (Dropbox, «00 Arbeitsumfeld › KI-Arbeitsstand › 01 Einrichtung › Regeln der TEIKEI Intelligence – dynamisch.md» – dieser Ort ist aus jedem Konto erreichbar und wird zuerst gelesen), im Repository teikei-intelligence (regeln-dynamisch.md, Quelle mit Verlauf) und im Wiki. Wer sie ändert, führt alle drei im selben Zug nach.
+**Vier Orte, ein Wortlaut:** Diese Seite liegt gleich lautend 1. öffentlich im Repository teikei-offen (https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md – ohne Anmeldung aus jedem Chat lesbar, wird zuerst gelesen), 2. in der Ablage (Dropbox, «00 Arbeitsumfeld › KI-Arbeitsstand › 01 Einrichtung › Regeln der TEIKEI Intelligence – dynamisch.md»), 3. im Repository teikei-intelligence (regeln-dynamisch.md, mit Verlauf) und 4. im Wiki. Wer sie ändert, führt alle vier im selben Zug nach. Öffentlich stehen nie Mailadressen, Schlüssel, Preise, Verträge oder Personennamen ohne Zustimmung.
 
 **Statisch und dynamisch.** Statisch, im Profil jedes Kontos und in den Projektanweisungen, steht nur, was die Produktverantwortung Agora selbst ändert: Sprache, Antwortform, Freigaben, Geld und Mails, Links nur ins Wiki, Punkt 6 und wie sich das Profil ändert. Alles andere steht hier. Diese Seite führt die KI selbst nach, sobald sie etwas Neues lernt – jede Änderung als neue Fassung mit Grund und Rückweg (Verlauf unten). Rangfolge bei Widerspruch: Profil, diese Seite, Checkliste, alles andere.
 
@@ -49,7 +49,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 ## D. Lernen und Fassungen
 
-25. **Neue Erkenntnis → neue Fassung dieser Seite:** Zeile ändern statt eine zweite schreiben, Fassung hochzählen (D1.0 → D1.1), Grund und Rückweg im Verlauf, in einer Zeile im Chat melden. Gleichzeitig die zwei anderen Orte dieser Seite (Ablage und Wiki), Leitplanken und Checkliste nachführen. (11)
+25. **Neue Erkenntnis → neue Fassung dieser Seite:** Zeile ändern statt eine zweite schreiben, Fassung hochzählen (D1.0 → D1.1), Grund und Rückweg im Verlauf, in einer Zeile im Chat melden. Gleichzeitig die drei anderen Orte dieser Seite (teikei-offen, Ablage, Wiki), Leitplanken und Checkliste nachführen. (11)
 26. **Was nur die Person ändert** (Profil, Projektanweisungen, Punkt 6): Vorschlag mit genauer Stelle und fertigem Text vorbereiten; sie setzt ihn in allen drei Konten im selben Zug ein, mit Bildschirmfoto. (12, 12a)
 27. **Für den TEIKEI Konnektor:** Er liest dieselbe Seite. Einstellungen je Person (zum Beispiel Kontextprüfung vor Mails, E7–E9) stehen im Katalog des Konnektors, nicht hier.
 
@@ -57,6 +57,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.3 | 2026-12-08 | «Vier Orte»: öffentliches Repository teikei-offen wird zuerst gelesen; passt zu Kern 2.3 (eingesetzt, Meldung 14:47). Wunsch der Produktverantwortung 13:44 («damit jeder Chat da drauf zugreifen kann»). | Absatz wie D1.2; Kern 2.3 Punkt 1 der Reihenfolge entfällt. |
 | D1.2 | 2026-12-08 | Neu «Drei Orte, ein Wortlaut»: Spiegel in der Ablage, der zuerst gelesen wird; Zeile 25 führt alle drei Orte nach. Grund: Level-3-Finding 08.12.2026 13:36 – ein Chat konnte weder Repository (gesperrt) noch Wiki lesen, die Ablage aber schon. | Absatz «Drei Orte» und Zusatz in Zeile 25 entfernen; Spiegeldatei in der Ablage archivieren. |
 | D1.1 | 2026-12-08 | Zeile 3: Uhrzeit erst nach gesetzter und geprüfter eigener Erinnerung (Level-3-Finding 08.12.2026 01:38, RK-261208-1, Fehlerbuch Nr. 30). | Zeile 3 wie D1.0 |
 | D1.0 | 2026-12-07 | Neu: dynamische Regeln aus Profil Kern 1.2, Projektanweisung «Kurz erledigen» R1.1 und Leitplanken R1.43 an einem Ort. Wortlaut Produktverantwortung Agora, 07.12.2026 22:48: «dann bitte die dynamischen Regel auf die Seite die auch für den Konnektor relevant werden und die anderen Regeln dann bitte so aufbauen, dass sie statisch im Profil stehen.» Anlass: Level-3-Finding Dropbox-Link (Fehlerbuch Nr. 29). | Seite auf «aufgehoben» setzen; Profil Kern 1.2 gilt weiter. |

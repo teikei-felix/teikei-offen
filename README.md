@@ -15,4 +15,4 @@ Keine Mailadressen, keine Schlüssel oder Zugangsdaten, keine Preise, keine Vert
 
 ## Gleicher Wortlaut an anderen Orten
 
-Die Regelseite liegt gleich lautend auch in der Ablage (Dropbox), im Repository teikei-intelligence und im Wiki. Wer sie ändert, führt alle Orte im selben Zug nach.
+Die Regelseite liegt gleich lautend auch in der Ablage (Dropbox), im Repository teikei-intelligence und im Wiki. Wer sie ändert, führt alle vier Orte im selben Zug nach.
