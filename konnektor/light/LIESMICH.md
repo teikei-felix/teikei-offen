@@ -10,7 +10,7 @@ Eine schlanke Arbeitsweise mit KI für Höfe und Gemeinschaften, zum Ausprobiere
 2. Lege in Langdock einen neuen **Agenten** an. Name: «Hof-Assistenz».
 3. Kopiere den grauen Block aus [agent-anweisung.md](agent-anweisung.md) ins Feld **«Anweisungen»**.
 4. Lade unter **«Wissen»** die Datei [wissen-ablaeufe.md](wissen-ablaeufe.md) hoch.
-5. Fülle die [Hof-Vorlage](wissen-hof-vorlage.md) aus, speichere sie als eigene Datei und lade sie ebenfalls hoch.
+5. Fülle die [Hof-Vorlage](wissen-hof-vorlage.md) aus, speichere sie als eigene Datei und lade sie ebenfalls hoch. Tipp: Lade erst die Vorlage hoch und schreib dem Agenten «Hilf mir, den Steckbrief auszufüllen» – er fragt dich Abschnitt für Abschnitt.
 6. Wähle ein Modell. Prüfe in Langdock, wo das gewählte Modell betrieben wird, wenn dir der Standort der Daten wichtig ist.
 7. Schreib im Agenten: «Was kannst du für unseren Hof tun?»
 
