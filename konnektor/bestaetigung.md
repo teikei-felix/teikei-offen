@@ -1,6 +1,8 @@
 # Bevor du den TEIKEI Konnektor anschliesst
 
-**Beta-Zugang** · Fassung B1.1 vom 2026-12-08 · abgenommen von der Produktverantwortung Agora am 2026-12-08 · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+**Beta-Zugang** · Fassung B2.0 vom 2026-12-09 · Wortlaut für die Bestätigungsseite im TEIKEI Wiki (dort folgt B2.0 im nächsten Schritt) · ersetzt B1.1 vom 2026-12-08 · Erstellt über: Claude Code, Bauauftrag B-261209-MN (KI-Assistenz Claude)
+
+Vorher → Nachher: Abschnitt 8 hatte sieben Punkte (B1.1), die Wiki-Seite drei (B1.6) – zwei Orte, zwei Wahrheiten. Ab B2.0 stehen an beiden Orten dieselben vier Punkte; Punkt 3 sagt neu, dass Namen nur nach Ja je Beitrag und nie im öffentlichen Repository stehen.
 
 Diese Seite ist der Zugang zur Beta-Version. Sie ist zugleich eine Lernseite: Mit dem, was wir hier gemeinsam lernen, wird der TEIKEI Konnektor fertig gebaut und veröffentlicht. Lies sie einmal ganz. Am Schluss sagst du Ja – oder nicht. Beides ist in Ordnung.
 
@@ -67,19 +69,18 @@ Die Beta ist nur gut, wenn wir an ihr lernen. Darum macht deine KI auf Wunsch ei
 
 Ich habe verstanden:
 
-- [ ] Meine KI ist mein Konto; TEIKEI sieht nichts daraus.
-- [ ] Meine Daten liegen beim Anbieter meines Werkzeugs; ich schreibe nichts Vertrauliches über andere ohne deren Ja.
-- [ ] Die Beta ist ein Test und schützt keine Inhalte.
-- [ ] Ich kann jederzeit aufhören.
-- [ ] Ich gebe Lernbriefe ab, wenn ich will; was ich mit «teikei» oder «chapter100» freigebe, darf mit mir als Quelle weiterverwendet werden.
-- [ ] Ich gebe den Link in der Beta nicht weiter; meine Ergebnisse darf ich teilen. Wer mitmachen will, meldet sich bei meiner Begleitperson.
-- [ ] Baue ich produktive Software für Lebensmittelnetzwerke, baue ich sie auf dem gemeinsamen Koordinationsstandard (Schnittstellen, Nummernsystem, Preistransparenz, Rückverfolgbarkeit).
+- [ ] 1. Meine KI und meine Daten bleiben bei mir und beim Anbieter meines Werkzeugs; TEIKEI sieht nichts daraus.
+- [ ] 2. Das ist ein Test: Er schützt keine Inhalte, Fehler sind erwartet, und ich kann jederzeit aufhören. Den Link gebe ich nicht weiter; meine Ergebnisse darf ich teilen. Wer mitmachen will, meldet sich bei meiner Begleitperson.
+- [ ] 3. Ich entscheide selbst, was ich mit TEIKEI teile. Was ich je Beitrag freigebe (zum Beispiel aus einem Lernbrief), darf im TEIKEI Wiki und in Chapter 100 mit meinem Namen als Quelle stehen – im öffentlichen Repository nie mit Namen.
+- [ ] 4. Baue ich Software für Lebensmittelnetzwerke, baue ich sie auf dem gemeinsamen Koordinationsstandard.
 
-**So bestätigst du:** Schick deiner Begleitperson eine Mail mit diesem Text. Danach bekommst du den Startlink.
+**So bestätigst du:** Schick deiner Begleitperson eine Mail mit diesem Text. Absender und Datum stehen in der Mail; du musst nichts ausfüllen.
 
 ```
-Ich habe die Seite «Bevor du den TEIKEI Konnektor anschliesst» (Fassung B1.1) gelesen und bestätige alle sieben Punkte. <Vorname Nachname>, <Datum>
+Ich bestätige die vier Punkte (Fassung B2.0).
 ```
+
+Hast du eine frühere Fassung schon bestätigt, genügt diese eine Zeile noch einmal.
 
 ---
-Beta-Zugang B1.1 · 2026-12-08 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
+Beta-Zugang B2.0 · 2026-12-09 · Seite «Bestätigung vor dem Anschluss» im Ordner konnektor/ des Repositorys teikei-offen
