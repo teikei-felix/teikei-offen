@@ -20,6 +20,7 @@ Die Knöpfe heissen je nach Werkzeug und Sprache etwas anders. Kommst du nicht w
 3. Lade als Wissensdatei hoch: [light-wissen-komplett.md](light-wissen-komplett.md) (Datei öffnen › «Download raw file»). Sie enthält alle sechs Skills und den Koordinationsstandard Light.
 4. Lade als zweite Wissensdatei hoch: [wiki-verzeichnis.md](wiki-verzeichnis.md) – das Verzeichnis aller öffentlichen Seiten des TEIKEI Wiki. Deine KI sieht dort zuerst nach und nennt die Seite als Quelle.
 5. Schalte ein, was dein Werkzeug anbietet: Websuche, Dateien erstellen, Code ausführen.
+6. Stell die zwei geplanten Aufgaben ein: [aufgaben-vorlagen.md](aufgaben-vorlagen.md) – «Nutzerprofil pflegen» und «Gelerntes ablegen». Dann schaut deine KI jede Woche selbst zurück.
 
 ### Claude
 1. Schalte in den Einstellungen unter «Fähigkeiten» die **Code-Ausführung und Dateierstellung** ein.
@@ -27,6 +28,7 @@ Die Knöpfe heissen je nach Werkzeug und Sprache etwas anders. Kommst du nicht w
 3. Lege ein **Projekt** an und kopiere den grauen Block aus der [Anweisung](agent-anweisung.md) in die Projektanweisungen.
 4. Lade ins Projekt die Datei [koordinationsstandard-light.md](standard/koordinationsstandard-light.md).
 5. Lade ins Projekt auch die Datei [wiki-verzeichnis.md](wiki-verzeichnis.md) – das Verzeichnis aller öffentlichen Seiten des TEIKEI Wiki. Es wird jede Nacht nachgeführt; hol dir etwa einmal im Monat die neue Fassung.
+6. Stell die zwei geplanten Aufgaben ein: [aufgaben-vorlagen.md](aufgaben-vorlagen.md).
 
 ## 3. Eigenes Profil (5 Minuten, mit der KI)
 
@@ -86,4 +88,4 @@ Gut ist es, wenn jede Antwort kurz beginnt, am Schluss «Ich:», «Du:» und ein
 Was du in der Beta baust, bleibt gültig. Wird später der TEIKEI Konnektor dazwischengeschaltet, kommen Skills, Koordinationsstandard, Nummern und Lernbriefe über ihn statt über Dateien. Bis dahin ist deine KI mit keiner Software verbunden: Sie erzeugt Dateien und Entwürfe.
 
 ---
-Beta L2.1 · 2026-12-08 · Nachtrag vom 2026-12-08: Wiki-Verzeichnis als Projektdatei (Schritt 2)
+Beta L2.1 · 2026-12-08 · Nachtrag vom 2026-12-08: Wiki-Verzeichnis als Projektdatei (Schritt 2) · Nachtrag vom 2026-12-09: zwei geplante Aufgaben (Schritt 2, Punkt 6)
