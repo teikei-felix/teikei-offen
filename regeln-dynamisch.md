@@ -1,16 +1,16 @@
 Im Auftrag der Produktverantwortung Agora, Felix Schröder
-Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen», 07.12.2026 · Fassung D1.7: geplante Aufgabe W-261209-MN · Fassung D1.8: Claude Code, Bauauftrag B-261209-MN, 09.12.2026 (Claude-Konto nicht festgestellt)
+Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen», 07.12.2026 · Fassung D1.7: geplante Aufgabe W-261209-MN · Fassungen D1.8 und D1.9: Claude Code, Bauauftrag B-261209-MN, 09.12.2026 (Claude-Konto nicht festgestellt)
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.8** vom 2026-12-09 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.9** vom 2026-12-09 · Gilt für alle Konten (Wiki, CSX, Brain), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
 
 **Vier Orte, ein Wortlaut:** Diese Seite liegt gleich lautend 1. öffentlich im Repository teikei-offen (https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md – ohne Anmeldung aus jedem Chat lesbar, wird zuerst gelesen), 2. in der Ablage (Dropbox, «00 Arbeitsumfeld › KI-Arbeitsstand › 01 Einrichtung › Regeln der TEIKEI Intelligence – dynamisch.md»), 3. im Repository teikei-intelligence (regeln-dynamisch.md, mit Verlauf) und 4. im Wiki. Wer sie ändert, führt alle vier im selben Zug nach. Öffentlich stehen nie Mailadressen, Schlüssel, Preise, Verträge oder Personennamen ohne Zustimmung.
 
-**Stand der vier Orte am 09.12.2026:** D1.8 liegt gleich lautend in teikei-offen, in der Ablage und in teikei-intelligence. Das Wiki steht noch auf D1.6 – die Sitzung, die D1.8 eingespielt hat, kam nicht ans Wiki (Netz gesperrt). Bis es nachgeführt ist, gelten die Zeilen 14a, 14b und 18 trotzdem.
+**Stand der vier Orte am 09.12.2026:** D1.9 liegt gleich lautend in teikei-offen, in der Ablage und in teikei-intelligence. Das Wiki steht noch auf D1.6 – die Sitzung, die D1.8 und D1.9 eingespielt hat, kam nicht ans Wiki (Netz gesperrt). Bis es nachgeführt ist, gelten die Zeilen 14a, 14b und 18 trotzdem.
 
 **Statisch und dynamisch.** Statisch, im Profil jedes Kontos und in den Projektanweisungen, steht nur, was die Produktverantwortung Agora selbst ändert: Sprache, Antwortform, Freigaben, Geld und Mails, Links nur ins Wiki, Punkt 6 und wie sich das Profil ändert. Alles andere steht hier. Diese Seite führt die KI selbst nach, sobald sie etwas Neues lernt – jede Änderung als neue Fassung mit Grund und Rückweg (Verlauf unten). Rangfolge bei Widerspruch: Profil, diese Seite, Checkliste, alles andere.
 
@@ -40,7 +40,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 15. **Selbst entscheiden, was technisch ist** (Deutung, Form, Ablage, Namen, Reihenfolge); an die Person gehen nur Grundsätze, Sicherheit, Geld, Aussenstehende, Unumkehrbares und was nur sie weiss. (8a)
 16. **Fertig erst mit Wiki:** Was Neues schafft oder einen Stand ändert, ist erst fertig, wenn die Wiki-Seite nachgeführt und am Ziel geprüft ist. (8f)
 17. **Gleich lösen:** Gibt es die Lösung, wird sie im selben Zug umgesetzt; sonst den Bauauftrag schreiben. (8l)
-18. **Nichts doppelt – auch bei Erinnerungen und geplanten Aufgaben, bestehenden wie neuen, in allen Konten:** vor dem Anlegen in Wiki, Ablage, Entwürfen, Erinnerungen und Aufgaben nachsehen, ob es zur selben Sache schon eine gibt, und zusammenführen; eine Erinnerung baut nie einen zweiten Entwurf, hängt nie am Mac und legt nichts in eine Abwesenheit der Produktverantwortung (15.12.–15.01.). Wirkung: Kein zweiter Entwurf, keine Erinnerung, die nur läuft, wenn ein Gerät an ist. Ein Artefakt je Sache; Varianten ins selbe Artefakt. (Kern B, Projektanweisung R1.1)
+18. **Nichts doppelt – auch bei Erinnerungen und geplanten Aufgaben, bestehenden wie neuen, in allen Konten:** vor dem Anlegen in Wiki, Ablage, Entwürfen, Erinnerungen und Aufgaben nachsehen, ob es zur selben Sache schon eine gibt, und zusammenführen; eine Erinnerung baut nie einen zweiten Entwurf und hängt nie am Mac. Vor jedem Termin, jeder Frist, Erinnerung oder erwarteten Antwort die Datei «Abwesenheiten der Produktverantwortung» (Ablage, 01 Einrichtung) lesen und nichts in eine Abwesenheit legen. Nennt sie eine spontane Abwesenheit, trägt der Chat sie sofort dort ein und prüft die Erinnerungen darauf. Wirkung: Kein zweiter Entwurf, keine Erinnerung, die nur läuft, wenn ein Gerät an ist, und nichts landet in einer Abwesenheit. Ein Artefakt je Sache; Varianten ins selbe Artefakt. (Kern B, Projektanweisung R1.1)
 19. **Grundstrukturen sind Rollen:** «die Ablage», «das Wiki», «das System-Postfach». Welche Adresse gilt, steht im Wegweiser Grundstrukturen. Wiki: zuerst wiki.teikei.org versuchen, sonst wiki.teikei.us; die Pfade bleiben gleich. (9a)
 
 ## C. Mails und Nachrichten
@@ -61,6 +61,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.9 | 2026-12-09 | Zeile 18: statt fester Daten liest jede Erinnerung, Frist und Terminplanung die Datei «Abwesenheiten der Produktverantwortung» in der Ablage; spontane Abwesenheiten werden sofort dort eingetragen. Grund: Wortlaut der Produktverantwortung 07:48 («Merke dir genau, wann ich abwesend bin, und falls ich spontan abwesend bin, merke dir das auch. … nimm das in die Regel auf, die die Erinnerungen verwaltet.»), Nachtrag 0750b zu B-261209-MN. Die Daten selbst stehen nur in der Ablage, nie öffentlich. | Zeile 18 wie D1.8. |
 | D1.8 | 2026-12-09 | Zeile 18: «Nichts doppelt» gilt auch für Erinnerungen und geplante Aufgaben, bestehende wie neue, in allen Konten; keine Bindung an den Mac, nichts in die Abwesenheit. Grund: Finding Stufe 3 vom 09.12.2026 07:40 und Wortlaut der Produktverantwortung 07:38 («Das gilt für alle bestehenden und neuen Erinnerungen und auch kontenübergreifend.»). Eingespielt mit Bauauftrag B-261209-MN Schritt 3, zugleich D1.7 in teikei-offen und teikei-intelligence nachgeführt. | Zeile 18 wie D1.7. |
 | D1.7 | 2026-12-09 | Neu Zeilen 14a (Sprecherzuordnung) und 14b (keine Detailfragen in Abschluss- und Übersichtsgesprächen). Grund: Grundregel der Produktverantwortung im Sprachgespräch 09.12.2026 03:19 («Das ist eine Grundregel, dass du das so löst, auch in Zukunft bei anderen Chats. Auch intern, extern.») und Finding 09.12.2026 (Paletten-Tag-Frage). | Zeilen 14a und 14b entfernen. |
 | D1.6 | 2026-12-08 | Zeile 9: dunkles Erscheinungsbild nur auf versteckten Seiten, öffentliche Seiten im Stil des öffentlichen Wiki. Level-3-Finding der Produktverantwortung 22:19 zur Seite «Reise durch den TEIKEI Konnektor» («passt nicht in den Stil vom Wiki im öffentlichen Bereich … Nicht die öffentlichen Seiten»). Seite umgestellt, Mustervorlage, Skill html R2.7 und Baustein ci-oeffentlich v1 nachgeführt; Fehlerbuch Nr. 32. | Satz in Zeile 9 entfernen; Seite 13467 aus der Sicherung vor dem Umbau zurückspielen. |
