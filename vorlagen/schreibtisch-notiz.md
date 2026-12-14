@@ -5,6 +5,7 @@ Fassung R2.6 · 14.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die �
 ```text
 SCHREIBTISCH NN – Neues Thema
 Worum es geht: Thema und Anlass in einem Satz.
+_Stand: TT.MM.JJJJ HH:MM · Vorlage R2.6 · von <KI oder Name>_
 
 ──━━━━━━━━━━━━━━━━━━━━━━
 ━ HIER ANFANGEN – UNSORTIERTER EINGANG
@@ -97,12 +98,14 @@ _8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» a
 _9 Prozesse, Beziehungen und alle Waren-, Geld- und Informationsflüsse laufen nach einheitlichen Stammdaten (Agora und TEIKEI Intelligence): genau die Spalten aus https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/produzentenstammdatensatz.md und …/koordinationsstammdatensatz.md verwenden – nichts eigenes erfinden._
 _10 Neuer Schreibtisch: Der Unsortierte Eingang steht oben («Hier anfangen»). Beim ersten Sortieren (Abendaufgabe) die Abschnitte füllen und den Bereich unverändert als «━ 5 UNSORTIERTER EINGANG» unter «4 Abschluss» verschieben._
 _11 Fassung dieser Vorlage: R2.6 vom 14.12.2026. Ist die Fassung in teikei-offen neuer, ergänze die Notiz nach der neuen Fassung, ohne Inhalte zu löschen, und setze darüber eine Zeile «⤓ Neue Vorlage R… am TT.MM.JJJJ – was sich geändert hat». Wichtige Änderungen meldet die Abendaufgabe zusätzlich im Cockpit._
+_12 Stand der Notiz: Nach jeder Änderung die Zeile «Stand:» unter dem Titel nachführen (Datum, Uhrzeit, Vorlage, wer). So sieht jeder auf einen Blick, wie aktuell der Schreibtisch ist._
 ```
 
 ## Änderungen
 
 | Fassung | Datum | Was sich geändert hat |
 |---|---|---|
+| R2.6 | 14.12.2026 | Zeile «Stand:» unter dem Titel und Punkt 12 (14:16). |
 | R2.6 | 14.12.2026 | Hier anfangen oben, Phasen, graue Hinweise, Laufender Chat und Bauauftrags-Chat, Für die KI 1–11, Stammdaten |
 
 Jede Kopie dieses Repositorys (auch auf einem eigenen Server) hat dieselbe Liste; abgleichen mit `git pull`.
