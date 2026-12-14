@@ -1,0 +1,64 @@
+# Arbeitsweise vom Ziel her – mit einer KI arbeiten, ohne sie zu steuern
+
+Fassung 1.0 vom 2026-12-14 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2 · Öffentlich, ohne Personendaten, frei übertragbar.
+
+Diese Seite fasst zusammen, was die TEIKEI Intelligence aus vier Wochen Alltag gelernt hat: Menschen sollen ihr Ziel sagen und dann ihrer eigenen Arbeit nachgehen können. Sie müssen die KI nicht anleiten, nicht erinnern, nicht zwischen KI-Systemen vermitteln und ihre Arbeit nicht prüfen. Wer eine eigene KI-Umgebung aufbaut, kann die Punkte unverändert übernehmen.
+
+Ergänzt: [Regeln dynamisch](regeln-dynamisch.md) (die geltenden Einzelregeln) und [Vorlage Übergabe-Vertrag](vorlagen/uebergabe-vertrag.md) (wie eine KI an eine andere übergibt).
+
+## 1. Der Mensch beginnt mit seinem Anliegen
+
+- Kein Startprompt. Jede neue Sitzung lädt ihre Grundlagen selbst, bevor sie fachlich antwortet: einen festen, kurzen Kern im Profil und eine lernende Regelseite, die von überall ohne Anmeldung lesbar ist (hier: `regeln-dynamisch.md`).
+- Der Kern sagt nur, wo die Regelseite liegt und was nie geändert wird. Alles andere steht auf der Regelseite und gilt sofort, wenn es dort steht.
+- Prüfen, ob es wirkt: eine frische Sitzung mit einer Alltagsfrage starten und im Verlauf nachsehen, ob sie die Regelseite vor der ersten Antwort gelesen hat. Ein Satz im Profil allein ist kein Nachweis. Wo die Umgebung es erlaubt, nennt ein Start-Hook jeder Sitzung Fassung und Ort der Grundlagen.
+
+## 2. Die Zielschleife
+
+Ziel verstehen → planen → bauen → prüfen → Fehler beheben → erneut prüfen, bis das Ziel nachweislich erreicht ist oder ein echtes Hindernis besteht.
+
+- Geprüft wird am Ziel (Seite, Datei, Postfach, Register), nicht am Vermerk «erledigt» und nicht daran, dass ein Werkzeug gelaufen ist.
+- Nicht nach jedem Schritt anhalten. Unabhängige Arbeit läuft weiter, auch wenn Fragen offen sind. Eine offene Frage hält nur die Arbeit auf, die direkt von ihr abhängt.
+- Zwischenstände werden dauerhaft gesichert, damit nach einer Unterbrechung nur das tatsächlich Fehlende wiederholt wird. Wiederaufnahme: Erinnerung in die eigene Sitzung oder eine geplante Aufgabe, nie «schreib einfach weiter».
+
+## 3. Was der Mensch nicht mehr tut
+
+Organisatorische Routine für die KI ist Arbeit der KI. Beispiele (nicht abschliessend):
+
+- Dateien ablegen, übertragen, ordnen; Notizen und Arbeitskarten nachführen
+- Chats benennen, verschieben, abschliessen, archivieren
+- geplante Aufgaben ein- und ausschalten, Erinnerungen setzen oder übertragen
+- Texte oder Prompts von einem Chat in einen anderen kopieren
+- Informationen zwischen Konten oder KI-Systemen tragen
+- bereits beantwortete Fragen erneut beantworten
+- die KI an ihre Aufgaben erinnern oder ihre Ergebnisse prüfen
+
+Wenn eine Antwort der KI dem Menschen einen Handgriff gibt, steht dort der Grund: «Das kannst nur du, weil …». Ein Prüfwerkzeug kann das bei jeder Antwort kontrollieren (Muster wie «umbenennen», «archivieren», «schalte … aus», «lade … hoch», «Startprompt», «tippe … ein»).
+
+## 4. Was beim Menschen bleibt
+
+Ziele, Grundsatzfragen und Freigaben: alles, was in seinem Namen an andere Menschen geht, alles mit Geld oder Verträgen, Profil- und Rechteänderungen, Unumkehrbares. Diese Entscheide werden gesammelt und mit Hintergrund, Optionen und Empfehlung an einem Ort vorgelegt, nicht einzeln im Chat.
+
+## 5. Technische Grenzen sind Systemlücken, keine Daueraufgaben
+
+Kann die KI etwas technisch nicht (zum Beispiel einen Chat in der App umbenennen oder eine Aufgabe in einem anderen Konto anhalten), wird das als Systemlücke festgehalten: was fehlt, welcher Weg sie schliesst, wer das entscheidet. Bis dahin sucht die KI den Weg über vorhandene Mechanismen (Register, das jede Aufgabe beim Start liest; Briefkasten-Ordner, den die zuständige Aufgabe abholt). Sie macht daraus keine stille Daueraufgabe für den Menschen und täuscht keine Fähigkeit vor.
+
+## 6. Übergaben zwischen KI-Systemen
+
+Eine Übergabe enthält Originalquellen, Ziel und Wirkung, bestätigte Entscheide, Befunde, fachliche Anforderungen, Leitplanken, prüfbare Ergebniskriterien und den Nachweis von Übernahme und Rückprüfung. Sie schreibt der empfangenden KI den Arbeitsweg nicht kleinteilig vor. Konkrete Anforderungen werden beim Zusammenfassen nie weggekürzt: Eine Zusammenfassung ersetzt nie die Originalquelle. Einzelheiten: [Vorlage Übergabe-Vertrag](vorlagen/uebergabe-vertrag.md).
+
+## 7. Gemeinsamer Neustartpunkt
+
+Wird eine Arbeitsweise umgestellt, gibt es einen Neustartpunkt für alle beteiligten Konten und Prozesse. Er gilt erst, wenn alle sechs Bedingungen belegt sind:
+
+1. Arbeitsstände gesichert
+2. offene Aufgaben eindeutig zugeordnet
+3. neue Grundlagen verfügbar
+4. ihre Konsistenz geprüft
+5. Wiederaufnahme technisch vorbereitet (und an einem echten Ablauf erprobt)
+6. nötige menschliche Freigaben vorhanden
+
+Danach laden die Prozesse zuerst die neuen Grundlagen und nehmen ihre Arbeit selbst wieder auf. Wo ein Konto von aussen nicht steuerbar ist, gehört das in die Liste der Systemlücken.
+
+## 8. Wahrheit
+
+Erst nachsehen, dann behaupten. Tatsache, Annahme, Vorschlag und Entscheid auseinanderhalten. Fehlende Prüfmöglichkeiten offen nennen. «Erledigt» erst nach Prüfung am Ziel.
