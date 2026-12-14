@@ -96,4 +96,13 @@ _7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des M
 _8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren._
 _9 Prozesse, Beziehungen und alle Waren-, Geld- und Informationsflüsse laufen nach einheitlichen Stammdaten (Agora und TEIKEI Intelligence): genau die Spalten aus https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/produzentenstammdatensatz.md und …/koordinationsstammdatensatz.md verwenden – nichts eigenes erfinden._
 _10 Neuer Schreibtisch: Der Unsortierte Eingang steht oben («Hier anfangen»). Beim ersten Sortieren (Abendaufgabe) die Abschnitte füllen und den Bereich unverändert als «━ 5 UNSORTIERTER EINGANG» unter «4 Abschluss» verschieben._
+_11 Fassung dieser Vorlage: R2.6 vom 14.12.2026. Ist die Fassung in teikei-offen neuer, ergänze die Notiz nach der neuen Fassung, ohne Inhalte zu löschen, und setze darüber eine Zeile «⤓ Neue Vorlage R… am TT.MM.JJJJ – was sich geändert hat». Wichtige Änderungen meldet die Abendaufgabe zusätzlich im Cockpit._
 ```
+
+## Änderungen
+
+| Fassung | Datum | Was sich geändert hat |
+|---|---|---|
+| R2.6 | 14.12.2026 | Hier anfangen oben, Phasen, graue Hinweise, Laufender Chat und Bauauftrags-Chat, Für die KI 1–11, Stammdaten |
+
+Jede Kopie dieses Repositorys (auch auf einem eigenen Server) hat dieselbe Liste; abgleichen mit `git pull`.
