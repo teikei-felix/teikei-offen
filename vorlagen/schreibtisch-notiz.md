@@ -9,7 +9,7 @@ _Stand: TT.MM.JJJJ HH:MM · Vorlage R2.6 · von <KI oder Name>_
 
 ──━━━━━━━━━━━━━━━━━━━━━━
 ━ HIER ANFANGEN – UNSORTIERTER EINGANG
-_Einfach anfangen: alles hier hineinwerfen – Screenshots, Sprachaufnahmen, Links, Gedanken. Sortieren macht die KI über Nacht; danach steht dieser Bereich unten als «5 Unsortierter Eingang»._
+_Dein Bereich – einfach anfangen: alles hier hineinwerfen. Die KI sortiert über Nacht; danach steht dieser Bereich unten._
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 *
@@ -23,7 +23,7 @@ _Einfach anfangen: alles hier hineinwerfen – Screenshots, Sprachaufnahmen, Lin
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 ── 1 VORBEREITUNG ──────
-_Wo und womit gearbeitet wird – zuerst ausfüllen._
+_KI-Bereich – die KI trägt das ein und hält es aktuell._
 
 ⚠ LAUFENDER CHAT
 _Der Chat, der die Aufträge jetzt abwickelt. Ohne ihn geht der Schreibtisch verloren._
@@ -45,7 +45,7 @@ Umgebung · Projekt:
 _Text, der den laufenden Chat startet – kopieren und senden._
 
 ── 2 ARBEITSBEREICH ──────
-_Was erreicht werden soll und wie es steht._
+_KI-Bereich – die KI führt Stand und Häkchen nach._
 
 ▸ Auf einen Blick
 _Stand und wer gerade dran ist._
@@ -55,9 +55,9 @@ Wer ist dran: noch keiner zugeordnet
 ▸ Ziel
 _Woran wir merken, dass es erreicht ist._
 
-▸ Arbeitsstränge
-_Die einzelnen Aufgaben, je eine Zeile._
-noch keiner zugeordnet
+▸ Stand der Arbeitsstränge
+_Je Strang ein Kästchen. Die KI hakt ab, sobald er am Ziel geprüft erledigt ist._
+☐ noch keiner zugeordnet
 
 ▸ Weitere Chats
 _Andere Chats zu diesem Thema, mit Link._
@@ -75,13 +75,14 @@ _Was als Nächstes passiert und wer es tut._
 noch keiner zugeordnet
 
 ── 3 EINGANG ──────
-_Was neu dazukommt; die Abendaufgabe ordnet es ein._
+_KI-Bereich – hier steht, was die KI schon einsortiert hat._
 
 ▸ Sortierter Eingang
 _Schon eingeordnet: wann, woher, was, wohin übernommen._
 TT.MM. HH:MM · Herkunft · Inhalt · wohin
 
 ── 4 ABSCHLUSS ──────
+_Dein Bereich – du hakst ab._
 ☐ Schreibtisch schliessen
 _Erst ankreuzen, wenn alle Arbeitsstränge erledigt sind; die KI archiviert dann._
 
