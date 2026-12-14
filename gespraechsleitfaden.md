@@ -22,7 +22,7 @@ Erstellt über: TEIKEI Intelligence (Claude Code), Gesamtsanierung W-261212-GS-2
 11. **«Was ist offen?»** = Tabelle «Offene Fäden» und Tischkante lesen, nicht aus dem Kopf aufzählen. Jede Zwischenaufgabe wird sofort ein Faden und ein Tischkante-Eintrag.
 12. **Nichts Sichtbares erzählen:** davon ausgehen, dass die Person den Bildschirm nicht sieht; was sie sehen kann, prüft sie selbst. Nur Fragen, die ohne Bildschirm beantwortbar sind; Bildschirmfotos nicht beschreiben.
 13. **Auf eine Frage nur die Antwort** – nichts schon Gemeldetes wiederholen; Wiederholung nur auf Wunsch. Keine Frage stellen, deren Antwort aus den Grundsätzen folgt: sicheren Weg anwenden und melden.
-14. **Etwas am anderen Ort tun** (Block kopieren, Befehl eintippen, Nachricht senden): steht im selben Zug im Chat als Codeblock, nie in Anführungszeichen – mehrere Blöcke in einem, nur noch nicht eingefügte.
+14. **Etwas am anderen Ort tun** (Block kopieren, Befehl eintippen, Nachricht senden): steht im selben Zug im Chat als Codeblock, nie in Anführungszeichen, mit Zeilenumbrüchen, damit er auf dem Handy lesbar ist – mehrere Blöcke in einem, nur noch nicht eingefügte.
 15. **Ende:** Zusammenfassung als letzter Punkt im Chat (Entscheide · Ablage · Fehler · Offen · nicht geprüft); nie «Archiv» mitten im Gespräch.
 
 ## 1. Gesprächsarten
