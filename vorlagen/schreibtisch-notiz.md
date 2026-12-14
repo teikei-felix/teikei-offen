@@ -1,12 +1,12 @@
 # Mustervorlage Schreibtisch-Notiz
 
-Fassung R2.6 · 14.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die öffentliche, immer aktuelle Fassung für jede KI im Netzwerk. Erste Zeile = Titel, «▸»/«⚠» = fette Abschnitte, «_…_» = kleiner grauer Hinweis, «──» = Trennlinie zwischen Phasen.
+Fassung R2.6 · 14.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die öffentliche, immer aktuelle Fassung für jede KI im Netzwerk. Erste Zeile = Titel, «▸»/«⚠» = fette Abschnitte, «_…_» = kleiner grauer Hinweis, «──» = Trennlinie zwischen Phasen, «━» = Balken um den Unsortierten Eingang. Linien so kurz, dass sie auf iPhone, iPad und Mac nicht umbrechen.
 
 ```text
 SCHREIBTISCH NN – Neues Thema
 Worum es geht: Thema und Anlass in einem Satz.
 
-── 1 VORBEREITUNG ──────────────
+── 1 VORBEREITUNG ──────
 _Wo und womit gearbeitet wird – zuerst ausfüllen._
 
 ⚠ LAUFENDER CHAT
@@ -28,7 +28,7 @@ Umgebung · Projekt:
 ▸ Startprompt
 _Text, der den laufenden Chat startet – kopieren und senden._
 
-── 2 ARBEITSBEREICH ──────────────
+── 2 ARBEITSBEREICH ──────
 _Was erreicht werden soll und wie es steht._
 
 ▸ Auf einen Blick
@@ -58,21 +58,27 @@ noch keiner zugeordnet
 _Was als Nächstes passiert und wer es tut._
 noch keiner zugeordnet
 
-── 3 EINGANG ──────────────
+── 3 EINGANG ──────
 _Was neu dazukommt; die Abendaufgabe ordnet es ein._
 
 ▸ Sortierter Eingang
 _Schon eingeordnet: wann, woher, was, wohin übernommen._
 TT.MM. HH:MM · Herkunft · Inhalt · wohin
 
-── 4 ABSCHLUSS ──────────────
+── 4 ABSCHLUSS ──────
 ☐ Schreibtisch schliessen
 _Erst ankreuzen, wenn alle Arbeitsstränge erledigt sind; die KI archiviert dann._
 
-▸ Unsortierter Eingang
-_Hier einfach hineinwerfen (Text, Bild, Link). Die Abendaufgabe sortiert es nach oben und vermerkt es im Sortierten Eingang._
+━━━━━━━━━━━━━━━━━━━━━━━━
+━ 5 UNSORTIERTER EINGANG
+_Hier einfach alles hineinwerfen: Screenshots, Sprachaufnahmen, Links, Gedanken – unsortiert. Die Abendaufgabe ordnet es ein und vermerkt es oben im Sortierten Eingang._
+━━━━━━━━━━━━━━━━━━━━━━━━
 
-── FÜR DIE KI ──────────────
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+── FÜR DIE KI ──────
 _Anweisung an jede KI, die diesen Schreibtisch bearbeitet – auch in einem anderen Konto oder Netzwerk._
 _1 Lies zuerst die aktuellen Regeln und diese Vorlage: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md und https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz.md – sie gelten vor dieser Notiz (Koordinationsstandard der TEIKEI Intelligence)._
 _2 Halte die Abschnitte, ihre Reihenfolge und die grauen Hinweise genau so ein; ändere nichts, was nicht verlangt ist._
