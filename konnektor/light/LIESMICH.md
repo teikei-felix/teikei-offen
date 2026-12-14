@@ -83,9 +83,20 @@ Gut ist es, wenn jede Antwort kurz beginnt, am Schluss «Ich:», «Du:» und ein
 
 **Selbst anpassen:** Jeder Skill ist eine Textdatei ([skills](skills/)). Du darfst Ton, Beispiele und eigene Regeln ändern. Nicht ändern solltest du die Freigaben und die Formate des Koordinationsstandards – sie halten deine Ergebnisse anschlussfähig. Was du änderst, meldest du im Lernbrief.
 
+## Vorlagen und Stammdaten zum Herunterladen
+
+Deine KI liest diese Dateien direkt; du lädst sie nur hoch, wenn deine KI keinen Internetzugang hat.
+
+| Was | Datei | Wofür |
+|---|---|---|
+| Schreibtisch-Notiz | [../../vorlagen/schreibtisch-notiz.md](../../vorlagen/schreibtisch-notiz.md) | Ein Thema auf einem Schreibtisch: «Hier anfangen» oben, sortiert von der KI |
+| Produzenten-Stammdatensatz | [standard/produzentenstammdatensatz.md](standard/produzentenstammdatensatz.md) | Spalten für jede Datenbank zu Höfen und Werkstätten |
+| Koordinations-Stammdatensatz | [standard/koordinationsstammdatensatz.md](standard/koordinationsstammdatensatz.md) | Spalten für Bestellung, Logistik, Übergabe, Rückmeldung |
+| Koordinationsstandard Light | [standard/koordinationsstandard-light.md](standard/koordinationsstandard-light.md) | Grundregeln für den Anschluss |
+
 ## Anschlussfähig
 
 Was du in der Beta baust, bleibt gültig. Wird später der TEIKEI Konnektor dazwischengeschaltet, kommen Skills, Koordinationsstandard, Nummern und Lernbriefe über ihn statt über Dateien. Bis dahin ist deine KI mit keiner Software verbunden: Sie erzeugt Dateien und Entwürfe.
 
 ---
-Beta L2.1 · 2026-12-08 · Nachtrag vom 2026-12-08: Wiki-Verzeichnis als Projektdatei (Schritt 2) · Nachtrag vom 2026-12-09: zwei geplante Aufgaben (Schritt 2, Punkt 6)
+Beta L2.1 · 2026-12-08 · Nachtrag vom 2026-12-14: Vorlagen und Stammdaten zum Herunterladen · Nachtrag vom 2026-12-08: Wiki-Verzeichnis als Projektdatei (Schritt 2) · Nachtrag vom 2026-12-09: zwei geplante Aufgaben (Schritt 2, Punkt 6)
