@@ -6,6 +6,21 @@ Fassung R2.6 · 14.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die �
 SCHREIBTISCH NN – Neues Thema
 Worum es geht: Thema und Anlass in einem Satz.
 
+──━━━━━━━━━━━━━━━━━━━━━━
+━ HIER ANFANGEN – UNSORTIERTER EINGANG
+_Einfach anfangen: alles hier hineinwerfen – Screenshots, Sprachaufnahmen, Links, Gedanken. Sortieren macht die KI über Nacht; danach steht dieser Bereich unten als «5 Unsortierter Eingang»._
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+*
+*
+*
+*
+*
+*
+*
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
 ── 1 VORBEREITUNG ──────
 _Wo und womit gearbeitet wird – zuerst ausfüllen._
 
@@ -69,21 +84,6 @@ TT.MM. HH:MM · Herkunft · Inhalt · wohin
 ☐ Schreibtisch schliessen
 _Erst ankreuzen, wenn alle Arbeitsstränge erledigt sind; die KI archiviert dann._
 
-──━━━━━━━━━━━━━━━━━━━━━━
-━ 5 UNSORTIERTER EINGANG
-_Hier einfach alles hineinwerfen: Screenshots, Sprachaufnahmen, Links, Gedanken – unsortiert. Die Abendaufgabe ordnet es ein und vermerkt es oben im Sortierten Eingang._
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-*
-*
-*
-*
-*
-*
-*
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
 ── FÜR DIE KI ──────
 _Anweisung an jede KI, die diesen Schreibtisch bearbeitet – auch in einem anderen Konto oder Netzwerk._
 _1 Lies zuerst die aktuellen Regeln und diese Vorlage: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md und https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz.md – sie gelten vor dieser Notiz (Koordinationsstandard der TEIKEI Intelligence)._
@@ -95,4 +95,5 @@ _6 Wird ein alter Stand ersetzt: unverändert nach unten verschieben, mit «⤓ 
 _7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des Menschen; nichts löschen, nur archivieren._
 _8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren._
 _9 Prozesse, Beziehungen und alle Waren-, Geld- und Informationsflüsse laufen nach einheitlichen Stammdaten (Agora und TEIKEI Intelligence): genau die Spalten aus https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/produzentenstammdatensatz.md und …/koordinationsstammdatensatz.md verwenden – nichts eigenes erfinden._
+_10 Neuer Schreibtisch: Der Unsortierte Eingang steht oben («Hier anfangen»). Beim ersten Sortieren (Abendaufgabe) die Abschnitte füllen und den Bereich unverändert als «━ 5 UNSORTIERTER EINGANG» unter «4 Abschluss» verschieben._
 ```
