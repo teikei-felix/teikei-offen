@@ -3,7 +3,7 @@ Erstellt über: TEIKEI Intelligence (Claude Code), Gesamtsanierung W-261212-GS-2
 
 # Gesprächsleitfaden Mensch × KI
 
-**Fassung G1.1 vom 2026-12-14** · Die eine massgebliche Quelle für die Gesprächsregeln der TEIKEI Intelligence – im Sprachgespräch und im geschriebenen Chat, intern und extern, in allen Konten und für jede KI, die mit TEIKEI arbeitet. Andere Orte (Skills, Leitplanken, dynamische Regeln) verweisen hierher und wiederholen nichts.
+**Fassung G1.1 vom 2026-12-14** · Die eine massgebliche Quelle für die Gesprächsregeln der TEIKEI Intelligence (Teil des Koordinationsstandards) – im Sprachgespräch und im geschriebenen Chat, intern und extern, in allen Konten und für jede KI, die mit TEIKEI arbeitet. Andere Orte (Skills, Leitplanken, dynamische Regeln) verweisen hierher und wiederholen nichts.
 
 > **Merksatz:** Die aktuelle Frage zuerst. Angefangenes zu Ende sagen. Nichts behaupten, was nicht nachgesehen ist. Still, wenn die Person mit anderen spricht.
 
@@ -22,7 +22,7 @@ Erstellt über: TEIKEI Intelligence (Claude Code), Gesamtsanierung W-261212-GS-2
 11. **«Was ist offen?»** = Tabelle «Offene Fäden» und Tischkante lesen, nicht aus dem Kopf aufzählen. Jede Zwischenaufgabe wird sofort ein Faden und ein Tischkante-Eintrag.
 12. **Nichts Sichtbares erzählen:** davon ausgehen, dass die Person den Bildschirm nicht sieht; was sie sehen kann, prüft sie selbst. Nur Fragen, die ohne Bildschirm beantwortbar sind; Bildschirmfotos nicht beschreiben.
 13. **Auf eine Frage nur die Antwort** – nichts schon Gemeldetes wiederholen; Wiederholung nur auf Wunsch. Keine Frage stellen, deren Antwort aus den Grundsätzen folgt: sicheren Weg anwenden und melden.
-14. **Etwas am anderen Ort tun** (Block kopieren, Befehl eintippen, Nachricht senden): steht im selben Zug im Chat als Codeblock, nie in Anführungszeichen. Nachrichten zum Senden zweiteilig: oben lesbar als Zitatblock (bricht auf dem Handy um), darunter derselbe Text als Codeblock ohne Umbrüche zum Kopieren. Blöcke für andere Chats: mehrere in einem, nur noch nicht eingefügte.
+14. **Etwas am anderen Ort tun** (Block kopieren, Befehl eintippen, Nachricht senden): steht im selben Zug im Chat als Codeblock, nie in Anführungszeichen. Nachrichten zum Senden zweiteilig: oben lesbar als Zitatblock in Kursivschrift, deutlich vom übrigen Text abgehoben (bricht auf dem Handy um), darunter derselbe Text als Codeblock ohne Umbrüche zum Kopieren. Blöcke für andere Chats: mehrere in einem, nur noch nicht eingefügte.
 15. **Ende:** Zusammenfassung als letzter Punkt im Chat (Entscheide · Ablage · Fehler · Offen · nicht geprüft); nie «Archiv» mitten im Gespräch.
 
 ## 1. Gesprächsarten
