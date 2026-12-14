@@ -1,0 +1,85 @@
+# Mustervorlage Schreibtisch-Notiz
+
+Fassung R2.6 · 14.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die öffentliche, immer aktuelle Fassung für jede KI im Netzwerk. Erste Zeile = Titel, «▸»/«⚠» = fette Abschnitte, «_…_» = kleiner grauer Hinweis, «──» = Trennlinie zwischen Phasen.
+
+```text
+SCHREIBTISCH NN – Neues Thema
+Worum es geht: Thema und Anlass in einem Satz.
+
+── 1 VORBEREITUNG ──────────────
+_Wo und womit gearbeitet wird – zuerst ausfüllen._
+
+⚠ LAUFENDER CHAT
+_Der Chat, der die Aufträge jetzt abwickelt. Ohne ihn geht der Schreibtisch verloren._
+«Chatname»
+Link zum Chat
+
+▸ Bauauftrags-Chat
+_Hier entstand der Startprompt (vorheriger Chat)._
+«Chatname»
+Link zum Chat
+
+▸ Hier arbeiten
+_Konto, Einstieg und Umgebung für den laufenden Chat._
+Konto: teikeiwiki · teikeicsx · teikeibrain
+https://claude.ai/code
+Umgebung · Projekt:
+
+▸ Startprompt
+_Text, der den laufenden Chat startet – kopieren und senden._
+
+── 2 ARBEITSBEREICH ──────────────
+_Was erreicht werden soll und wie es steht._
+
+▸ Auf einen Blick
+_Stand und wer gerade dran ist._
+Stand: noch keiner zugeordnet
+Wer ist dran: noch keiner zugeordnet
+
+▸ Ziel
+_Woran wir merken, dass es erreicht ist._
+
+▸ Arbeitsstränge
+_Die einzelnen Aufgaben, je eine Zeile._
+noch keiner zugeordnet
+
+▸ Weitere Chats
+_Andere Chats zu diesem Thema, mit Link._
+noch keiner zugeordnet
+
+▸ Apps · Wiki · Dropbox
+_Wo die Unterlagen liegen._
+
+▸ Rollen · Menschen · Geld
+_Wer beteiligt ist und was es kostet._
+noch keiner zugeordnet
+
+▸ Nächster Schritt
+_Was als Nächstes passiert und wer es tut._
+noch keiner zugeordnet
+
+── 3 EINGANG ──────────────
+_Was neu dazukommt; die Abendaufgabe ordnet es ein._
+
+▸ Sortierter Eingang
+_Schon eingeordnet: wann, woher, was, wohin übernommen._
+TT.MM. HH:MM · Herkunft · Inhalt · wohin
+
+── 4 ABSCHLUSS ──────────────
+☐ Schreibtisch schliessen
+_Erst ankreuzen, wenn alle Arbeitsstränge erledigt sind; die KI archiviert dann._
+
+▸ Unsortierter Eingang
+_Hier einfach hineinwerfen (Text, Bild, Link). Die Abendaufgabe sortiert es nach oben und vermerkt es im Sortierten Eingang._
+
+── FÜR DIE KI ──────────────
+_Anweisung an jede KI, die diesen Schreibtisch bearbeitet – auch in einem anderen Konto oder Netzwerk._
+1 Lies zuerst die aktuellen Regeln und diese Vorlage: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md und https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz.md – sie gelten vor dieser Notiz (Koordinationsstandard der TEIKEI Intelligence).
+2 Halte die Abschnitte, ihre Reihenfolge und die grauen Hinweise genau so ein; ändere nichts, was nicht verlangt ist.
+3 Trage beim Start den laufenden Chat (Name und Link) und den Bauauftrags-Chat oben ein; fehlt etwas, ergänze es selbst.
+4 Arbeite die Arbeitsstränge ab und führe «Auf einen Blick» und «Nächster Schritt» nach jedem Schritt nach.
+5 Sortiere den Unsortierten Eingang: Inhalt an die passende Stelle, im Sortierten Eingang mit TT.MM. HH:MM · Herkunft · Inhalt · wohin vermerken.
+6 Wird ein alter Stand ersetzt: unverändert nach unten verschieben, mit «⤓ Älterer Stand – am TT.MM.JJJJ HH:MM von <wer> · gilt nicht mehr».
+7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des Menschen; nichts löschen, nur archivieren.
+8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren.
+```
