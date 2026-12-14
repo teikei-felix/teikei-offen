@@ -109,6 +109,7 @@ _10 Neuer Schreibtisch: Der Unsortierte Eingang steht oben («Hier anfangen»). 
 _11 Fassung dieser Vorlage: R2.6 vom 14.12.2026. Ist die Fassung in teikei-offen neuer, ergänze die Notiz nach der neuen Fassung, ohne Inhalte zu löschen, und setze darüber eine Zeile «⤓ Neue Vorlage R… am TT.MM.JJJJ – was sich geändert hat». Wichtige Änderungen meldet die Abendaufgabe zusätzlich im Cockpit._
 _12 Stand der Notiz: Nach jeder Änderung die Zeile «Stand:» unter dem Titel nachführen (Datum, Uhrzeit, Vorlage, wer). So sieht jeder auf einen Blick, wie aktuell der Schreibtisch ist._
 _13 Mehrere Konten, eine Quelle: Massgebend ist der Text im Repository; die Notiz zeigt ihn nur. Jeder Schreibtisch hat genau einen schreibenden Chat (der laufende Chat oben, eingetragen im Register der Schreibtische). Andere Konten und Chats schreiben nur in den Unsortierten Eingang, immer anhängen, nie überschreiben. Vor jedem Schreiben die Zeile «Stand:» lesen; ist sie neuer als der eigene Stand, zuerst übernehmen, dann schreiben._
+_14 Fragt jemand «Wie arbeite ich damit?»: Ablauf und Standardprompt stehen in https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz-ablauf.md – erklären und danach arbeiten._
 ```
 
 ## Änderungen
