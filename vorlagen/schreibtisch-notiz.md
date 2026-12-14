@@ -47,6 +47,14 @@ _Text, der den laufenden Chat startet – kopieren und senden._
 ── 2 ARBEITSBEREICH ──────
 _KI-Bereich – die KI führt Stand und Häkchen nach._
 
+▸ Stand des Schreibtischs
+_Die KI hakt ab, was am Ziel geprüft ist._
+☐ Schreibtisch angelegt
+☐ Laufender Chat arbeitet
+☐ Notiz auf dem neuesten Stand
+☐ Unsortierter Eingang eingeordnet
+☐ Alle Arbeitsstränge erledigt
+
 ▸ Auf einen Blick
 _Stand und wer gerade dran ist._
 Stand: noch keiner zugeordnet
