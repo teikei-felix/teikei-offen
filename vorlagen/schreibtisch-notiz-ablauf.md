@@ -23,6 +23,17 @@ Fassung 1 · 14.12.2026 · gehört zur Vorlage `vorlagen/schreibtisch-notiz.md` 
 8. Daten zu Produzenten, Bestellungen, Logistik nur mit den Spalten der Stammdatensätze (`konnektor/light/standard/`).
 9. Neue Vorlagen-Fassung in teikei-offen: Notiz ergänzen, Zeile «⤓ Neue Vorlage …» setzen.
 
+## Schliessen und was mit der Notiz passiert
+
+1. Du kreuzt «Schreibtisch schliessen» an (oder die KI meldet: alles abgehakt – du bestätigst).
+2. Die KI prüft: keine offene Frage, kein offener Faden, Eingang leer.
+3. Die Notiz kommt in den Ordner «Archiv», der Titel bekommt «z)» davor; der laufende Chat ebenso.
+4. Im Register steht der Schreibtisch als geschlossen mit Datum. Die Nummer wird nicht neu vergeben. Gelöscht wird nichts.
+
+## Bestehende Schreibtische auf eine neue Vorlage bringen
+
+In der Nacht baut die KI die Notiz nach der neuen Vorlage auf; der bisherige Inhalt kommt in den Unsortierten Eingang und wird dann eingeordnet. Schreibtische, an denen ein Mensch gerade arbeitet, bekommen nur Anhänge.
+
 ## Standardprompt – wenn jemand fragt «Wie arbeite ich damit?»
 
 ```

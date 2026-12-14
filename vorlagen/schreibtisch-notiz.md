@@ -110,6 +110,7 @@ _11 Fassung dieser Vorlage: R2.6 vom 14.12.2026. Ist die Fassung in teikei-offen
 _12 Stand der Notiz: Nach jeder Änderung die Zeile «Stand:» unter dem Titel nachführen (Datum, Uhrzeit, Vorlage, wer). So sieht jeder auf einen Blick, wie aktuell der Schreibtisch ist._
 _13 Mehrere Konten, eine Quelle: Massgebend ist der Text im Repository; die Notiz zeigt ihn nur. Jeder Schreibtisch hat genau einen schreibenden Chat (der laufende Chat oben, eingetragen im Register der Schreibtische). Andere Konten und Chats schreiben nur in den Unsortierten Eingang, immer anhängen, nie überschreiben. Vor jedem Schreiben die Zeile «Stand:» lesen; ist sie neuer als der eigene Stand, zuerst übernehmen, dann schreiben._
 _14 Fragt jemand «Wie arbeite ich damit?»: Ablauf und Standardprompt stehen in https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz-ablauf.md – erklären und danach arbeiten._
+_15 Schreibtisch schliessen: Hat der Mensch «Schreibtisch schliessen» angekreuzt oder sind alle Stränge abgehakt und der Mensch bestätigt, prüft die KI, dass nichts offen ist (Tischkante, Fragen, Eingang leer). Dann: Notiz in den Ordner «Archiv», Titel mit «z)» davor, Laufenden Chat mit «z)» umbenennen, im Register als geschlossen mit Datum vermerken. Die Nummer bleibt vergeben; nichts wird gelöscht._
 ```
 
 ## Änderungen
