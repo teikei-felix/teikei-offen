@@ -31,3 +31,16 @@ Jede eigene Software muss diese Objekte liefern bzw. empfangen können. «Liefer
 
 **Datenweitergabe:** Personendaten nur, soweit für die Übergabe nötig; Beträge und Zahlungsdaten nie an Organisator:innen, Höfe, Lager oder Logistik (FL-011).
 
+---
+
+## Fassungen und Updates (angenommen 14.12.2026)
+
+So erfahren eigene Systeme von neuen Fassungen, zum Beispiel die App eines Hofes, die diesen Datensatz über die Schnittstelle nutzt:
+
+- **Fassungsnummer:** Jeder Datensatz trägt eine eigene Fassung (oben unter «Fassung»).
+- **Schema und Änderungsliste:** Beides liegt hier in teikei-offen. Es ist die eine Quelle, die sich überallhin spiegeln lässt, auch auf eigene Server.
+- **Nur ergänzend:** Neue Felder kommen dazu, bestehende bleiben.
+- **Ankündigung mit Frist:** Jede neue Fassung wird angekündigt. Die alte bleibt zwölf Monate gültig, im selben Takt wie die Grundkostendeckung.
+- **Eigene Systeme melden ihre Fassung:** Sie holen Neues selbst, über die Schnittstelle oder durch Abruf aus diesem Repository (`git pull`).
+
+Der Änderungspfad im Allgemeinen steht im [Koordinationsstandard Light, Abschnitt 7](koordinationsstandard-light.md#7-fassungen-und-änderungspfad).

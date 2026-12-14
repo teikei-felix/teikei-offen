@@ -61,5 +61,13 @@ Ein Beitrag für Chapter 100 braucht: `titel`, `text` (in eigenen Worten), `them
 ## 6. Gestaltung
 Schrift: Oswald (Titel), Nunito (Text). Ruhig, viel Weissraum, ein hervorgehobener Handlungsknopf je Seite. Farben (Stand Vorschlag): Schwarz `#000000`, Weiss `#FFFFFF`, Hellgrau `#E3E1DD`, Petrol `#002C3B` (Aktives), Mint `#C2F3C5` (Fragen), Limette `#EDFF6C` nur für den einen Handlungsknopf, Schrift darauf schwarz. Drucke und PDFs immer hell.
 
+## 7. Fassungen und Änderungspfad
+Angenommen am 14.12.2026. Ändern sich Vorlagen, Regeln oder Stammdatensätze, sollen alle davon erfahren: Menschen in ihren Notizen, KIs in ihren Unterlagen und eigene Systeme, die dezentral laufen.
+1. **Eine Quelle:** Jede Fassung und ihre Änderungsliste liegen hier in teikei-offen und lassen sich per `git pull` überallhin spiegeln, auch ohne ständige Verbindung.
+2. **Jede Vorlage nennt ihre Fassung:** Eine KI vergleicht die Fassung mit der Quelle und ergänzt Neues mit der Zeile «⤓ Neue Vorlage». Bestehender Inhalt bleibt unverändert.
+3. **Nur ergänzend:** Neue Fassungen fügen hinzu, sie nehmen nichts weg. Muss doch etwas wegfallen, wird es mit Frist angekündigt.
+4. **Frist:** Eine alte Fassung bleibt zwölf Monate gültig.
+5. **Meldung:** Wichtige Änderungen gehen als Nachricht an alle, die mit dem Standard arbeiten.
+
 ---
-Koordinationsstandard Light · Entwurf L0.4 · 2026-12-08
+Koordinationsstandard Light · Entwurf L0.5 · 2026-12-14

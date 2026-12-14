@@ -201,3 +201,17 @@ Zum Stammdatensatz der anbietenden Station gehört das Gegenstück der abnehmend
 - **Schon beschrieben:** die Idee des Produzentendatenstamms im öffentlichen Wiki, die Felder des Hofmoduls zur Grundkostendeckung, das Objekt «Hof» im Vertrag zur Schnittstelle der Agora.
 - **Neu in diesem Entwurf:** ein Feldkatalog mit Pflichtstufe und Sichtbarkeit, derselbe Kern für alle Ebenen, der Zusatz je Ebene, die Ebene «international» und die Bedarfsseite als Gegenstück.
 - **Noch offen:** das technische Format für den Austausch, die Felder der Charge, die Rechte fremder Software und der Umgang mit Personendaten – diese Punkte stehen in den Lücken des Schnittstellen-Vertrags.
+
+---
+
+## Fassungen und Updates (angenommen 14.12.2026)
+
+So erfahren eigene Systeme von neuen Fassungen, zum Beispiel die App eines Hofes, die diesen Datensatz über die Schnittstelle nutzt:
+
+- **Fassungsnummer:** Jeder Datensatz trägt eine eigene Fassung (oben unter «Fassung»).
+- **Schema und Änderungsliste:** Beides liegt hier in teikei-offen. Es ist die eine Quelle, die sich überallhin spiegeln lässt, auch auf eigene Server.
+- **Nur ergänzend:** Neue Felder kommen dazu, bestehende bleiben.
+- **Ankündigung mit Frist:** Jede neue Fassung wird angekündigt. Die alte bleibt zwölf Monate gültig, im selben Takt wie die Grundkostendeckung.
+- **Eigene Systeme melden ihre Fassung:** Sie holen Neues selbst, über die Schnittstelle oder durch Abruf aus diesem Repository (`git pull`).
+
+Der Änderungspfad im Allgemeinen steht im [Koordinationsstandard Light, Abschnitt 7](koordinationsstandard-light.md#7-fassungen-und-änderungspfad).
