@@ -69,12 +69,12 @@ TT.MM. HH:MM · Herkunft · Inhalt · wohin
 ☐ Schreibtisch schliessen
 _Erst ankreuzen, wenn alle Arbeitsstränge erledigt sind; die KI archiviert dann._
 
-━━━━━━━━━━━━━━━━━━━━━━━━
+──━━━━━━━━━━━━━━━━━━━━━━
 ━ 5 UNSORTIERTER EINGANG
 _Hier einfach alles hineinwerfen: Screenshots, Sprachaufnahmen, Links, Gedanken – unsortiert. Die Abendaufgabe ordnet es ein und vermerkt es oben im Sortierten Eingang._
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
-
+✱  ✱  ✱   hier hineinkopieren   ✱  ✱  ✱
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
