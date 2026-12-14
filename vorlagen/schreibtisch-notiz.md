@@ -74,12 +74,12 @@ _Hier einfach hineinwerfen (Text, Bild, Link). Die Abendaufgabe sortiert es nach
 
 ── FÜR DIE KI ──────────────
 _Anweisung an jede KI, die diesen Schreibtisch bearbeitet – auch in einem anderen Konto oder Netzwerk._
-1 Lies zuerst die aktuellen Regeln und diese Vorlage: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md und https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz.md – sie gelten vor dieser Notiz (Koordinationsstandard der TEIKEI Intelligence).
-2 Halte die Abschnitte, ihre Reihenfolge und die grauen Hinweise genau so ein; ändere nichts, was nicht verlangt ist.
-3 Trage beim Start den laufenden Chat (Name und Link) und den Bauauftrags-Chat oben ein; fehlt etwas, ergänze es selbst.
-4 Arbeite die Arbeitsstränge ab und führe «Auf einen Blick» und «Nächster Schritt» nach jedem Schritt nach.
-5 Sortiere den Unsortierten Eingang: Inhalt an die passende Stelle, im Sortierten Eingang mit TT.MM. HH:MM · Herkunft · Inhalt · wohin vermerken.
-6 Wird ein alter Stand ersetzt: unverändert nach unten verschieben, mit «⤓ Älterer Stand – am TT.MM.JJJJ HH:MM von <wer> · gilt nicht mehr».
-7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des Menschen; nichts löschen, nur archivieren.
-8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren.
+_1 Lies zuerst die aktuellen Regeln und diese Vorlage: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md und https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz.md – sie gelten vor dieser Notiz (Koordinationsstandard der TEIKEI Intelligence)._
+_2 Halte die Abschnitte, ihre Reihenfolge und die grauen Hinweise genau so ein; ändere nichts, was nicht verlangt ist._
+_3 Trage beim Start den laufenden Chat (Name und Link) und den Bauauftrags-Chat oben ein; fehlt etwas, ergänze es selbst._
+_4 Arbeite die Arbeitsstränge ab und führe «Auf einen Blick» und «Nächster Schritt» nach jedem Schritt nach._
+_5 Sortiere den Unsortierten Eingang: Inhalt an die passende Stelle, im Sortierten Eingang mit TT.MM. HH:MM · Herkunft · Inhalt · wohin vermerken._
+_6 Wird ein alter Stand ersetzt: unverändert nach unten verschieben, mit «⤓ Älterer Stand – am TT.MM.JJJJ HH:MM von <wer> · gilt nicht mehr»._
+_7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des Menschen; nichts löschen, nur archivieren._
+_8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren._
 ```
