@@ -24,4 +24,4 @@ Die Regelseite liegt gleich lautend auch in der Ablage (Dropbox), im Repository 
 - Produzentenstammdatensatz: konnektor/light/standard/produzentenstammdatensatz.md
 - Koordinationsstammdatensatz: konnektor/light/standard/koordinationsstammdatensatz.md
 
-Jede Datenbank zu Produzenten, Bestellungen oder Logistik nutzt diese Feldnamen als Spalten.
+Grundsatz: Prozesse und Beziehungen sowie alle Waren-, Geld- und Informationsflüsse (Transaktionen) laufen nach einheitlichen Stammdaten – dem Produzentenstammdatensatz und dem Koordinationsstammdatensatz. Massgebend sind die Stammdaten auf der Agora und in der TEIKEI Intelligence; jede andere Datenbank übernimmt deren Spalten.

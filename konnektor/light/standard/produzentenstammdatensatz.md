@@ -2,6 +2,7 @@
 
 - **Kennung:** KS-003 · **Fassung:** R0.2 Entwurf, öffentlich seit 14.12.2026 (Auftrag der Produktverantwortung Agora)
 - **Zweck:** Gleiche Felder für alle anbietenden Stationen auf allen sechs Ebenen – vom Garten bis zum Ursprungsverbund.
+- **Grundsatz:** Prozesse und Beziehungen sowie alle Waren-, Geld- und Informationsflüsse (Transaktionen) laufen nach einheitlichen Stammdaten – dem Produzentenstammdatensatz und dem Koordinationsstammdatensatz. Massgebend sind die Stammdaten auf der Agora und in der TEIKEI Intelligence; jede andere Datenbank übernimmt deren Spalten.
 - **Regel:** Wer eine Datenbank zu Produzenten oder Abläufen baut, nutzt genau diese Feldnamen als Spalten. Fehlt ein Feld, leer lassen, nicht erfinden; neue Felder als Vorschlag (Lernbrief, Punkt «teikei»).
 - **Quelle:** TEIKEI Intelligence, offener Koordinationsstandard. Schutz und Gegenseitigkeit: Name und Weiterentwicklung bleiben beim TEIKEI Netzwerk.
 
