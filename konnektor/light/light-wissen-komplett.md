@@ -196,7 +196,7 @@ Eingang bei TEIKEI (ungeprüft) → Prüfung durch einen Menschen → «teikei»
 Fassung L0.4 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 **Was das ist:** Die wenigen Formatregeln, die heute schon gelten, damit Dokumente, Seiten, Daten und Code später zusammenpassen. Der Gedanke dahinter: Genormt werden nur die Übergänge – wie bei einer Schraube M10 –, nicht, wie ein Hof oder eine Region innen arbeitet.
-**Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard und der Produzenten-Stammdatensatz. Deren Felder folgen in einer nächsten Fassung. Bis dahin gilt: Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
+**Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank. Bis dahin gilt: Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
 
 ## 1. Allgemeine Formate
 - Zeichensatz UTF-8. Datum `JJJJ-MM-TT`, Zeit `HH:MM` mit Zeitzone (ISO 8601).

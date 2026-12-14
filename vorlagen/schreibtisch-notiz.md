@@ -88,4 +88,5 @@ _5 Sortiere den Unsortierten Eingang: Inhalt an die passende Stelle, im Sortiert
 _6 Wird ein alter Stand ersetzt: unverändert nach unten verschieben, mit «⤓ Älterer Stand – am TT.MM.JJJJ HH:MM von <wer> · gilt nicht mehr»._
 _7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des Menschen; nichts löschen, nur archivieren._
 _8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren._
+_9 Werden Daten zu Produzenten, Bestellungen oder Logistik angelegt: genau die Spalten aus https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/produzentenstammdatensatz.md und https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/koordinationsstammdatensatz.md verwenden – nichts eigenes erfinden._
 ```

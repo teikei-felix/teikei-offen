@@ -17,3 +17,11 @@ Keine Mailadressen, keine Schlüssel oder Zugangsdaten, keine Preise, keine Vert
 ## Gleicher Wortlaut an anderen Orten
 
 Die Regelseite liegt gleich lautend auch in der Ablage (Dropbox), im Repository teikei-intelligence und im Wiki. Wer sie ändert, führt alle vier Orte im selben Zug nach.
+
+
+## Stammdatensätze (Spalten für Datenbanken)
+
+- Produzentenstammdatensatz: konnektor/light/standard/produzentenstammdatensatz.md
+- Koordinationsstammdatensatz: konnektor/light/standard/koordinationsstammdatensatz.md
+
+Jede Datenbank zu Produzenten, Bestellungen oder Logistik nutzt diese Feldnamen als Spalten.
