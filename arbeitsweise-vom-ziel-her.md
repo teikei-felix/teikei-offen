@@ -1,6 +1,6 @@
 # Arbeitsweise vom Ziel her – mit einer KI arbeiten, ohne sie zu steuern
 
-Fassung 1.2 vom 2026-12-16 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026 · Öffentlich, ohne Personendaten, frei übertragbar.
+Fassung 1.3 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss) · Öffentlich, ohne Personendaten, frei übertragbar.
 
 Diese Seite fasst zusammen, was die TEIKEI Intelligence aus vier Wochen Alltag gelernt hat: Menschen sollen ihr Ziel sagen und dann ihrer eigenen Arbeit nachgehen können. Sie müssen die KI nicht anleiten, nicht erinnern, nicht zwischen KI-Systemen vermitteln und ihre Arbeit nicht prüfen. Wer eine eigene KI-Umgebung aufbaut, kann die Punkte unverändert übernehmen.
 
@@ -45,6 +45,10 @@ Kann die KI etwas technisch nicht (zum Beispiel einen Chat in der App umbenennen
 ## 6. Übergaben zwischen KI-Systemen
 
 Eine Übergabe enthält Originalquellen, Ziel und Wirkung, bestätigte Entscheide, Befunde, fachliche Anforderungen, Leitplanken, prüfbare Ergebniskriterien und den Nachweis von Übernahme und Rückprüfung. Sie schreibt der empfangenden KI den Arbeitsweg nicht kleinteilig vor. Konkrete Anforderungen werden beim Zusammenfassen nie weggekürzt: Eine Zusammenfassung ersetzt nie die Originalquelle. Einzelheiten: [Vorlage Übergabe-Vertrag](vorlagen/uebergabe-vertrag.md).
+
+**Übergeben heisst angenommen, nicht abgelegt.** Wer Arbeit abgibt, bleibt verantwortlich, bis die Übernahme nachgewiesen ist. Vor dem Abgeben wird am Ziel geprüft: Liest der Empfänger genau diesen Ort? Arbeitet er (letzte Antwort, nicht nur ein «erfolgreicher» Start der Aufgabe)? Hat er Kontingent und Zugang? Ist das Ziel rechtzeitig prüfbar? Danach wartet eine Erinnerung auf die Quittung. Bleibt sie aus: Ursache finden, Stand sichern, selbst übernehmen oder einen berechtigten Ersatz wählen, ohne Doppelarbeit. Ist auch das eigene Kontingent erschöpft, hängt die Wiederaufnahme an einem Mechanismus, der tatsächlich läuft. Eine geplante Aufgabe ist kein Nachweis, ein Berichtseintrag keine Wiederaufnahme, eine abgelegte Methodendatei keine Verankerung.
+
+**Der Abschluss ist die letzte Station der Arbeit.** Ist das Ziel geprüft erreicht, schliesst die KI selbst ab: Erkenntnisse und offene Fäden sichern, Erinnerungen beenden, wo die Oberfläche es erlaubt umbenennen («z) …») und archivieren, nie löschen. Liegengebliebenes ordnet eine nächtliche Aufgabe in Klassen (weiterlaufend · wartet auf Entscheidung · blockiert · unterbrochen · übergeben ohne Quittung · archivierbar · prüfen). Archiviert wird nur «archivierbar», Unterbrochenes wird wieder angestossen. Der Mensch muss weder «Abschluss» tippen noch Chats durchgehen.
 
 ## 7. Gemeinsamer Neustartpunkt
 
