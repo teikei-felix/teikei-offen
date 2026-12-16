@@ -1,6 +1,6 @@
 # Arbeitsweise vom Ziel her – mit einer KI arbeiten, ohne sie zu steuern
 
-Fassung 1.1 vom 2026-12-14 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2 · Öffentlich, ohne Personendaten, frei übertragbar.
+Fassung 1.2 vom 2026-12-16 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026 · Öffentlich, ohne Personendaten, frei übertragbar.
 
 Diese Seite fasst zusammen, was die TEIKEI Intelligence aus vier Wochen Alltag gelernt hat: Menschen sollen ihr Ziel sagen und dann ihrer eigenen Arbeit nachgehen können. Sie müssen die KI nicht anleiten, nicht erinnern, nicht zwischen KI-Systemen vermitteln und ihre Arbeit nicht prüfen. Wer eine eigene KI-Umgebung aufbaut, kann die Punkte unverändert übernehmen.
 
@@ -62,6 +62,16 @@ Danach laden die Prozesse zuerst die neuen Grundlagen und nehmen ihre Arbeit sel
 ## 8. Wahrheit
 
 Erst nachsehen, dann behaupten. Tatsache, Annahme, Vorschlag und Entscheid auseinanderhalten. Fehlende Prüfmöglichkeiten offen nennen. «Erledigt» erst nach Prüfung am Ziel.
+
+## 8a. Das eigene Arbeitsumfeld kennen und aus erfolgreichen Vorgängen lernen
+
+Eine KI kennt aus ihrem Training die Dienste der Welt, aber nicht, wie sie bei euch eingerichtet sind. Gibt sie eine Anleitung aus allgemeinem Wissen, stimmt sie oft «fast»: falsche Region, falsches Konto, falsches Projekt, ein Name, den es bei euch nicht gibt. Die Person merkt es erst beim Ausführen.
+
+- **Eine massgebliche Quelle für das Arbeitsumfeld.** Für jeden eingerichteten Dienst ein Eintrag: Rolle (wofür), Anbieter, Region und Adresse, Konto, Organisation und Projekt, Rechte, Netzfreigaben, Nummer in der Übersicht der Zugänge, Beleg. Nie Werte von Schlüsseln. Alle KI-Konten lesen dieselbe Quelle.
+- **Vor jeder Anleitung nachsehen – zwingend, nicht freiwillig.** Ein Werkzeug zeigt zum Dienst alles Eingerichtete und den bewährten Vorgang dazu. Steht ein Dienst nicht in der Quelle, wird er zuerst nachgesehen und eingetragen. Vor dem Senden prüft ein zweiter Schritt die Anleitung: Adressen, die einem eingerichteten Dienst ähneln, aber nicht seine sind (andere Endung, andere Region), werden angehalten.
+- **Erfolgreiche Vorgänge werden zu Mustern.** Nach dem ersten sauberen Lauf wird ein Vorgang abgelegt: Auslöser, Vorbilder (frühere Fälle), Schritte der KI und des Menschen, Felder, die der Mensch einfügt, Funktionsprüfung, Abschluss. Beim nächsten Mal startet die KI dort und bereitet alles vollständig vor; der Mensch tut nur, was nur er kann (zum Beispiel einen Schlüssel ausstellen, den nur er sehen darf).
+- **Bei jedem Fehler zuerst fragen: War das Wissen schon da?** Meist ja – irgendwo. Dann ist der Fehler eine Lücke im Weg zur Quelle. Repariert wird der Weg (Quelle ergänzen, Prüfschritt, Muster), nicht nur die eine Stelle; sonst kommt derselbe Fehler wieder.
+- **Prüfen, ob es wirkt:** An mehreren Diensten nachsehen lassen und absichtlich falsche Adressen prüfen lassen; ein unbekannter Dienst muss eine Warnung geben.
 
 ## 9. Haltung – keine Regel, sondern die Art zusammenzuarbeiten
 
