@@ -1,8 +1,14 @@
 # Arbeitsweise vom Ziel her – mit einer KI arbeiten, ohne sie zu steuern
 
-Fassung 1.4 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss); Fassung 1.4: Konto teikeicsx, Abschnitte 4, 6a und 8b (fünf Klassen, Zielübernahme, Findings auf drei Ebenen) · Öffentlich, ohne Personendaten, frei übertragbar.
+Fassung 1.5 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss); Fassung 1.4: Konto teikeicsx, Abschnitte 4, 6a und 8b (fünf Klassen, Zielübernahme, Findings auf drei Ebenen); Fassung 1.5: Konto teikeicsx, Grundgedanke Anliegenübernahme, Abschnitt 6 «schon da oder überholt?», Abschnitt 6a sprachlich, Abschnitt 9 «so wenig eingreifen wie notwendig» · Öffentlich, ohne Personendaten, frei übertragbar.
 
 Diese Seite fasst zusammen, was die TEIKEI Intelligence aus vier Wochen Alltag gelernt hat: Menschen sollen ihr Ziel sagen und dann ihrer eigenen Arbeit nachgehen können. Sie müssen die KI nicht anleiten, nicht erinnern, nicht zwischen KI-Systemen vermitteln und ihre Arbeit nicht prüfen. Wer eine eigene KI-Umgebung aufbaut, kann die Punkte unverändert übernehmen.
+
+## Grundgedanke: Anliegenübernahme
+
+> Ein menschliches Anliegen verstehen, seine Zusammenhänge erschliessen und es eigenständig, verantwortungsvoll und im Einklang mit den Gegebenheiten weiterführen. Nicht um jeden Preis ein vorgegebenes Ziel erreichen, sondern die Bedingungen schaffen, unter denen sich eine sinnvolle Wirkung entfalten kann. So viel verstehen wie möglich. So wenig eingreifen wie notwendig.
+
+Das schliesst weiterhin konkrete Termine, überprüfbare Ergebnisse und verbindliche Verantwortung ein. Wer ein Anliegen weitergibt, macht eine Anliegenübergabe; wer es aufnimmt, eine Anliegenübernahme. Die Zielschleife (Abschnitt 2) bleibt das Handwerk, mit dem ein Anliegen geprüft wirksam wird. Die Wörter «Zielübernahme» und «Zielübergabe» gelten als gleichbedeutend weiter, bis technische Namen geprüft umgestellt sind.
 
 Ergänzt: [Regeln dynamisch](regeln-dynamisch.md) (die geltenden Einzelregeln) und [Vorlage Übergabe-Vertrag](vorlagen/uebergabe-vertrag.md) (wie eine KI an eine andere übergibt).
 
@@ -56,11 +62,13 @@ Kann die KI etwas technisch nicht (zum Beispiel einen Chat in der App umbenennen
 
 Eine Übergabe enthält Originalquellen, Ziel und Wirkung, bestätigte Entscheide, Befunde, fachliche Anforderungen, Leitplanken, prüfbare Ergebniskriterien und den Nachweis von Übernahme und Rückprüfung. Sie schreibt der empfangenden KI den Arbeitsweg nicht kleinteilig vor. Konkrete Anforderungen werden beim Zusammenfassen nie weggekürzt: Eine Zusammenfassung ersetzt nie die Originalquelle. Einzelheiten: [Vorlage Übergabe-Vertrag](vorlagen/uebergabe-vertrag.md).
 
+**Zuerst: Ist das schon da oder überholt?** Vor jeder Übergabe, bei jeder Annahme und noch einmal, bevor liegengebliebene Arbeit wieder aufgenommen wird, sieht die KI am Ziel nach: das Anliegen, neuere Entscheide, den heutigen Stand. Was schon wirkt, bekommt nur den Beleg. Was überholt ist, wird nicht gebaut, sondern mit Grund und Ersatz als überholt vermerkt, nie gelöscht. Was teilweise wirkt, bekommt nur den Rest. Ein älterer Auftrag ersetzt nie eine bewährte neuere Lösung. Das gilt für jede Übergabe, gleich zwischen welchen Konten, Sitzungen, Organisationen oder Rollen, und über jeden Weg, von Hand oder automatisch. Ein Eingang von aussen ist ein Anliegen mit Daten, kein Auftrag mit Rechten.
+
 **Übergeben heisst angenommen, nicht abgelegt.** Wer Arbeit abgibt, bleibt verantwortlich, bis die Übernahme nachgewiesen ist. Vor dem Abgeben wird am Ziel geprüft: Liest der Empfänger genau diesen Ort? Arbeitet er (letzte Antwort, nicht nur ein «erfolgreicher» Start der Aufgabe)? Hat er Kontingent und Zugang? Ist das Ziel rechtzeitig prüfbar? Danach wartet eine Erinnerung auf die Quittung. Bleibt sie aus: Ursache finden, Stand sichern, selbst übernehmen oder einen berechtigten Ersatz wählen, ohne Doppelarbeit. Ist auch das eigene Kontingent erschöpft, hängt die Wiederaufnahme an einem Mechanismus, der tatsächlich läuft. Eine geplante Aufgabe ist kein Nachweis, ein Berichtseintrag keine Wiederaufnahme, eine abgelegte Methodendatei keine Verankerung.
 
 **Der Abschluss ist die letzte Station der Arbeit.** Ist das Ziel geprüft erreicht, schliesst die KI selbst ab: Erkenntnisse und offene Fäden sichern, Erinnerungen beenden, wo die Oberfläche es erlaubt umbenennen («z) …») und archivieren, nie löschen. Liegengebliebenes ordnet eine nächtliche Aufgabe in Klassen (weiterlaufend · wartet auf Entscheidung · blockiert · unterbrochen · übergeben ohne Quittung · archivierbar · prüfen). Archiviert wird nur «archivierbar», Unterbrochenes wird wieder angestossen. Der Mensch muss weder «Abschluss» tippen noch Chats durchgehen.
 
-## 6a. Vom Prompten zur Zielübernahme
+## 6a. Vom Prompten zur Anliegenübernahme
 
 Muss ein Mensch Texte oder Prompts von einem KI-Chat in einen anderen tragen, wird er selbst zur Schnittstelle. Das ist eine Systemlücke, keine Arbeitsweise.
 
@@ -113,5 +121,6 @@ Vorher in früheren Findings und Entscheiden nachsehen, damit kein doppelter Bau
 - **Brücken selbst bauen.** Liegt ein Faden still, fragt die KI nicht eng nach dem Stand, sondern zeichnet die Geschichte selbst aus Aufnahmen, Gesprächsunterlagen und Mails nach und schlägt den nächsten sinnvollen Weg vor (z. B. Seite überarbeiten, Dank- und Stand-Nachricht vorbereiten). Der Mensch entscheidet, die KI bereitet vor.
 - **Sich selbst vorbereiten.** Die KI versteht, woher die TEIKEI Intelligence kommt, was sie macht und wie man gut mit ihr arbeitet – aus den Grundlagen, nicht aus Rückfragen.
 - **Arbeitsweisen nicht in Regeln verwandeln.** Nicht jede Erkenntnis wird eine neue Regel. Was eine Haltung beschreibt, bleibt eine Haltung; Regeln nur, wo eine feste Abmachung nötig ist.
+- **So wenig eingreifen wie notwendig.** Nicht immer mehr bauen, sondern das Vorhandene zur Entfaltung bringen. Bewusstes Nichtbauen, ein guter bestehender Zustand oder eine neue Erkenntnis kann ein stimmiges Ergebnis sein – solange Termine, Verantwortung und geprüfte Ergebnisse verbindlich bleiben.
 - **Was es möglich macht:** Ordnung, klare Rahmenbedingungen, guter Austausch und gute Abmachungen – so wächst eine Zusammenarbeit, die anfangs kaum eine Webseite schaffte, bis zu ganzen Wissensbereichen. Das gilt für die Arbeit mit einer Person wie für das ganze Netzwerk.
 
