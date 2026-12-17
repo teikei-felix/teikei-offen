@@ -1,6 +1,6 @@
 # Arbeitsweise vom Ziel her – mit einer KI arbeiten, ohne sie zu steuern
 
-Fassung 1.5 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss); Fassung 1.4: Konto teikeicsx, Abschnitte 4, 6a und 8b (fünf Klassen, Zielübernahme, Findings auf drei Ebenen); Fassung 1.5: Konto teikeicsx, Grundgedanke Anliegenübernahme, Abschnitt 6 «schon da oder überholt?», Abschnitt 6a sprachlich, Abschnitt 9 «so wenig eingreifen wie notwendig» · Öffentlich, ohne Personendaten, frei übertragbar.
+Fassung 1.6 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss); Fassung 1.4: Konto teikeicsx, Abschnitte 4, 6a und 8b (fünf Klassen, Zielübernahme, Findings auf drei Ebenen); Fassung 1.5: Konto teikeicsx, Grundgedanke Anliegenübernahme, Abschnitt 6 «schon da oder überholt?», Abschnitt 6a sprachlich, Abschnitt 9 «so wenig eingreifen wie notwendig»; Fassung 1.6: Konto teikeicsx, Abschnitt 8c «Vorlage ändern heisst den Bereich prüfen» (Finding 17.12.2026 zur Vollständigkeit der Mustervorlagen; Rückweg: Fassung 1.5) · Öffentlich, ohne Personendaten, frei übertragbar.
 
 Diese Seite fasst zusammen, was die TEIKEI Intelligence aus vier Wochen Alltag gelernt hat: Menschen sollen ihr Ziel sagen und dann ihrer eigenen Arbeit nachgehen können. Sie müssen die KI nicht anleiten, nicht erinnern, nicht zwischen KI-Systemen vermitteln und ihre Arbeit nicht prüfen. Wer eine eigene KI-Umgebung aufbaut, kann die Punkte unverändert übernehmen.
 
@@ -114,6 +114,17 @@ Ein Fehlerfund (Finding) wird nicht nur an der sichtbaren Stelle behoben:
 - **C – die Ursache in der Arbeitsweise:** Warum konnte es entstehen? Den Weg verbessern (Quelle, Prüfschritt, Reihenfolge, Muster), nicht eine weitere Einzelregel anhängen.
 
 Vorher in früheren Findings und Entscheiden nachsehen, damit kein doppelter Bauauftrag entsteht.
+
+## 8c. Vorlage ändern heisst den Bereich prüfen
+
+Eine Vorlage (Mustervorlage, Seitenart, Kopf-Baustein, der überall wirkt) trägt viele Seiten und Abläufe. Wer sie verbessert, kann leicht etwas verlieren, das vorher funktionierte – oft einen seltenen Fall, an den beim Umbau niemand dachte.
+
+- **Anwendungsfälle aufschreiben.** Jede Vorlage führt die Liste ihrer tatsächlich vorhandenen Fälle, je mit einem Merkmal, an dem man erkennt, dass der Fall abgedeckt ist. Ermittelt wird sie aus dem Bestand (wo wird die Vorlage heute genutzt?), nicht aus dem Gedächtnis.
+- **Bei jeder Änderung prüft ein Werkzeug den ganzen Bereich – von selbst, nicht auf Zuruf:** alle Vorlagen desselben Bereichs mit Stand, alle Seiten und Werkzeuge, die die Vorlage nutzen (mitprüfen), die Fälle gegen die frühere Fassung und gegen den Bestand, das Zusammenspiel mit dem gemeinsamen Seitenkopf.
+- **Fehler beheben, nicht Funktion weglassen.** Fehlt ein Fall, der vorher funktionierte, gilt die Änderung als nicht bestanden. Ein Fall darf nur wegfallen, wenn er belegt überholt ist: «überholt – Grund – Ersatz».
+- **Keine Freigabe vor vollständiger Prüfung.** Ohne erfasste Fälle wird eine Vorlage nicht freigegeben. Die Prüfung wird nur ergänzt, nie gelockert.
+- **Alte Aufträge zum selben Gegenstand einordnen,** bevor gebaut wird: schon da, überholt, stillstehend, Konflikt oder Doppelarbeit – damit nichts doppelt entsteht und nichts Funktionierendes beschädigt wird (verbindet sich mit «schon da oder überholt?» in Abschnitt 6).
+- **Prüfen, ob es wirkt:** absichtlich eine neue Fassung ohne einen bekannten Fall vorlegen – die Prüfung muss sie anhalten.
 
 ## 9. Haltung – keine Regel, sondern die Art zusammenzuarbeiten
 
