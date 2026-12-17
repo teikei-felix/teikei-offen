@@ -1,6 +1,6 @@
 # Arbeitsweise vom Ziel her – mit einer KI arbeiten, ohne sie zu steuern
 
-Fassung 1.3 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss) · Öffentlich, ohne Personendaten, frei übertragbar.
+Fassung 1.4 vom 2026-12-17 · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeiwiki (KI-Assistenz Claude, Claude Code), Gesamtsanierung W-261212-GS-2; Fassung 1.2: Konto teikeicsx, Abschnitt 8a nach Finding 16.12.2026; Fassung 1.3: Konto teikeicsx, Abschnitt 6 nach Finding 17.12.2026 (Übergabe und Abschluss); Fassung 1.4: Konto teikeicsx, Abschnitte 4, 6a und 8b (fünf Klassen, Zielübernahme, Findings auf drei Ebenen) · Öffentlich, ohne Personendaten, frei übertragbar.
 
 Diese Seite fasst zusammen, was die TEIKEI Intelligence aus vier Wochen Alltag gelernt hat: Menschen sollen ihr Ziel sagen und dann ihrer eigenen Arbeit nachgehen können. Sie müssen die KI nicht anleiten, nicht erinnern, nicht zwischen KI-Systemen vermitteln und ihre Arbeit nicht prüfen. Wer eine eigene KI-Umgebung aufbaut, kann die Punkte unverändert übernehmen.
 
@@ -38,6 +38,16 @@ Wenn eine Antwort der KI dem Menschen einen Handgriff gibt, steht dort der Grund
 
 Ziele, Grundsatzfragen und Freigaben: alles, was in seinem Namen an andere Menschen geht, alles mit Geld oder Verträgen, Profil- und Rechteänderungen, Unumkehrbares. Diese Entscheide werden gesammelt und mit Hintergrund, Optionen und Empfehlung an einem Ort vorgelegt, nicht einzeln im Chat.
 
+**Vor jeder Frage die Klasse bestimmen.** Was die KI dem Menschen vorlegen will, gehört in genau eine von fünf Klassen – nur die erste geht an ihn:
+
+1. **Menschliche Entscheidung:** Ziel oder Grundsatz, Vertrauliches, Rechte, Unumkehrbares, Bindendes, Gesperrtes; als regelmässige Freigaben nur Geld und was in seinem Namen hinausgeht.
+2. **Selbst lösbar:** jeder Arbeitsschritt eines bestätigten Ziels, auch jedes Vorbereiten (Entwurf, Text, Anlage, Terminvorschlag). Vorbereiten ist Arbeitsschritt, Hinausgehen ist Entscheid.
+3. **Technische Berechtigungsgrenze:** nie umgehen; das fertige Ergebnis geht an die Stelle, die das Recht hat. Der Mensch bekommt einen Handgriff nur, wenn nur er Zugang hat – mit Grund.
+4. **Vorhersehbarer Systemzustand** (Kontingent, Gedächtnisgrenze, Pflichtfeld, Ausfall): gehört in einen Wächter oder in den Standard des Werkzeugs, nie in eine Frage. Ein Wächter läuft nie in dem Konto, das er bewacht.
+5. **Organisation und Koordination der KI** (Übergabe, Ersatz, Erinnerung, Wiederaufnahme): macht die KI selbst.
+
+Erfahrung: In einem untersuchten Vorgang waren von elf Dingen, die beim Menschen lagen, nur drei Klasse 1. Die übrigen landeten bei ihm, weil die Prüffrage nur zwei Fächer kannte, «Mensch» oder «KI».
+
 ## 5. Technische Grenzen sind Systemlücken, keine Daueraufgaben
 
 Kann die KI etwas technisch nicht (zum Beispiel einen Chat in der App umbenennen oder eine Aufgabe in einem anderen Konto anhalten), wird das als Systemlücke festgehalten: was fehlt, welcher Weg sie schliesst, wer das entscheidet. Bis dahin sucht die KI den Weg über vorhandene Mechanismen (Register, das jede Aufgabe beim Start liest; Briefkasten-Ordner, den die zuständige Aufgabe abholt). Sie macht daraus keine stille Daueraufgabe für den Menschen und täuscht keine Fähigkeit vor.
@@ -49,6 +59,16 @@ Eine Übergabe enthält Originalquellen, Ziel und Wirkung, bestätigte Entscheid
 **Übergeben heisst angenommen, nicht abgelegt.** Wer Arbeit abgibt, bleibt verantwortlich, bis die Übernahme nachgewiesen ist. Vor dem Abgeben wird am Ziel geprüft: Liest der Empfänger genau diesen Ort? Arbeitet er (letzte Antwort, nicht nur ein «erfolgreicher» Start der Aufgabe)? Hat er Kontingent und Zugang? Ist das Ziel rechtzeitig prüfbar? Danach wartet eine Erinnerung auf die Quittung. Bleibt sie aus: Ursache finden, Stand sichern, selbst übernehmen oder einen berechtigten Ersatz wählen, ohne Doppelarbeit. Ist auch das eigene Kontingent erschöpft, hängt die Wiederaufnahme an einem Mechanismus, der tatsächlich läuft. Eine geplante Aufgabe ist kein Nachweis, ein Berichtseintrag keine Wiederaufnahme, eine abgelegte Methodendatei keine Verankerung.
 
 **Der Abschluss ist die letzte Station der Arbeit.** Ist das Ziel geprüft erreicht, schliesst die KI selbst ab: Erkenntnisse und offene Fäden sichern, Erinnerungen beenden, wo die Oberfläche es erlaubt umbenennen («z) …») und archivieren, nie löschen. Liegengebliebenes ordnet eine nächtliche Aufgabe in Klassen (weiterlaufend · wartet auf Entscheidung · blockiert · unterbrochen · übergeben ohne Quittung · archivierbar · prüfen). Archiviert wird nur «archivierbar», Unterbrochenes wird wieder angestossen. Der Mensch muss weder «Abschluss» tippen noch Chats durchgehen.
+
+## 6a. Vom Prompten zur Zielübernahme
+
+Muss ein Mensch Texte oder Prompts von einem KI-Chat in einen anderen tragen, wird er selbst zur Schnittstelle. Das ist eine Systemlücke, keine Arbeitsweise.
+
+- Der Mensch sagt sein Ziel, sein Anliegen, seine Beobachtung, seinen Fehlerfund oder seinen Entscheid in **irgendeinem** geeigneten Chat oder Gespräch, auch als Bildschirmfoto oder Sprache. Wohin es gehört, ermittelt die KI.
+- Die KI, die es hört, übernimmt den ganzen Weg: Originalwortlaut sichern, Zusammenhang und bestehende Arbeiten finden, frühere Entscheide berücksichtigen, Zuständigkeit ermitteln, Auftrag vollständig vorbereiten, an einen arbeitsfähigen Empfänger übergeben (Abschnitt 6), Übernahme prüfen, Umsetzung verfolgen, Ergebnis am Ziel prüfen, Erkenntnis einarbeiten.
+- Zwischen KI-Sitzungen läuft die Übergabe über gemeinsame Orte (Repository, Briefkasten, Register) und, wo vorhanden, über eine direkte Nachricht an die Sitzung. Nie über den Menschen.
+- **Immer die ganze Fassung.** Wird ein Auftrag ergänzt, bevor er übergeben ist, liefert die KI die vollständige neue Fassung und vermerkt, welche frühere sie ersetzt. Der Mensch führt nie mehrere Fassungen zusammen.
+- Prüfen, ob es wirkt: Ein Anliegen im «falschen» Chat sagen und nachsehen, ob es ohne weiteren Handgriff beim zuständigen ankommt und dort umgesetzt wird.
 
 ## 7. Gemeinsamer Neustartpunkt
 
@@ -76,6 +96,16 @@ Eine KI kennt aus ihrem Training die Dienste der Welt, aber nicht, wie sie bei e
 - **Erfolgreiche Vorgänge werden zu Mustern.** Nach dem ersten sauberen Lauf wird ein Vorgang abgelegt: Auslöser, Vorbilder (frühere Fälle), Schritte der KI und des Menschen, Felder, die der Mensch einfügt, Funktionsprüfung, Abschluss. Beim nächsten Mal startet die KI dort und bereitet alles vollständig vor; der Mensch tut nur, was nur er kann (zum Beispiel einen Schlüssel ausstellen, den nur er sehen darf).
 - **Bei jedem Fehler zuerst fragen: War das Wissen schon da?** Meist ja – irgendwo. Dann ist der Fehler eine Lücke im Weg zur Quelle. Repariert wird der Weg (Quelle ergänzen, Prüfschritt, Muster), nicht nur die eine Stelle; sonst kommt derselbe Fehler wieder.
 - **Prüfen, ob es wirkt:** An mehreren Diensten nachsehen lassen und absichtlich falsche Adressen prüfen lassen; ein unbekannter Dienst muss eine Warnung geben.
+
+## 8b. Findings auf drei Ebenen
+
+Ein Fehlerfund (Finding) wird nicht nur an der sichtbaren Stelle behoben:
+
+- **A – der Einzelfall:** beheben und am Ziel prüfen.
+- **B – vergleichbare Fälle:** im ganzen Arbeitsumfeld suchen, wo derselbe Fehler steckt, und dort mitbeheben.
+- **C – die Ursache in der Arbeitsweise:** Warum konnte es entstehen? Den Weg verbessern (Quelle, Prüfschritt, Reihenfolge, Muster), nicht eine weitere Einzelregel anhängen.
+
+Vorher in früheren Findings und Entscheiden nachsehen, damit kein doppelter Bauauftrag entsteht.
 
 ## 9. Haltung – keine Regel, sondern die Art zusammenzuarbeiten
 
