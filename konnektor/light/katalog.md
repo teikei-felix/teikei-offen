@@ -2,6 +2,10 @@
 
 Fassung L2.1 vom 2026-12-08. Deine KI liest diese Seite auf «Wochenernte» und schlägt dir vor, was zu deiner Arbeit passt. Installieren tust du selbst.
 
+**Fragebogen – zuerst die Gerätefrage:** Wo arbeitest du mit deiner KI? *Nur im Browser* (Handy oder Computer – keine App nötig, die App-Schritte entfallen) oder *mit der App*. Danach die Zeilen unten: Was passt zu deiner Arbeit?
+
+**Sprache:** Standard ist Englisch – das Paket [teikei-light-paket.zip](skills/zip/teikei-light-paket.zip) (P1.1) enthält alle sechs Skills auf Englisch; die deutsche Fassung liegt daneben als [teikei-light-paket-de.zip](skills/zip/teikei-light-paket-de.zip).
+
 | Skill | Fassung | Passt, wenn du … |
 |---|---|---|
 | teikei-leitplanken | L2.1 | immer |

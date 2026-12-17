@@ -2,6 +2,8 @@
 
 **Beta** · Fassung L2.1 vom 2026-12-08 · abgenommen von der Produktverantwortung Agora am 2026-12-08 · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
+> **English first:** Guest material that is not yet translated into every language uses English as the default. Take [anweisung-en.txt](anweisung-en.txt) and [teikei-light-paket.zip](skills/zip/teikei-light-paket.zip) (both English). This page is still in German; the English version is open.
+
 Mit dieser Seite richtest du deine eigene KI so ein, dass sie nach den Grundsätzen der TEIKEI Intelligence arbeitet: ruhig, ehrlich, mit Quellen – und so, dass deine Dokumente, Seiten, Daten und dein Code später zu anderen Höfen und Netzwerken passen. Du brauchst keinen Zugang zu TEIKEI.
 
 Dies ist der Zugang zur Beta-Version und zugleich eine Lernseite: Mit dem, was wir hier lernen, wird der TEIKEI Konnektor fertig gebaut und veröffentlicht. **Bitte gib diesen Link nicht weiter.** Teile gern deine Ergebnisse. Wer mitmachen will, meldet sich bei der Person, die dich begleitet.
@@ -20,15 +22,21 @@ Die Knöpfe heissen je nach Werkzeug und Sprache etwas anders. Kommst du nicht w
 3. Lade als Wissensdatei hoch: [light-wissen-komplett.md](light-wissen-komplett.md) (Datei öffnen › «Download raw file»). Sie enthält alle sechs Skills und den Koordinationsstandard Light.
 4. Lade als zweite Wissensdatei hoch: [wiki-verzeichnis.md](wiki-verzeichnis.md) – das Verzeichnis aller öffentlichen Seiten des TEIKEI Wiki. Deine KI sieht dort zuerst nach und nennt die Seite als Quelle.
 5. Schalte ein, was dein Werkzeug anbietet: Websuche, Dateien erstellen, Code ausführen.
-6. Stell die zwei geplanten Aufgaben ein: [aufgaben-vorlagen.md](aufgaben-vorlagen.md) – «Nutzerprofil pflegen» und «Gelerntes ablegen». Dann schaut deine KI jede Woche selbst zurück.
+6. Stell die drei geplanten Aufgaben ein: [aufgaben-vorlagen.md](aufgaben-vorlagen.md) – «Nutzerprofil pflegen», «Gelerntes ablegen» und «Lernbrief an die TEIKEI Intelligence». Dann schaut deine KI jede Woche selbst zurück.
 
 ### Claude
-1. Schalte in den Einstellungen unter «Fähigkeiten» die **Code-Ausführung und Dateierstellung** ein.
-2. Lade dort unter «Skills» die sechs Dateien aus [skills/zip](skills/zip/) einzeln hoch.
-3. Lege ein **Projekt** an und kopiere den grauen Block aus der [Anweisung](agent-anweisung.md) in die Projektanweisungen.
+Zuerst eine Frage: **Wo arbeitest du mit Claude?**
+- **Nur im Browser** (Handy oder Computer, auf claude.ai) – du brauchst keine App; alle Schritte gehen im Browser.
+- **Mit der Claude-App** – dieselben Schritte und Wörter, in der App.
+
+1. Schalte in den Einstellungen unter **«Funktionen»** den Schalter **«Dateien erstellen und bearbeiten»** ein (englisch «Create and edit files», schwedisch «Skapa och redigera filer»).
+2. Lade das Skill-Paket hoch – **eine Datei** für alle sechs Skills: [teikei-light-paket.zip](skills/zip/teikei-light-paket.zip) (Englisch, Standard) oder [teikei-light-paket-de.zip](skills/zip/teikei-light-paket-de.zip) (Deutsch). Am schnellsten über claude.ai/plugins/new/upload. Sonst: Einstellungen › **Plugins** › «Weitere Plugins suchen und hinzufügen →» › «Hinzufügen ▾» › «Plugin hochladen» › Datei hineinziehen oder «durchsuchen» › «Hochladen». Fertig, wenn «teikei-light-paket» unter «Deine Plugins» steht. Die sechs Einzeldateien liegen weiter in [skills/zip](skills/zip/).
+3. Lege ein **Projekt** an und kopiere die Anweisung in die Projektanweisungen: [anweisung-en.txt](anweisung-en.txt) (Englisch, Standard) oder den grauen Block aus der [Anweisung](agent-anweisung.md) (Deutsch).
 4. Lade ins Projekt die Datei [koordinationsstandard-light.md](standard/koordinationsstandard-light.md).
 5. Lade ins Projekt auch die Datei [wiki-verzeichnis.md](wiki-verzeichnis.md) – das Verzeichnis aller öffentlichen Seiten des TEIKEI Wiki. Es wird jede Nacht nachgeführt; hol dir etwa einmal im Monat die neue Fassung.
-6. Stell die zwei geplanten Aufgaben ein: [aufgaben-vorlagen.md](aufgaben-vorlagen.md).
+6. Stell die drei geplanten Aufgaben ein: [aufgaben-vorlagen.md](aufgaben-vorlagen.md).
+
+Die Wörter oben stammen von Bildschirmfotos der deutschen Claude-Oberfläche vom 17.12.2026; die englischen und schwedischen Wörter sind noch nicht am Bildschirm geprüft. Heisst ein Knopf bei dir anders, gilt, was du siehst – sag es im Lernbrief, dann ziehen wir diese Seite nach.
 
 ## 3. Eigenes Profil (5 Minuten, mit der KI)
 
@@ -99,4 +107,4 @@ Deine KI liest diese Dateien direkt; du lädst sie nur hoch, wenn deine KI keine
 Was du in der Beta baust, bleibt gültig. Wird später der TEIKEI Konnektor dazwischengeschaltet, kommen Skills, Koordinationsstandard, Nummern und Lernbriefe über ihn statt über Dateien. Bis dahin ist deine KI mit keiner Software verbunden: Sie erzeugt Dateien und Entwürfe.
 
 ---
-Beta L2.1 · 2026-12-08 · Nachtrag vom 2026-12-14: Vorlagen und Stammdaten zum Herunterladen · Nachtrag vom 2026-12-08: Wiki-Verzeichnis als Projektdatei (Schritt 2) · Nachtrag vom 2026-12-09: zwei geplante Aufgaben (Schritt 2, Punkt 6)
+Beta L2.1 · 2026-12-08 · Nachtrag vom 2026-12-17: Gerätefrage (Browser oder App), Wörter der Claude-Oberfläche («Funktionen», «Dateien erstellen und bearbeiten», «Plugins»), ein Skill-Paket statt sechs Dateien, Standardsprache Englisch, drei geplante Aufgaben · Nachtrag vom 2026-12-14: Vorlagen und Stammdaten zum Herunterladen · Nachtrag vom 2026-12-08: Wiki-Verzeichnis als Projektdatei (Schritt 2) · Nachtrag vom 2026-12-09: zwei geplante Aufgaben (Schritt 2, Punkt 6)
