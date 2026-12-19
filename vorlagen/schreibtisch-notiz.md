@@ -64,7 +64,7 @@ Wer ist dran: noch keiner zugeordnet
 _Woran wir merken, dass es erreicht ist._
 
 ▸ Stand der Arbeitsstränge
-_Je Strang ein Kästchen. Die KI hakt ab, sobald er am Ziel geprüft erledigt ist._
+_Je Strang ein Kästchen. Die KI hakt ab, sobald er am Ziel geprüft erledigt ist. Jeder Handgriff hat darunter einen Link – antippen statt suchen oder kopieren._
 ☐ noch keiner zugeordnet
 
 ▸ Weitere Chats
@@ -111,6 +111,7 @@ _12 Stand der Notiz: Nach jeder Änderung die Zeile «Stand:» unter dem Titel n
 _13 Mehrere Konten, eine Quelle: Massgebend ist der Text im Repository; die Notiz zeigt ihn nur. Jeder Schreibtisch hat genau einen schreibenden Chat (der laufende Chat oben, eingetragen im Register der Schreibtische). Andere Konten und Chats schreiben nur in den Unsortierten Eingang, immer anhängen, nie überschreiben. Vor jedem Schreiben die Zeile «Stand:» lesen; ist sie neuer als der eigene Stand, zuerst übernehmen, dann schreiben._
 _14 Fragt jemand «Wie arbeite ich damit?»: Ablauf und Standardprompt stehen in https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz-ablauf.md – erklären und danach arbeiten._
 _15 Schreibtisch schliessen macht die KI selbst: Sind alle Stränge geprüft abgehakt, keine Frage und kein Faden offen und der Eingang leer (oder hat der Mensch «Schreibtisch schliessen» angekreuzt), setzt die KI «z)» vor den Titel, verschiebt die Notiz selbst in den Ordner «Archiv», benennt den laufenden Chat mit «z)» um und vermerkt im Register «geschlossen» mit Datum. Der Mensch muss nichts verschieben. Die Nummer bleibt vergeben; nichts wird gelöscht._
+_16 Jeder Handgriff hat einen Klick-Link: Muss der Mensch etwas tun (einstellen, öffnen, eintragen, antworten), steht direkt unter dem Handgriff eine eigene Zeile [Was sich öffnet](https://…) mit der genauen Zielseite (Einstellungsseite, Profilseite, Chat, Dokument) – antippen statt suchen, kopieren oder abtippen. Kennt die KI die genaue Adresse nicht, sieht sie nach; eine erfundene Adresse nie (Wunsch Felix 19.12.2026 22:46; PZ-013, Regeln dynamisch 18e)._
 ```
 
 ## Änderungen
