@@ -14,7 +14,7 @@ Links steht die Karte, rechts das Programm, in der Hand das Handy mit dem Chat. 
 2. **Immer nur ein Schritt sichtbar,** mit «Teil 2 · Schritt 6 von 8» und einem Knopf «Erledigt – weiter».
 3. **Zuerst das richtige Konto.** Wer im Browser mit mehreren Konten angemeldet ist, arbeitet in einem privaten Fenster mit nur einem Konto. Sonst verwechseln manche Anbieter die Konten mitten im Ablauf.
 4. **Jedes sichtbare Feld nennen,** in der Reihenfolge des Bildschirms und mit genau dem Namen, der dort steht. Auch Felder, die so bleiben.
-5. **Alles, was man eintippen müsste, ist mit einem Klick kopierbar.** Im Chat steht es allein in einem Codeblock.
+5. **Alles, was man eintippen müsste, ist mit einem Klick kopierbar.** Im Chat steht es allein in einem Codeblock. Für einen Eintrag in eine Tabelle nennt die Karte Datei, Reiter und genaues Feld und gibt die ganze Zeile in einem Stück, ohne Passwort.
 6. **Ein echtes Bild vom Fenster** in jedem Schritt. Vorher zuschneiden: keine Zugangsdaten, keine fremden Namen.
 7. **Ein kleiner QR-Code in jedem Schritt** öffnet denselben Chat auf dem Handy. Darunter steht gross die Schrittnummer. Der Code allein sagt der KI nicht, wo der Mensch steht. «Schritt 6» oder ein Foto genügt.
 8. **«Fertig, wenn …»** sagt, was man sehen muss, bevor es weitergeht.
