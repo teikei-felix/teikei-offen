@@ -9,6 +9,7 @@ Fassung 1.0 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erste
 - [konstitution.md](konstitution.md) – Konstitution der Zusammenarbeit zwischen Mensch und KI (R1.0, abgenommen 15.12.2026): oberste Grundlage, frei zur Übernahme.
 - [regeln-dynamisch.md](regeln-dynamisch.md) – «Regeln der TEIKEI Intelligence – dynamisch». Jeder Chat liest sie vor seiner ersten Antwort ganz. Zum Lesen ohne Anmeldung: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/regeln-dynamisch.md
 - [arbeitsweise-vom-ziel-her.md](arbeitsweise-vom-ziel-her.md) – wie Menschen mit einer KI vom Ziel her arbeiten, ohne sie mit Prompts zu steuern (übertragbar).
+- [vorlagen/prozesskarte-hilfe-zur-selbsthilfe.md](vorlagen/prozesskarte-hilfe-zur-selbsthilfe.md) – Hilfe zur Selbsthilfe: wie eine KI Anleitungen baut, mit denen Menschen selbst etwas einrichten, mit Begleitung am Handy.
 - [konnektor/](konnektor/) – was der manuelle TEIKEI Konnektor braucht.
 
 ## Was hier nie liegt
