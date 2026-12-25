@@ -1,6 +1,6 @@
 # Mein Profil (Vorlage zum Ausfüllen)
 
-Fassung L2.1 vom 2026-12-08 · TEIKEI Intelligence Light. Ausfüllen (am besten mit der KI: «Hilf mir, mein Profil auszufüllen»), als eigene Datei speichern und bei deinem Agenten oder Projekt als Wissensdatei hochladen. Diese Vorlage enthält keine Daten. Dein Profil bleibt bei dir.
+Fassung L2.2 vom 2026-12-25 · TEIKEI Intelligence Light. Ausfüllen (am besten mit der KI: «Hilf mir, mein Profil auszufüllen»), als eigene Datei speichern und bei deinem Agenten oder Projekt als Wissensdatei hochladen. Diese Vorlage enthält keine Daten. Dein Profil bleibt bei dir.
 
 ## Mein Betrieb oder Vorhaben in drei Sätzen
 …
@@ -10,7 +10,7 @@ Fassung L2.1 vom 2026-12-08 · TEIKEI Intelligence Light. Ausfüllen (am besten 
 |---|---|
 | name | … |
 | art (hof · werkstatt · netzwerk) | … |
-| ebene (superlokal · lokal · regional · national · europaregional · international) | … |
+| ebene (super-lokal · lokal · regional · national · europa-regional · international) | … |
 | land, region, standort | … |
 | erzeugnisse | … |
 | arbeitsweise, nachweise | … |
@@ -37,4 +37,4 @@ Fassung L2.1 vom 2026-12-08 · TEIKEI Intelligence Light. Ausfüllen (am besten 
 - …
 
 ---
-Fassung L2.1 · 2026-12-08 · Seite «Light – Profil-Vorlage» im Ordner konnektor/light/ des Repositorys teikei-offen
+Fassung L2.2 · 2026-12-25 · L2.2: Werte des Feldes «ebene» wie im Koordinationsstandard Light geschrieben (mit Bindestrich) · Seite «Light – Profil-Vorlage» im Ordner konnektor/light/ des Repositorys teikei-offen
