@@ -65,5 +65,3 @@ Aus dem früheren Schaubild: Die TEIKEI Agora hilft außerdem, Risiken früh zu 
 > **Angebot und Verteilung:** Auf jeder Ebene – super-lokal, lokal, regional, national, Europa-regional – gibt es ein Angebot und eine Verteilung. Manchmal übernimmt beide dieselbe Stelle, manchmal zwei verschiedene. Die Ebene hängt am Weg zwischen Hof und Abnehmer, nicht am Hof. Sammellager und Verteillager gibt es nur für Ware über Ländergrenzen; im eigenen Land liefert der Hof direkt. Mehr dazu: [Angebot und Verteilung auf jeder Ebene](https://wiki.teikei.us/de/home/1_TEIKEI_Agora/Architektur-der-Agora/Marktplatz/ebenen#angebot-und-verteilung-zwei-aufgaben-auf-jeder-ebene).
 
 ---
-
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · mit Hilfe von KI (ChatGPT) erstellt, damit mehr Zeit für Begegnung bleibt

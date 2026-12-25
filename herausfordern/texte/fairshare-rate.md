@@ -83,4 +83,3 @@ Sie hilft, Lieferwege, Versorgungsmodelle und Entscheidungen miteinander zu verg
 ---
 
 ← [Buchstabe F](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar/buchstaben/f) · [Alle Begriffe A–Z](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar)
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · mit Hilfe von KI (ChatGPT) erstellt, damit mehr Zeit für Begegnung bleibt

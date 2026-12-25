@@ -143,5 +143,3 @@ KategorieResilienzTEIKEI Hoch durch Beziehung und VorfinanzierungGebana Abhängi
 KategorieZielTEIKEI SystemwandelGebana Verbesserung des bestehenden HandelsCrowdfarming Effizienterer Handel
 
 ---
-
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · mit Hilfe von KI (ChatGPT) erstellt, damit mehr Zeit für Begegnung bleibt

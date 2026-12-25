@@ -52,4 +52,3 @@ Grundkostenbeteiligungen tragen dazu bei, dass die Agora mehr sein kann als ein 
 ---
 
 ← [Grundkostenbeteiligung](https://wiki.teikei.us/de/home/1_TEIKEI_Agora/Überblick/Entwicklung-der-Agora/TEIKEI-Agora-3-Punkt-Null/grundkostenbeteiligung) · [Übersicht: Grundkostenbeteiligung](https://wiki.teikei.us/de/home/1_TEIKEI_Agora/Überblick/Entwicklung-der-Agora/TEIKEI-Agora-3-Punkt-Null/grundkostenbeteiligung) · [Was die Grundkostenbeteiligung finanziert ›](https://wiki.teikei.us/de/home/1_TEIKEI_Agora/Überblick/Entwicklung-der-Agora/TEIKEI-Agora-3-Punkt-Null/grundkostenbeteiligung/Was-die-Mitgliedschaft-finanziert)
-Von Felix Schröder, mit Unterstützung von KI (ChatGPT)

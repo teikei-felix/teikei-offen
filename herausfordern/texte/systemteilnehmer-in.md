@@ -144,4 +144,3 @@ Systemteilnehmer:innen sind keine Funktionär:innen eines Systems. Sie sind eige
 ---
 
 ← [Buchstabe S](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar/buchstaben/s) · [Alle Begriffe A–Z](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar)
-Von Felix Schröder, mit Unterstützung der TEIKEI Intelligence

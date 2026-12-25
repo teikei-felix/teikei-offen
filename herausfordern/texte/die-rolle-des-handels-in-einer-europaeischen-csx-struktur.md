@@ -66,5 +66,3 @@ Eine solche europäische Genossenschaft würde nicht nur wirtschaftliche Aufgabe
 Die Software, mit der das geschieht, gehört dabei nicht der Genossenschaft: Die Rechte an der TEIKEI Agora trägt heute die Agentur für solidarische Landwirtschaft in Europa. Sie hält die Agora als Möglichmacherin, bis die Übergabe an eine Stiftung im Verantwortungseigentum möglich ist, die die Agora nicht verkaufen kann, ihre Rechte für immer schützt und nur Lizenzen vergibt. Die Genossenschaft nutzt sie.
 
 ---
-
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · mit Unterstützung der TEIKEI Intelligence erstellt, damit mehr Zeit für Begegnung bleibt

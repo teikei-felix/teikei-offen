@@ -70,8 +70,5 @@ Jede Gemeinschaft darf zu den Zehn TEIKEI Prinzipien bis zu drei eigene Prinzipi
 
 [Alle Begriffe A–Z](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar)
 Quelle: Sprachgespräch der Produktverantwortung Agora vom 16.11.2026 (Chat W-261116-WP) mit Nachträgen vom 16. und 17.11.2026; Raster aus dem Lightwave-Prozess (Vision, Purpose, Werte, Missionen, Prinzipien, Absichten, Praktiken).
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · Erstellt mit Unterstützung der TEIKEI Intelligence, damit mehr Zeit für Begegnung bleibt
 
 ---
-
-Im Auftrag der Produktverantwortung Agora, Felix Schröder · Erstellt über: TEIKEI Intelligence · Konto brain, A1 Eingang, 17.11.2026

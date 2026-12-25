@@ -113,5 +113,3 @@ Zusammengestellt mit Unterstützung der TEIKEI Intelligence aus den verlinkten Q
 Fragen oder Gedanken dazu? [Kontaktiere uns](https://wiki.teikei.us/de/home/0_Einstieg-und-%C3%9Cberblick/Kontakt_%C3%9Cbersicht)
 
 ---
-
-Im Auftrag der Produktverantwortung Agora, Felix Schröder · Erstellt über: TEIKEI Intelligence · Konto csx

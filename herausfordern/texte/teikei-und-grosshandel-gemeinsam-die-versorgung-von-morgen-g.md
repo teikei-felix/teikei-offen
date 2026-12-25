@@ -198,5 +198,3 @@ statt sie gegeneinander auszuspielen.
 **Wir laden den Großhandel ein, diese Zukunft mitzudenken und mitzugestalten.** Wie ein erster Schritt aussehen kann, steht auf der Seite [TEIKEI und der Naturkost-Großhandel](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Verständnis/teikei-und-der-naturkost-grosshandel).
 
 ---
-
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · mit Hilfe von KI (ChatGPT) erstellt, damit mehr Zeit für Begegnung bleibt

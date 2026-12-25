@@ -149,5 +149,3 @@ Zusammengestellt von der TEIKEI-Redaktion mit Unterstützung von KI (ChatGPT, Cl
 Fragen oder Gedanken dazu? [Kontaktiere uns](https://wiki.teikei.us/de/home/0_Einstieg-und-%C3%9Cberblick/Kontakt_%C3%9Cbersicht)
 
 ---
-
-Im Auftrag der Produktverantwortung Agora, Felix Schröder · Erstellt über: TEIKEI Intelligence · Konto csx

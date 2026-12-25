@@ -128,5 +128,3 @@ Nachdem sichtbar geworden ist, wie das System mit Schwankungen und Ausfällen um
 Dort geht es um Zahlungsanbieter, Mehrwertsteuer sowie weitere Steuern und Abgaben, die erst im Moment der Weitergabe und Bezahlung wirksam werden.
 
 ---
-
-Von Felix Schröder, mit Unterstützung von KI (ChatGPT)

@@ -425,4 +425,3 @@ Gleichzeitig schafft sie die organisatorische Grundlage dafür, dass regionale V
 ---
 
 ← [Buchstabe R](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar/buchstaben/r) · [Alle Begriffe A–Z](https://wiki.teikei.us/de/home/0_Einstieg-und-Überblick/Glossar)
-Impulsgeber und Endfassung der Texte: Felix Schröder (TEIKEI) · mit Hilfe von KI (ChatGPT) erstellt, damit mehr Zeit für Begegnung bleibt

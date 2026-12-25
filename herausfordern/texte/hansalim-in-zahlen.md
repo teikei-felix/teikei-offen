@@ -92,5 +92,3 @@ Zusammengestellt mit Unterstützung der TEIKEI Intelligence aus den verlinkten Q
 Fragen oder Gedanken dazu? Kontaktiere uns
 
 ---
-
-Im Auftrag der Produktverantwortung Agora, Felix Schröder · Erstellt über: TEIKEI Intelligence · Konto csx
