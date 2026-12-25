@@ -1,8 +1,8 @@
 # Verzeichnis des öffentlichen TEIKEI Wiki
 
-**Fassung V1.0 vom 2026-12-08** · 1987 Seiten · wird jede Nacht nachgeführt; eine neue Fassung gibt es nur, wenn sich etwas geändert hat.
+**Fassung V1.0 vom 2026-12-08** · 1987 Seiten · Stand 08.12.2026; die regelmässige Nachführung ist noch nicht eingerichtet (Hinweis vom 2026-12-25).
 
-So brauchst du es: Suche hier zuerst nach dem Stichwort, öffne dann die Seite und nenne sie als Quelle. Steht etwas hier nicht, steht es im öffentlichen Teil des Wiki nicht – dann sag das und rate nicht.
+So brauchst du es: Suche hier zuerst nach dem Stichwort, öffne dann die Seite und nenne sie als Quelle. Steht etwas hier nicht, kann es neuer sein als dieses Verzeichnis: Such dann im Wiki selbst und sag, dass das Verzeichnis die Seite nicht kennt. Findest du auch dort nichts, sag das und rate nicht.
 
 Jede Zeile: Titel mit Link · ein Satz zum Inhalt · Schlagwörter · Stand.
 
