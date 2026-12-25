@@ -11,6 +11,7 @@ Fassung 1.0 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erste
 - [arbeitsweise-vom-ziel-her.md](arbeitsweise-vom-ziel-her.md) – wie Menschen mit einer KI vom Ziel her arbeiten, ohne sie mit Prompts zu steuern (übertragbar).
 - [vorlagen/prozesskarte-hilfe-zur-selbsthilfe.md](vorlagen/prozesskarte-hilfe-zur-selbsthilfe.md) – Hilfe zur Selbsthilfe: wie eine KI Anleitungen baut, mit denen Menschen selbst etwas einrichten, mit Begleitung am Handy.
 - [konnektor/](konnektor/) – was der manuelle TEIKEI Konnektor braucht.
+- [herausfordern/](herausfordern/LIESMICH.md) – «Fordere uns heraus»: das Modell von TEIKEI mit der eigenen KI prüfen, mit Gesprächsauftrag, Kerntexten und einem in kurze Teile geteilten Verzeichnis des öffentlichen TEIKEI Wiki (Entwurf, 25.12.2026).
 
 ## Was hier nie liegt
 

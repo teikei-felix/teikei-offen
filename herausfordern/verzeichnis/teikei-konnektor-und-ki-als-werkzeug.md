@@ -1,0 +1,18 @@
+# TEIKEI Konnektor und KI als Werkzeug
+
+Öffentliche Seiten des TEIKEI Wiki, Stand 08.12.2026. Übersicht aller Teile: https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/herausfordern/LIESMICH.md
+
+### Deutsch
+
+- [KI als Werkzeug](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug) – Einstiegsseite für eine verantwortliche KI-Nutzung im Dienst von Natur, Gemeinschaft, Selbstwirksamkeit und kommenden Generationen. · Schlagwörter: arbeitsgruppe, austausch, entwicklung-community, freundschaftliche-beziehungen, gemeinschaft · Stand 2026-12-08
+- [Die Reise des Elektrons](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/die-reise-des-elektrons) – Vom Bach und vom Scheunendach durchs Dorf bis zur kleinen Kiste im Keller – und Wort für Wort zurück an den Küchentisch: wie aus Strom eine Antwort wird, die wir KI nennen. · Schlagwörter: dezentral, elektron, energie, entwicklung-community, ki · Stand 2026-12-07
+- [Gut arbeiten mit Deiner KI](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/gut-arbeiten-mit-deiner-ki) – Zehn Gewohnheiten aus der täglichen Arbeit mit KI bei TEIKEI, gute Aufträge im Vorher-Nachher und Grundeinstellungen zum Kopieren – damit Deine KI vom ersten Chat an gut mit Dir ar · Schlagwörter: arbeitsanweisungen, arbeitskarte, einfach-erklärt, entwicklung-community, erst-nachsehen · Stand 2026-12-08
+- [KI als Werkzeug für Natur und Gemeinschaft](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/KI_als_Werkzeug_fuer_Natur_und_Gemeinschaft) – KI kann Dir helfen, Beobachtungen in Natur und Gemeinschaft zu ordnen und ins Handeln zu kommen – wenn Du sie mit einem klaren Auftrag führst. · Schlagwörter: arbeitsgruppe, austausch, entwicklung-community, freundschaftliche-beziehungen, gemeinschaft · Stand 2026-12-06
+- [Die Skills der TEIKEI Intelligence](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/skills-der-teikei-intelligence) – Ein Skill ist eine geschriebene Arbeitsanleitung für die KI: Ein Wort genügt, und sie weiss, wie es bei TEIKEI gemacht wird. · Schlagwörter: arbeitsanleitung, auslösewort, entwicklung-community, ernte, ki · Stand 2026-12-08
+- [Den Konnektor anschliessen – Wissen zwischen Netzwerken teilen](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/teikei-konnektor) – Drei Wege, mit dem TEIKEI Konnektor Wissen zwischen CSX-Netzwerken, Forschung und Höfen fliessen zu lassen – offene Schnittstelle und Gespräch. · Schlagwörter: bdeconomy, csa, entwicklung-community, forschung, gespräch · Stand 2026-12-08
+- [Was ist KI? Einfach erklärt](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/was-ist-ki) – KI ist ein Werkzeug, das mit Sprache rechnet. · Schlagwörter: agora, chapter-100, einfach-erklärt, einstieg, energie · Stand 2026-12-08
+- [Wie die TEIKEI Intelligence KI nutzt](https://wiki.teikei.us/de/home/7_Entwicklung_Community/KI_als_Werkzeug/wie-die-teikei-intelligence-ki-nutzt) – Die TEIKEI Intelligence ist die gemeinsame KI-Mitarbeiterin des Netzwerks: Sie schlägt vor, Menschen entscheiden. · Schlagwörter: der-fluss, entwicklung-community, haltung, ki, leitplanken · Stand 2026-12-08
+
+### English
+
+- [Connect to the Konnektor – sharing knowledge between networks](https://wiki.teikei.us/en/home/7_Entwicklung_Community/KI_als_Werkzeug/teikei-konnektor) – Three ways to let knowledge flow between CSX networks, research and farms with the TEIKEI Konnektor – open interface and dialogue. · Schlagwörter: bdeconomy, csa, entwicklung-community, freiheit, konnektor · Stand 2026-12-08
