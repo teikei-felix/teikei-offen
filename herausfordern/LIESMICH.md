@@ -1,6 +1,6 @@
 # Fordere uns heraus
 
-Fassung 0.9 vom 25.12.2026, Entwurf · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+Fassung 0.10 vom 25.12.2026, Entwurf · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
 
 Hier prüfst Du mit Deiner eigenen KI das Modell von TEIKEI, in etwa einer halben Stunde, getippt oder gesprochen.
 

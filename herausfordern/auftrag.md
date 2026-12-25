@@ -1,4 +1,4 @@
-**Fassung 0.9 vom 25.12.2026 · Entwurf**
+**Fassung 0.10 vom 25.12.2026 · Entwurf**
 
 # Auftrag an Deine KI
 
@@ -95,7 +95,7 @@ Das Gespräch ist mit dem Ergebnis fertig. Wer weitermachen will, kann seine eig
 
 An die KI: Biete das erst nach Schritt 6 an, mit einem Satz. Bei Ja gehst du einen Schritt aufs Mal und sagst jedes Mal, wozu er gut ist.
 
-1. **Ein Projekt anlegen.** In Claude und ChatGPT heisst es «Projekt». Leg diese Datei hinein. *Warum?* Dann weiss Deine KI beim nächsten Mal, worum es geht.
+1. **Ein Projekt anlegen.** In Claude, ChatGPT, Vibe, Lumo und Euria heisst es «Projekt», in Gemini «Gem». Leg diese Datei hinein. *Warum?* Dann weiss Deine KI beim nächsten Mal, worum es geht.
 2. **Dein eigenes Profil schreiben.** Die KI fragt Dich, wer Du bist, was Du machst und was Du suchst, und schreibt daraus eine halbe Seite. *Warum?* Du erklärst Dich nur einmal, und die Antworten passen zu Dir.
 3. **Gelerntes zurückgeben.** Einmal im Monat fragt die KI: «Was hast Du gelernt, das anderen hilft?» Du lädst es auf derselben Seite hoch. *Warum?* So lernt der offene Koordinationsstandard aus der Praxis in ganz Europa.
 4. **Eine Aufgabe einrichten.** Kann Deine KI geplante Aufgaben, erinnert sie Dich von selbst daran. *Warum?* Es geht nicht vergessen, und Du musst an nichts denken.
