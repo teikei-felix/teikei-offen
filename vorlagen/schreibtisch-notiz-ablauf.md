@@ -8,7 +8,7 @@ Fassung 1 · 14.12.2026 · gehört zur Vorlage `vorlagen/schreibtisch-notiz.md` 
 2. **Einfach anfangen.** Alles in «Hier anfangen – Unsortierter Eingang» werfen: Screenshots, Sprachaufnahmen, Links, Gedanken.
 3. **Die KI ordnet.** Über Nacht sortiert sie ein, füllt die Abschnitte und hakt ab, was erledigt ist. Die Zeile «Stand» oben zeigt, wann sie zuletzt dran war.
 4. **Dein Bereich, KI-Bereich.** Graue Zeilen sagen bei jeder Phase, wer dort schreibt. Du arbeitest nur im unsortierten Eingang und beim Abschluss.
-5. **Weiterarbeiten.** Oben steht der laufende Chat mit Link und Konto. Dort öffnen, weitermachen.
+5. **Weiterarbeiten.** Oben steht «Zuerst öffnen»: auf diesen Schreibtisch gehen, das genannte Browser-Profil öffnen, dann die Links darunter antippen. Ein Konto nach dem anderen.
 6. **Fertig.** Sind alle Stränge abgehakt, «Schreibtisch schliessen» ankreuzen; die KI archiviert.
 
 ## Für jede KI – Ablauf

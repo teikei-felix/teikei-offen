@@ -1,11 +1,11 @@
 # Mustervorlage Schreibtisch-Notiz
 
-Fassung R2.6 · 14.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die öffentliche, immer aktuelle Fassung für jede KI im Netzwerk. Erste Zeile = Titel, «▸»/«⚠» = fette Abschnitte, «_…_» = kleiner grauer Hinweis, «──» = Trennlinie zwischen Phasen, «━» = Balken um den Unsortierten Eingang. Linien so kurz, dass sie auf iPhone, iPad und Mac nicht umbrechen.
+Fassung R2.7 · 25.12.2026 · Quelle: TEIKEI Intelligence. Diese Datei ist die öffentliche, immer aktuelle Fassung für jede KI im Netzwerk. Erste Zeile = Titel, «▸»/«⚠» = fette Abschnitte, «_…_» = kleiner grauer Hinweis, «──» = Trennlinie zwischen Phasen, «━» = Balken um den Unsortierten Eingang. Linien so kurz, dass sie auf iPhone, iPad und Mac nicht umbrechen.
 
 ```text
 SCHREIBTISCH NN – Neues Thema
 Worum es geht: Thema und Anlass in einem Satz.
-_Stand: TT.MM.JJJJ HH:MM · Vorlage R2.6 · von <KI oder Name>_
+_Stand: TT.MM.JJJJ HH:MM · Vorlage R2.7 · von <KI oder Name>_
 
 ──━━━━━━━━━━━━━━━━━━━━━━
 ━ HIER ANFANGEN – UNSORTIERTER EINGANG
@@ -25,8 +25,12 @@ _Dein Bereich – einfach anfangen: alles hier hineinwerfen. Die KI sortiert üb
 ── 1 VORBEREITUNG ──────
 _KI-Bereich – die KI trägt das ein und hält es aktuell._
 
+⚠ ZUERST ÖFFNEN – ein Konto nach dem anderen
+_Am Mac, auf Schreibtisch NN. Je Fenster: 1. Rechtsklick auf Chrome, Profil wählen. 2. Springt der Mac weg, zurück auf Schreibtisch NN. 3. Rechtsklick auf Chrome, «Neues Fenster». 4. Nur die Links dieses Fensters antippen._
+
 ⚠ LAUFENDER CHAT
 _Der Chat, der die Aufträge jetzt abwickelt. Ohne ihn geht der Schreibtisch verloren._
+Fenster 1 · Chrome-Profil «<Profil>» · Konto <konto>
 «Chatname»
 Link zum Chat
 
@@ -106,7 +110,7 @@ _7 Nichts in fremdem Namen senden, nichts mit Geld oder Verträgen ohne Ja des M
 _8 Erst wenn alle Stränge geprüft erledigt sind: «Schreibtisch schliessen» ankreuzen und archivieren._
 _9 Prozesse, Beziehungen und alle Waren-, Geld- und Informationsflüsse laufen nach einheitlichen Stammdaten (Agora und TEIKEI Intelligence): genau die Spalten aus https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/produzentenstammdatensatz.md und …/koordinationsstammdatensatz.md verwenden – nichts eigenes erfinden._
 _10 Neuer Schreibtisch: Der Unsortierte Eingang steht oben («Hier anfangen»). Beim ersten Sortieren (Abendaufgabe) die Abschnitte füllen und den Bereich unverändert als «━ 5 UNSORTIERTER EINGANG» unter «4 Abschluss» verschieben._
-_11 Fassung dieser Vorlage: R2.6 vom 14.12.2026. Ist die Fassung in teikei-offen neuer, ergänze die Notiz nach der neuen Fassung, ohne Inhalte zu löschen, und setze darüber eine Zeile «⤓ Neue Vorlage R… am TT.MM.JJJJ – was sich geändert hat». Wichtige Änderungen meldet die Abendaufgabe zusätzlich im Cockpit._
+_11 Fassung dieser Vorlage: R2.7 vom 25.12.2026. Ist die Fassung in teikei-offen neuer, ergänze die Notiz nach der neuen Fassung, ohne Inhalte zu löschen, und setze darüber eine Zeile «⤓ Neue Vorlage R… am TT.MM.JJJJ – was sich geändert hat». Wichtige Änderungen meldet die Abendaufgabe zusätzlich im Cockpit._
 _12 Stand der Notiz: Nach jeder Änderung die Zeile «Stand:» unter dem Titel nachführen (Datum, Uhrzeit, Vorlage, wer). So sieht jeder auf einen Blick, wie aktuell der Schreibtisch ist._
 _13 Mehrere Konten, eine Quelle: Massgebend ist der Text im Repository; die Notiz zeigt ihn nur. Jeder Schreibtisch hat genau einen schreibenden Chat (der laufende Chat oben, eingetragen im Register der Schreibtische). Andere Konten und Chats schreiben nur in den Unsortierten Eingang, immer anhängen, nie überschreiben. Vor jedem Schreiben die Zeile «Stand:» lesen; ist sie neuer als der eigene Stand, zuerst übernehmen, dann schreiben._
 _14 Fragt jemand «Wie arbeite ich damit?»: Ablauf und Standardprompt stehen in https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/schreibtisch-notiz-ablauf.md – erklären und danach arbeiten._
@@ -115,12 +119,14 @@ _16 Jeder Handgriff hat einen Klick-Link: Muss der Mensch etwas tun (einstellen,
 _17 Jeder Link zu Claude nennt direkt darüber Konto (z. B. teikeicsx), Projektname, Chatname und ob der Chat besteht oder neu angelegt werden muss; muss er neu angelegt werden, steht der Startprompt als eigener Codeblock-Text dabei. Ist das Konto nicht festgestellt, steht das ausdrücklich da (Finding Felix 19.12.2026 22:49: Link öffnete im falschen Konto «Projekt nicht gefunden»)._
 _18 Der laufende Chat heisst genau wie seine Schreibtisch-Notiz («SCHREIBTISCH NN – Thema»), damit die Person ihn in der Chatliste sofort findet. Jeder Chat-Eintrag folgt dem Muster «Konto <konto> › Projekt «<Projekt>» › Chat [<Chatname>](<Link>) · besteht/neu» – Name als Link, Adresse nie ausgeschrieben; neu: Startprompt als eigener Codeblock (Finding Level 3 Felix 19.12.2026 23:05)._
 _19 Ganz oben, direkt unter «Stand:», steht «⚠ DU JETZT – nur das, sonst nichts»: der eine offene Handgriff des Menschen mit Klick-Link, Konto und Projekt, nummeriert; ist nichts offen, «nichts – die KI arbeitet». Darunter «⚠ LAUFENDER CHAT» im Muster aus Anweisung 18. Alles andere kurz darunter; keine langen Listen über dem Eingang (Finding Level 3 Felix 19.12.2026 23:09)._
+_20 Zuerst öffnen: Ein Link trägt kein Konto; er öffnet im zuletzt benutzten Chrome-Profil. Darum steht oben «⚠ ZUERST ÖFFNEN» mit der Nummer dieses Schreibtischs, und alle Links zu Claude stehen nach Konto geordnet unter einer Zeile «Fenster N · Chrome-Profil «…» · Konto …», nie gemischt. Der Profilname ist genau der aus dem Browser der Person, nie erraten. Gibt es nur ein Konto, genügt ein Fenster (Finding Felix 25.12.2026 15:51: falsches Konto und falscher Schreibtisch; Regeln dynamisch 18f)._
 ```
 
 ## Änderungen
 
 | Fassung | Datum | Was sich geändert hat |
 |---|---|---|
+| R2.7 | 25.12.2026 | «⚠ ZUERST ÖFFNEN», Links nach Konto mit Chrome-Profil geordnet, Für die KI 20. |
 | R2.6 | 14.12.2026 | Zeile «Stand:» unter dem Titel und Punkt 12 (14:16). |
 | R2.6 | 14.12.2026 | Hier anfangen oben, Phasen, graue Hinweise, Laufender Chat und Bauauftrags-Chat, Für die KI 1–11, Stammdaten |
 
