@@ -1,9 +1,9 @@
 # Koordinationsstandard – Light (Vorab-Fassung)
 
-Fassung L0.4 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+Fassung L0.6 vom 2026-12-25 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude); L0.6: Konto teikeibrain · English: [coordination-standard-light-en.md](coordination-standard-light-en.md)
 
 **Was das ist:** Die wenigen Formatregeln, die heute schon gelten, damit Dokumente, Seiten, Daten und Code später zusammenpassen. Der Gedanke dahinter: Genormt werden nur die Übergänge – wie bei einer Schraube M10 –, nicht, wie ein Hof oder eine Region innen arbeitet.
-**Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank. Bis dahin gilt: Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
+**Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank; beide sind noch Entwurf. Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
 
 ## 1. Allgemeine Formate
 - Zeichensatz UTF-8. Datum `JJJJ-MM-TT`, Zeit `HH:MM` mit Zeitzone (ISO 8601).
@@ -68,6 +68,7 @@ Angenommen am 14.12.2026. Ändern sich Vorlagen, Regeln oder Stammdatensätze, s
 3. **Nur ergänzend:** Neue Fassungen fügen hinzu, sie nehmen nichts weg. Muss doch etwas wegfallen, wird es mit Frist angekündigt.
 4. **Frist:** Eine alte Fassung bleibt zwölf Monate gültig.
 5. **Meldung:** Wichtige Änderungen gehen als Nachricht an alle, die mit dem Standard arbeiten.
+6. **Fassungsliste für Maschinen:** Die Datei [fassungen.json](../fassungen.json) nennt zu jeder Datei der Light-Fassung Fassung, Datum und Prüfsumme. Eine KI mit Internetzugang liest sie und sagt, was bei dir älter ist; ohne Internetzugang vergleichst du die Fassung im Kopf deiner Datei mit der Liste.
 
 ---
-Koordinationsstandard Light · Entwurf L0.5 · 2026-12-14
+Koordinationsstandard Light · Entwurf L0.6 · 2026-12-25 · L0.6: Kopf und Fusszeile nennen dieselbe Fassung, Satz zu den Stammdatensätzen berichtigt, Abschnitt 7 Punkt 6 (Fassungsliste), englische Fassung daneben · L0.5 (2026-12-14): Abschnitt 7

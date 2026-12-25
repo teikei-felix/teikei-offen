@@ -1,6 +1,6 @@
 # TEIKEI Intelligence Light – Wissen komplett
 
-Fassung L2.1 vom 2026-12-08 · eine Datei für Werkzeuge ohne Skills (Langdock, ChatGPT, Gemini). Enthält die sechs Skills und den Koordinationsstandard Light. Wird aus den Einzeldateien erzeugt – dort ändern, nicht hier.
+Fassung L2.2 vom 2026-12-25 · eine Datei für Werkzeuge ohne Skills (Langdock, ChatGPT, Gemini). Enthält die sechs Skills und den Koordinationsstandard Light (L0.6). Wird aus den Einzeldateien erzeugt (`_werkzeug/light_bauen.py bauen`) – dort ändern, nicht hier. English: light-knowledge-complete-en.md
 
 ---
 
@@ -193,10 +193,10 @@ Eingang bei TEIKEI (ungeprüft) → Prüfung durch einen Menschen → «teikei»
 
 # Koordinationsstandard – Light (Vorab-Fassung)
 
-Fassung L0.4 vom 2026-12-08 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude)
+Fassung L0.6 vom 2026-12-25 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude); L0.6: Konto teikeibrain · English: [coordination-standard-light-en.md](standard/coordination-standard-light-en.md)
 
 **Was das ist:** Die wenigen Formatregeln, die heute schon gelten, damit Dokumente, Seiten, Daten und Code später zusammenpassen. Der Gedanke dahinter: Genormt werden nur die Übergänge – wie bei einer Schraube M10 –, nicht, wie ein Hof oder eine Region innen arbeitet.
-**Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank. Bis dahin gilt: Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
+**Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank; beide sind noch Entwurf. Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
 
 ## 1. Allgemeine Formate
 - Zeichensatz UTF-8. Datum `JJJJ-MM-TT`, Zeit `HH:MM` mit Zeitzone (ISO 8601).
@@ -254,5 +254,14 @@ Ein Beitrag für Chapter 100 braucht: `titel`, `text` (in eigenen Worten), `them
 ## 6. Gestaltung
 Schrift: Oswald (Titel), Nunito (Text). Ruhig, viel Weissraum, ein hervorgehobener Handlungsknopf je Seite. Farben (Stand Vorschlag): Schwarz `#000000`, Weiss `#FFFFFF`, Hellgrau `#E3E1DD`, Petrol `#002C3B` (Aktives), Mint `#C2F3C5` (Fragen), Limette `#EDFF6C` nur für den einen Handlungsknopf, Schrift darauf schwarz. Drucke und PDFs immer hell.
 
+## 7. Fassungen und Änderungspfad
+Angenommen am 14.12.2026. Ändern sich Vorlagen, Regeln oder Stammdatensätze, sollen alle davon erfahren: Menschen in ihren Notizen, KIs in ihren Unterlagen und eigene Systeme, die dezentral laufen.
+1. **Eine Quelle:** Jede Fassung und ihre Änderungsliste liegen hier in teikei-offen und lassen sich per `git pull` überallhin spiegeln, auch ohne ständige Verbindung.
+2. **Jede Vorlage nennt ihre Fassung:** Eine KI vergleicht die Fassung mit der Quelle und ergänzt Neues mit der Zeile «⤓ Neue Vorlage». Bestehender Inhalt bleibt unverändert.
+3. **Nur ergänzend:** Neue Fassungen fügen hinzu, sie nehmen nichts weg. Muss doch etwas wegfallen, wird es mit Frist angekündigt.
+4. **Frist:** Eine alte Fassung bleibt zwölf Monate gültig.
+5. **Meldung:** Wichtige Änderungen gehen als Nachricht an alle, die mit dem Standard arbeiten.
+6. **Fassungsliste für Maschinen:** Die Datei [fassungen.json](fassungen.json) nennt zu jeder Datei der Light-Fassung Fassung, Datum und Prüfsumme. Eine KI mit Internetzugang liest sie und sagt, was bei dir älter ist; ohne Internetzugang vergleichst du die Fassung im Kopf deiner Datei mit der Liste.
+
 ---
-Koordinationsstandard Light · Entwurf L0.4 · 2026-12-08
+Koordinationsstandard Light · Entwurf L0.6 · 2026-12-25 · L0.6: Kopf und Fusszeile nennen dieselbe Fassung, Satz zu den Stammdatensätzen berichtigt, Abschnitt 7 Punkt 6 (Fassungsliste), englische Fassung daneben · L0.5 (2026-12-14): Abschnitt 7

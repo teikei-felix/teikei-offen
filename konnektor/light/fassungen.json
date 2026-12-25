@@ -1,0 +1,193 @@
+{
+  "was": "Fassungsliste der TEIKEI Intelligence Light. Eine KI vergleicht damit, ob ihre Dateien aktuell sind.",
+  "what": "Version list of TEIKEI Intelligence Light. An AI compares its files against it.",
+  "stand": "2026-12-25",
+  "quelle": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/fassungen.json",
+  "regel": "Neue Fassungen fuegen hinzu, sie nehmen nichts weg; eine alte Fassung bleibt zwoelf Monate gueltig (Koordinationsstandard Light, Abschnitt 7).",
+  "dateien": [
+    {
+      "datei": "LIESMICH.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-25",
+      "sprache": "de",
+      "sha256": "37c508cb6a0d166981efe8e7e017cdfe528f489bbb8d82a90b037447cc9ef692",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/LIESMICH.md"
+    },
+    {
+      "datei": "LIESMICH-en.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-25",
+      "sprache": "en",
+      "sha256": "7dd5a1bcbd6648adb72d76c3c80e52f1b81a54362ebadafd5b7489c9deadc34a",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/LIESMICH-en.md"
+    },
+    {
+      "datei": "agent-anweisung.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-09",
+      "sprache": "de",
+      "sha256": "5198e5cca06473fd4b6614d319448984faf97f4cd20d105613c15367479b27a7",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/agent-anweisung.md"
+    },
+    {
+      "datei": "anweisung-en.txt",
+      "fassung": "L2.2",
+      "datum": null,
+      "sprache": "en",
+      "sha256": "7071cadfeb1f74946c58123d58e1b4fad17bafd045b5bbb17b185371ab75092b",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/anweisung-en.txt"
+    },
+    {
+      "datei": "light-wissen-komplett.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-25",
+      "sprache": "de",
+      "sha256": "a233c0b8bcd0792b941882228ea64753bc52346bbc95c2cd7aca110feb2d0b80",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/light-wissen-komplett.md"
+    },
+    {
+      "datei": "light-knowledge-complete-en.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-25",
+      "sprache": "en",
+      "sha256": "b73c253b427d1e2e3e2352958fa8b4700d314db9a67a96d1a4e0239797994ac8",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/light-knowledge-complete-en.md"
+    },
+    {
+      "datei": "leitplanken.md",
+      "fassung": "L2.0",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "cb24c95262330200be4307a43a9f044e7d48bf278b2d713eed473d8f6ab1b564",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/leitplanken.md"
+    },
+    {
+      "datei": "katalog.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-25",
+      "sprache": "de",
+      "sha256": "69bf4ddb1e7f9c991d3d737ec1b52b4466f5d99755d7ecaec0852d0e8cb8818f",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/katalog.md"
+    },
+    {
+      "datei": "profil-vorlage.md",
+      "fassung": "L2.1",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "2fd6283597db8f340e9c2141aef5ab3dc6cf09a7c0aae58b9417d5514cfff742",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/profil-vorlage.md"
+    },
+    {
+      "datei": "aufgaben-vorlagen.md",
+      "fassung": "A1.1",
+      "datum": "2026-12-17",
+      "sprache": "de",
+      "sha256": "6b3ed9ad292c670b154618837257887f852e02adcd120d8e649406e8c80e91b2",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/aufgaben-vorlagen.md"
+    },
+    {
+      "datei": "wiki-verzeichnis.md",
+      "fassung": "V1.0",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "3509f1e2d47b0a53832c05ccd209c36682093e35eff58b8a7fd58c16fd2dc255",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/wiki-verzeichnis.md"
+    },
+    {
+      "datei": "standard/koordinationsstandard-light.md",
+      "fassung": "L0.6",
+      "datum": "2026-12-25",
+      "sprache": "de",
+      "sha256": "9f376e5efa05fb96b8f9d626d8a52ffa022f9120278e1fe3608a521c36bed07a",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/koordinationsstandard-light.md"
+    },
+    {
+      "datei": "standard/coordination-standard-light-en.md",
+      "fassung": "L0.6",
+      "datum": "2026-12-25",
+      "sprache": "en",
+      "sha256": "356a79c46db90bdffc704e87d80e7114dfc7a27e9dd4175c54992c6e0e1a661d",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/coordination-standard-light-en.md"
+    },
+    {
+      "datei": "standard/produzentenstammdatensatz.md",
+      "fassung": "R0.2",
+      "datum": null,
+      "sprache": "de",
+      "sha256": "7c77db442788f5788f26d7eb8c22945d928736157ea0d596bfba4749f3526896",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/produzentenstammdatensatz.md"
+    },
+    {
+      "datei": "standard/koordinationsstammdatensatz.md",
+      "fassung": "R0.2",
+      "datum": null,
+      "sprache": "de",
+      "sha256": "08a98199ce8d509caafc53dd2d2ee691163ff3baea240bf46b23ec00270df4c0",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/koordinationsstammdatensatz.md"
+    },
+    {
+      "datei": "skills/teikei-light-paket/SKILL.md",
+      "fassung": "P1.1",
+      "datum": "2026-12-17",
+      "sprache": "en",
+      "sha256": "8dcea91afc60aece1ef59b09ea5a4d2f480bca42d55b43d3d9164c400c561bea",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/teikei-light-paket/SKILL.md"
+    },
+    {
+      "datei": "skills/teikei-light-paket/SKILL-de.md",
+      "fassung": "P1.0",
+      "datum": "2026-12-17",
+      "sprache": "de",
+      "sha256": "31c84436a57caf767f52b1d15bd14911db6f75cb76d89d48911d493174f392ca",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/teikei-light-paket/SKILL-de.md"
+    },
+    {
+      "datei": "skills/teikei-leitplanken/SKILL.md",
+      "fassung": "L2.1",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "95fe7335c903d2c2995c126cc4c78721643e9c8e92780a81c3e826497a24fd8e",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/teikei-leitplanken/SKILL.md"
+    },
+    {
+      "datei": "skills/foerderantrag/SKILL.md",
+      "fassung": "L2.0",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "ea6034f5804c3f4bf0cae472507e2841e9c0f7593470ac5ad202427a21d9e991",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/foerderantrag/SKILL.md"
+    },
+    {
+      "datei": "skills/dokument-pdf/SKILL.md",
+      "fassung": "L2.1",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "24c15050badead4c39292c2fa6968957ebb611310de2198c0dd322e5cef236c5",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/dokument-pdf/SKILL.md"
+    },
+    {
+      "datei": "skills/html-seite/SKILL.md",
+      "fassung": "L2.0",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "5961c3b400d4aaad4086478683e4a10bb2abf3bbd2f0f867c0b7d18db1cb457b",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/html-seite/SKILL.md"
+    },
+    {
+      "datei": "skills/code-uebergabe/SKILL.md",
+      "fassung": "L2.2",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "d81cce27cc3aac4be973955caf6a3ddd7f86a5a5d7403bf5682b969271c97891",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/code-uebergabe/SKILL.md"
+    },
+    {
+      "datei": "skills/lernbrief/SKILL.md",
+      "fassung": "L2.1",
+      "datum": "2026-12-08",
+      "sprache": "de",
+      "sha256": "c2ce946a7860a81c7acdd94233c32bfbbd6e0e39eb2c38215ee3720a9e3e4691",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/lernbrief/SKILL.md"
+    }
+  ]
+}

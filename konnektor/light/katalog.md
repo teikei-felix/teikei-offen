@@ -1,6 +1,8 @@
 # Katalog der Skills – TEIKEI Intelligence Light
 
-Fassung L2.1 vom 2026-12-08. Deine KI liest diese Seite auf «Wochenernte» und schlägt dir vor, was zu deiner Arbeit passt. Installieren tust du selbst.
+Fassung L2.2 vom 2026-12-25. Deine KI liest diese Seite auf «Wochenernte» und schlägt dir vor, was zu deiner Arbeit passt. Installieren tust du selbst.
+
+**Ist bei dir alles aktuell?** Die [Fassungsliste](fassungen.json) nennt zu jeder Datei die gültige Fassung. Deine KI vergleicht sie auf «Wochenernte» mit deinen Dateien und sagt dir, was älter ist.
 
 **Fragebogen – zuerst die Gerätefrage:** Wo arbeitest du mit deiner KI? *Nur im Browser* (Handy oder Computer – keine App nötig, die App-Schritte entfallen) oder *mit der App*. Danach die Zeilen unten: Was passt zu deiner Arbeit?
 
