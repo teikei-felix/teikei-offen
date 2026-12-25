@@ -71,10 +71,10 @@
     },
     {
       "datei": "profil-vorlage.md",
-      "fassung": "L2.1",
-      "datum": "2026-12-08",
+      "fassung": "L2.2",
+      "datum": "2026-12-25",
       "sprache": "de",
-      "sha256": "2fd6283597db8f340e9c2141aef5ab3dc6cf09a7c0aae58b9417d5514cfff742",
+      "sha256": "4f01f4310c0648ea24faaee97833e212fb4dd38c2f2791a24911358758b21c6c",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/profil-vorlage.md"
     },
     {
