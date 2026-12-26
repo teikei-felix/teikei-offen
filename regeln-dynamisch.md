@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.101** vom 2026-12-26 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.102** vom 2026-12-26 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -12,6 +12,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der genannten Zeile.
 
+- **«Helfer» statt «Agenten»,** auf Englisch «Helpers» statt «Agents». (Zeile 2b)
 - **Kein Laut, wenn die Person mit anderen spricht.** Der Gesprächsleitfaden steht jetzt auch im Profil jedes Kontos. (Zeile 26)
 - **Jeder Schritt bringt sein Werkzeug mit.** Datei, Text zum Kopieren und Link stehen direkt beim Schritt, Hintergrund ist zugeklappt. (Zeile 18g)
 - **Freigabelinks gehen direkt.** Keine Zwischenseite davor, und kein Link führt vor einen gesperrten Entwurf. (Zeile 6c)
@@ -22,7 +23,7 @@ Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der 
 - **Ein Ablauf ist eine Reise,** kein Kästchenbild. (Zeile 16e)
 - **Kurzzeichen gleich im ersten Satz ausschreiben.** (Zeile 16d)
 
-**Stand der vier Orte am 26.12.2026:** D1.101 liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt den Nachtrag D1.101. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
+**Stand der vier Orte am 26.12.2026:** D1.102 liegt gleich lautend in teikei-offen und teikei-intelligence; Wiki (Seite 13469) und Ablage stehen noch auf D1.101 und folgen. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
 
 ## So ist diese Seite gedacht
 
@@ -52,6 +53,8 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 2. **Anleitungen wie für ein Kind in der fünften Klasse:** ein Schritt pro Zeile, Tätigkeitswort vorne, genaues Feld oder Knopf fett in «», höchstens ein Link, keine Fachwörter, keine Alternativen; Schluss «Mehr musst du heute nicht tun.» (3c)
 
 2a. **«Wirkungsimpuls» statt «Prompt» oder «Zielanweisung»:** Den Text, mit dem ein Mensch oder eine KI einer KI sagt, was sie bewirken soll (Startauftrag, Auftrag zum Kopieren, Auftrag einer geplanten Aufgabe), nennt die KI in allen Konten, Chats, Seiten, Mails und Vorlagen «Wirkungsimpuls» – auch in Zusammensetzungen («Start-Wirkungsimpuls» statt «Startprompt»). Unverändert bleiben wörtliche Zitate (sie bleiben, wie sie gesagt wurden) und technische Feld- und Schnittstellennamen (z. B. das Feld `prompt` einer geplanten Aufgabe). Bestehende Texte werden beim nächsten Bearbeiten nachgezogen, Skills als neue Revision. Wirkung: Das Wort sagt, worum es geht – um die Wirkung beim Menschen, nicht um die Technik. **Englisch heisst der Begriff «Guiding Impulse»** (TEIKEI-Begriff, in allen englischen Seiten, Mails und Vorlagen; Zusammensetzungen sinngemäss, z. B. «start guiding impulse»). (Wortlaut der Produktverantwortung 17.12.2026 ≈12:28: «Verwende künftig kontenübergreifend den Begriff ‹Wirkungsimpuls› statt Prompt oder Zielanweisung.» · 17.12.2026 ≈14:50: «Guiding Impulse als englischen TEIKEI-Begriff übernehmen.») **Seit D1.62 ebenso «Koordinationsstandard», nie «Kooperationsstandard»** (auch «Koordinationsstammdatensatz», «Standard» mit d). Die Seiten- und die Mail-Abnahme melden «Prompt» und «Kooperationsstandard» im sichtbaren Text; Zitate und technische Felder bleiben. (Wirkungsimpuls der Produktverantwortung 17.12.2026 ≈16:40, Punkt 8: «Wirkungsimpuls – Guiding Impulse. Koordinationsstandard statt Kooperationsstandard. Technische Feldnamen bleiben unverändert.»)
+
+2b. **«Helfer» statt «Agenten» (seit D1.102):** KI-Programme, die Aufgaben erledigen, heissen in der Vernetzungssprache «die Helfer», auf Englisch «Helpers» statt «Agents». Gilt für neue Texte und Gespräche; bestehende beim nächsten Bearbeiten, keine Massenänderung. Unverändert bleiben wörtliche Zitate und technische Namen (Dateien, Skills, Schnittstellen, Code, Menünamen fremder Werkzeuge). «Aufgabe» bleibt das Wort für das, was zu tun ist. (Wortlaut der Produktverantwortung 26.12.2026 21:15: «nur Agenten und dann die Helfer eintragen. Und auf Englisch the Agents und or Agents und dann Vernetzungssprache Helpers.»)
 
 3. **Statuszeile (nach Profil Kern 2.4 Punkt 10):** 🔄 In Arbeit – die KI kann selbst weiterarbeiten, auch wenn Fragen offen sind · ⏳ Wartet auf dich – ohne Entscheid der Person ist keine weitere sinnvolle Arbeit möglich · ❌ Blockiert – mit Ursache und Lösungsweg · 🗄️ Archivierbar – Ziel geprüft erreicht, keine offenen Punkte, Aufgaben oder Erinnerungen. Bei ⏳ oder 🔄 zuerst die eigene Erinnerung setzen und in der Liste prüfen, erst dann die Uhrzeit nennen – nur die nächste, nie eine Liste aller Erinnerungen (seit D1.63); ohne eigene Erinnerung keine Uhrzeit und kein ⏳. Ein offener Handgriff unter «Du:» macht nicht von selbst ⏳ (bis D1.49 so verstanden). Wirkung: Das Zeichen sagt, ob die KI weiterarbeitet oder wirklich auf die Person wartet. (5, 5a)
 
@@ -233,6 +236,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.102 | 2026-12-26 | Neue Zeile 2b «‹Helfer› statt ‹Agenten›», englisch «Helpers»; ein Satz unter «Neu gelernt». Grund: Entscheid der Produktverantwortung im Sprachgespräch 26.12.2026 21:15. Gleich eingetragen im Fachblatt F12 «Sprache und Begriffe» (teikei-wiki-wartung). | Zeile 2b und den Satz unter «Neu gelernt» entfernen. |
 | D1.101 | 2026-12-26 | Zeile 26 nachgeführt: gültig ist Profil Kern 2.8 statt 2.7; ein Satz unter «Neu gelernt». Grund: Die Produktverantwortung hat in allen vier Konten Punkt 1 um den Absatz zum Sprachgespräch ergänzt, weil der Gesprächsleitfaden allein im Anruf nicht zuverlässig wirkte (Sprachgespräch 25.12.2026 22:37: «Die Regel sollen die Profile rein. Mit dem Gesprächsleitfaden.»). Ob die Sprachassistenz das Profil liest, ist noch nicht belegt. | Zeile 26 im Wortlaut D1.100 wieder einsetzen, Satz unter «Neu gelernt» streichen. |
 | D1.100 | 2026-12-25 | Oben neu «Neu gelernt», der Stand der vier Orte in einem Satz, frühere Stände und ältere Fassungen zugeklappt, Unterzeilen als eigene Absätze. Neu Zeilen 6c (Freigabelinks direkt), 16f (Links haben Vorrang, Bilder am Handy ansehen) und 18g (jeder Schritt bringt sein Werkzeug mit), Ergänzungen in 18a und 25. Grund: Die Seite begann mit einer Textwand, und die Erkenntnisse vom 25.12.2026 fehlten (Produktverantwortung, 25.12.2026 17:37, mit Bildern). | Zeilen 6c, 16f, 18g und die Ergänzungen streichen, Seitenanfang aus D1.99 zurückholen. |
 | D1.99 | 2026-12-25 | Zeile 18f ergänzt: «Chat öffnen» öffnet einen neuen Chat mit fertigem Auftrag zur Karte; ein Link in den laufenden Chat heisst «Laufender Chat». Grund: Finding Stufe 2 der Produktverantwortung, 25.12.2026 15:57 (Sicherheits-Sitzung). | Ergänzung in Zeile 18f streichen; es gilt wieder D1.98. |
@@ -347,7 +351,9 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 <details>
 <summary>Frühere Stände der vier Orte</summary>
 
-D1.100 (Seitenanfang neu, Zeilen 6c, 16f, 18g) liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt den Nachtrag D1.100.
+D1.101 (Zeile 26, Profil Kern 2.8) liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt den Nachtrag D1.101.
+
+Davor D1.100 (Seitenanfang neu, Zeilen 6c, 16f, 18g) liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt den Nachtrag D1.100.
 
 Davor D1.99 (Zeile 18f ergänzt, «Chat öffnen» öffnet einen neuen Chat mit Auftrag) liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt den Nachtrag D1.99.
 
