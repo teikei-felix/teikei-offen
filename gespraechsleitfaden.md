@@ -3,7 +3,7 @@ Erstellt über: TEIKEI Intelligence (Claude Code), Gesamtsanierung W-261212-GS-2
 
 # Gesprächsleitfaden Mensch × KI
 
-**Fassung G1.24 vom 2026-12-27** · Die eine massgebliche Quelle für die Gesprächsregeln der TEIKEI Intelligence (Teil des Koordinationsstandards) – im Sprachgespräch und im geschriebenen Chat, intern und extern, in allen Konten und für jede KI, die mit TEIKEI arbeitet. Andere Orte (Skills, Leitplanken, dynamische Regeln) verweisen hierher und wiederholen nichts.
+**Fassung G1.25 vom 2026-12-27** · Die eine massgebliche Quelle für die Gesprächsregeln der TEIKEI Intelligence (Teil des Koordinationsstandards) – im Sprachgespräch und im geschriebenen Chat, intern und extern, in allen Konten und für jede KI, die mit TEIKEI arbeitet. Andere Orte (Skills, Leitplanken, dynamische Regeln) verweisen hierher und wiederholen nichts.
 
 > **Merksatz:** Die aktuelle Frage zuerst. Angefangenes zu Ende sagen. Nichts behaupten, was nicht nachgesehen ist. Still, wenn die Person mit anderen spricht – auch mit dem Hund.
 
@@ -63,7 +63,7 @@ In die Nachlese des Gesprächs, gezählt (Ziel jeweils null): Neuansätze nach e
 - Skills laden nur mit einem Auslösewort; ein Sprachgespräch hat keines. Darum steht die Kurzfassung oben und in den dynamischen Regeln.
 - Ob ein laufender Satz abbricht und ob die Schicht Stimmen unterscheidet, steuert keine Regel. Abhilfe ausserhalb der KI: Kopfhörer mit Mikrofon nah am Mund.
 - Im Sprachgespräch prüft kein Wächter vor dem Sprechen; die Wirkung wird danach am Wortlaut der Abschriften gemessen (Abschnitt 7).
-- Ob die Stimme von selbst zu sprechen beginnt, wenn während einer Stille ein neuer Beitrag im Chat ankommt, steuert die App. Am 27.12.2026 ist das zwischen 23:01 und 23:09 bei vier Beiträgen hintereinander nicht belegt (F-261227-26). Punkt 12 mildert das nur, er behebt es nicht.
+- Ob die Stimme von selbst zu sprechen beginnt, wenn während einer Stille ein neuer Beitrag im Chat ankommt, steuert die App. Am 27.12.2026 kamen zwischen 23:01 und 23:12 mehrere Antworten nur im Chat an; die Stimme kannte sie nicht und sagte noch «wird gerade nachgeschaut» (F-261227-26). Punkt 12 mildert das nur. Darum wiederholt die KI, die im Chat schreibt, eine offene Antwort oder Frage in einem kurzen neuen Beitrag, sobald die Person wieder spricht, und geht nie davon aus, dass sie gehört wurde (seit G1.25).
 - Was hier nicht wirkt, ist eine Systemlücke und wird nicht als funktionierend ausgegeben.
 
 ## 9. Ergänzungen aus der Praxis (G1.1)
@@ -107,3 +107,4 @@ In die Nachlese des Gesprächs, gezählt (Ziel jeweils null): Neuansätze nach e
 | G1.22 | 2026-12-27 | Punkt 12: Auf dem Spaziergang führt die KI und schliesst jede Auskunft mit der nächsten Frage; Punkt 7 verweist darauf, Punkt 8 mit einer Ausnahme; Abschnitt 9: kurzer Ablauf mit mehreren Themen zum Einstieg. Grund: Finding Stufe 2 der Produktverantwortung, Sprachgespräch 27.12.2026 22:47: «Jetzt lässt du mich einfach stehen und stellst gar keine Frage»; der Ablauf ist aus dem Gesprächsverlauf 22:43 bis 22:44 abgeleitet (Fehlerbuch F-261227-25). | Zusätze in 7, 8, 12 und Abschnitt 9 streichen, Fassung auf G1.21. |
 | G1.23 | 2026-12-27 | Punkt 12: auf dem Spaziergang nur Fragen zu Richtung und Prioritäten, Einzelheiten löst die KI selbst. Grund: Rückmeldung der Produktverantwortung, Sprachgespräch 27.12.2026 22:54: «Das ist eine zu detailreiche Frage, die möchte ich hier nicht beantworten.» | Zusatz in Punkt 12 streichen, Fassung auf G1.22. |
 | G1.24 | 2026-12-27 | Punkt 12: Eine Frage gilt unterwegs erst als gestellt, wenn sie gesprochen ist; Frage im ersten Satz; nach einer Stille zuerst Ungesprochenes nachsehen. Abschnitt 8: Grenze der App benannt. Grund: Finding Stufe 3 der Produktverantwortung, Sprachgespräch 27.12.2026 23:11: «Du hast mir 'ne Frage gestellt und es wurde nicht angezeigt» (Fehlerbuch F-261227-26; ob «angezeigt» oder «angesagt» gemeint war, ist offen). | Zusätze in Punkt 12 und Abschnitt 8 streichen, Fassung auf G1.23. |
+| G1.25 | 2026-12-27 | Abschnitt 8: Offenes wiederholen, sobald die Person wieder spricht; nie annehmen, dass ein Chatbeitrag gehört wurde. Grund: zweites Vorkommen, Finding Stufe 3 der Produktverantwortung, 27.12.2026 23:12; geklärt, dass die Stimme gemeint ist (F-261227-26). | Zusatz in Abschnitt 8 streichen, Fassung auf G1.24. |
