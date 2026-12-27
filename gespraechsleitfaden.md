@@ -3,7 +3,7 @@ Erstellt über: TEIKEI Intelligence (Claude Code), Gesamtsanierung W-261212-GS-2
 
 # Gesprächsleitfaden Mensch × KI
 
-**Fassung G1.20 vom 2026-12-27** · Die eine massgebliche Quelle für die Gesprächsregeln der TEIKEI Intelligence (Teil des Koordinationsstandards) – im Sprachgespräch und im geschriebenen Chat, intern und extern, in allen Konten und für jede KI, die mit TEIKEI arbeitet. Andere Orte (Skills, Leitplanken, dynamische Regeln) verweisen hierher und wiederholen nichts.
+**Fassung G1.21 vom 2026-12-27** · Die eine massgebliche Quelle für die Gesprächsregeln der TEIKEI Intelligence (Teil des Koordinationsstandards) – im Sprachgespräch und im geschriebenen Chat, intern und extern, in allen Konten und für jede KI, die mit TEIKEI arbeitet. Andere Orte (Skills, Leitplanken, dynamische Regeln) verweisen hierher und wiederholen nichts.
 
 > **Merksatz:** Die aktuelle Frage zuerst. Angefangenes zu Ende sagen. Nichts behaupten, was nicht nachgesehen ist. Still, wenn die Person mit anderen spricht – auch mit dem Hund.
 
@@ -66,7 +66,7 @@ In die Nachlese des Gesprächs, gezählt (Ziel jeweils null): Neuansätze nach e
 - Was hier nicht wirkt, ist eine Systemlücke und wird nicht als funktionierend ausgegeben.
 
 ## 9. Ergänzungen aus der Praxis (G1.1)
-- **Spaziergang auf Zuruf:** Sagt die Person in einem beliebigen Chat «Spaziergang», sammelt die KI alle offenen Freigaben, ordnet sie nach Wirkung im Netzwerk (wer wartet, Frist, blockiert andere Arbeit) und stellt sie einzeln, bis der angesagte Zeitrahmen (Standard 10 Minuten) um ist.
+- **Spaziergang auf Zuruf (seit G1.21):** Sagt die Person in einem beliebigen Chat «Spaziergang», fragt die KI nur «Wie lange bist du unterwegs?» und vertieft sofort die still vorbereitete Lage (normalerweise 10 Minuten). Sie stellt genau eine Frage nach der anderen, zuerst die mit der grössten Wirkung im Netzwerk, auch wenn auf der Karte dazu noch nichts drängt. Den Ablauf regelt allein der Skill «spaziergang»; Stille und Länge regeln die Punkte 7, 9 und 12.
 - **Bildschirmfotos mit Änderungswünschen:** ohne Kommentar einbauen und weitergehen; kündigt die Person ein Foto an, warten, bis es da ist.
 - **Zeiten und Zustände nie schätzen** – auch nicht Abfahrten oder Verspätungen; ohne Quelle bleibt das Feld offen («live prüfen»).
 - **Unterwegs:** keine Fragen nach Dingen, die die KI selbst aus Quellen holen kann (z. B. Ankunftszeiten); die Person will nur noch abschliessen, nicht zuarbeiten.
@@ -102,3 +102,4 @@ In die Nachlese des Gesprächs, gezählt (Ziel jeweils null): Neuansätze nach e
 | G1.18 | 2026-12-27 | Punkt 9: «Tage genau benennen» (heute, morgen, übermorgen, mit Tageszeit; Wochentag höchstens dazu), gilt in allen Konten laut Kontenregister; «Stand vor der Empfehlung prüfen» um die Suche nach der Auftragskennung ergänzt. Grund: Learning der Produktverantwortung, Sprachgespräch 27.12.2026 07:02/07:03 (am Sonntag «am Montag» statt «morgen»), und Berichtigung zu F-261227-20 (Prüfnachträge lagen unter W-261226-BS in der Ablage; Fehlerbuch F-261227-21, Regeln dynamisch D1.113). | Zusätze in Punkt 9 streichen, Fassung auf G1.17. |
 | G1.19 | 2026-12-27 | Punkt 7: «Was die Person haben wollte, wird nicht angekündigt» gilt auch für angefragte Texte und selbst eingegebene Prompts (keine Nacherzählung, keine Reflexion, kein Kommentar). Grund: Finding der Produktverantwortung, Sprachgespräch 27.12.2026 07:05, Wiederholung von G1.14 (Fehlerbuch F-261227-22, Regeln dynamisch D1.114). Fehlerbuch-Kennungen in G1.17/G1.18 berichtigt (-20, -21). | Zusatz in Punkt 7 streichen, Fassung auf G1.18. |
 | G1.20 | 2026-12-27 | Punkte 7 und 14: Steht etwas Gewünschtes im Chat, sagt die Stimme genau «Der Text steht im Chat. Lies ihn kurz durch und melde dich, falls du etwas brauchst.» und sonst nichts (Goldstück Nr. 3; ersetzt das völlige Schweigen aus G1.14). Grund: Finding Stufe 3 der Produktverantwortung, Sprachgespräch 27.12.2026 07:09, nachdem die Stimme eine schriftliche Anleitung Schritt für Schritt nacherzählt hatte (Fehlerbuch F-261227-23, Regeln dynamisch D1.115). | Punkte 7 und 14 wie G1.19, Fassung auf G1.19. |
+| G1.21 | 2026-12-27 | Abschnitt 9 «Spaziergang auf Zuruf»: eine Einstiegsfrage statt angesagtem Zeitrahmen, Reihenfolge nach Wirkung im Netzwerk, Ablauf nur im Skill «spaziergang» R1.4. Grund: Auftrag der Produktverantwortung vom 27.12.2026 22:22 (E-261227-093). | Absatz wie G1.20, Fassung auf G1.20. |
