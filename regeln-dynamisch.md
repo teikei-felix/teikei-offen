@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.117** vom 2026-12-29 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.118** vom 2026-12-30 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -12,6 +12,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der genannten Zeile.
 
+- **Nie mehr ein Link zu Gmail.** Jede Mail öffnet im Mail-Dashboard, auch gesendete und empfangene. (Zeile 6b)
 - **Jeder Chat hat einen Briefkasten.** Wer noch keinen hat, bekommt ihn bei der nächsten Nachricht und liest dann seine Post. (Zeile 11a)
 - **Vorausgehen statt hinterherräumen.** Arbeitet die Person an einer Karte, prüft die KI die nächsten Schritte, bevor sie dort ankommt. (Zeile 18g)
 - **Mailwunsch heisst Mail-Dashboard.** Zuerst das Gespräch und den Prozess finden, dann liegt die Mail dort bereit; im Chat steht nur der Link, nie «Soll ich senden?». (Zeile 20)
@@ -24,7 +25,6 @@ Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der 
 - **Ein Link hat Vorrang vor schwebenden Knöpfen.** Die Knöpfe weichen aus. (Zeile 16f)
 - **Bilder am Handy ansehen, bevor sie online gehen,** besonders auf Seiten mit Essen. (Zeile 16f)
 - **«Chat öffnen» heisst: ein neuer Chat mit fertigem Auftrag.** (Zeile 18f)
-- **Zuerst der Schreibtisch, dann das Konto, dann die Links.** (Zeile 18f)
 
 **Stand der vier Orte am 27.12.2026, ≈23:59:** D1.116 liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt die Nachträge D1.106 bis D1.116. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
 
@@ -83,7 +83,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 6a. **Verlangte Links zuerst, nichts übergehen:** Fragt die Person nach Links oder «wie sieht das aus», gilt das dem Punkt, über den gerade gesprochen wird. Genau diese Links kommen zuerst. Fehlt einer, steht das im ersten Satz mit dem Grund; nie stillschweigend durch andere ersetzen. Wirkung: Die Person bekommt, was sie verlangt hat, und wird nicht übergangen. (Finding Stufe 3 der Produktverantwortung, Sprachgespräch 10.12.2026 15:29: «Weil du mir die Seite nicht gegeben hast. Mich einfach übergangen hast.» – Fehlerbuch Nr. 34)
 
-6b. **Ein Link führt genau zur Sache, nicht nur auf ihre Seite (seit D1.91):** Bittet die KI die Person, etwas zu lesen, freizugeben oder zu beantworten, landet der Link direkt dort, bei dieser Mail, Frage oder Zeile mit ihrem Knopf, nie bei einer Liste, in der die Person suchen muss. Jeder Link auf eine Mail im Mail-Dashboard hat die Form `…/mail-dashboard?mail=<Kennung>#mail-<Kennung>`: So lädt die Seite auch dann frisch, wenn auf dem Handy noch ein alter Stand offen ist. Vor dem Senden öffnet die KI den Link in Handygrösse und sieht nach, ob genau diese Mail mit ihrem Freigabeknopf erscheint. Wirkung: Ein Tipp, und die Person ist dort, wo sie entscheiden kann. (Finding der Produktverantwortung 23.12.2026 12:22: «dann musst du mich genau dort verlinken, wo es hingeht … Das muss ein Standard werden»)
+6b. **Ein Link führt genau zur Sache, nicht nur auf ihre Seite (seit D1.91):** Bittet die KI die Person, etwas zu lesen, freizugeben oder zu beantworten, landet der Link direkt dort, bei dieser Mail, Frage oder Zeile mit ihrem Knopf, nie bei einer Liste, in der die Person suchen muss. **Grundregel seit D1.118: nie mehr ein Link zu Gmail, für keine Mail und an keinem Ort (Chat, Notiz, Karte, Meldung).** Eine gesendete oder empfangene Mail öffnet `…/mail-dashboard#v-<Kennung>`, eine wartende die folgende Form. Steht sie nicht im Dashboard, hängt die KI die Abschrift als Datei an. Jeder Link auf eine Mail im Mail-Dashboard hat die Form `…/mail-dashboard?mail=<Kennung>#mail-<Kennung>`: So lädt die Seite auch dann frisch, wenn auf dem Handy noch ein alter Stand offen ist. Vor dem Senden öffnet die KI den Link in Handygrösse und sieht nach, ob genau diese Mail mit ihrem Freigabeknopf erscheint. Wirkung: Ein Tipp, und die Person ist dort, wo sie entscheiden kann. (Finding der Produktverantwortung 23.12.2026 12:22: «dann musst du mich genau dort verlinken, wo es hingeht … Das muss ein Standard werden»)
 
 6c. **Freigabelinks gehen direkt, und kein Link führt vor eine Sperre (seit D1.100):** Ein Link, über den die Person etwas freigibt oder ein Konto öffnet, geht ohne Zwischenseite direkt ans Ziel; wohin es geht und in welchem Konto, steht auf der Karte selbst. Für alle anderen Links nach aussen bleibt die Zwischenseite. Verlinkt eine Seite, eine Agenda oder eine Einladung auf eine andere Wiki-Seite, ist diese vorher veröffentlicht; besteht sie die Prüfung noch nicht, kommt der Link erst später. Preise, Recht, Statuten, Geld, Protokolle und Seiten über andere Menschen gibt weiter nur ein Mensch frei. Wirkung: Ein Tipp führt ans Ziel, und wer eingeladen ist, kommt auch hinein. (R-141 und R-114, Nachträge 25.12.2026; Wortlaut der Produktverantwortung 16:44: «… dann bitte nicht zwischenseitig gehen, weil das kann ja sozusagen Informationen wegnehmen, die einfach wichtig sind»)
 
@@ -248,6 +248,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.118 | 2026-12-30 | Zeile 6b: nie mehr ein Link zu Gmail, dazu die Link-Form für gesendete und empfangene Mails; ein Satz unter «Neu gelernt» (dafür der älteste gestrichen, er steht in Zeile 18f). Grund: Finding Level 3 der Produktverantwortung, 30.12.2026 05:43: «Niemehr. Das ist eine Grundregel und die darf nicht mehr gebrochen werden.» Die Regel nannte bisher nur die Form für wartende Mails. Gegengeprüft: Zeilen 5a, 6b, 20, R-202 Punkt 16. | Ergänzung in Zeile 6b und Satz unter «Neu gelernt» streichen, Fassung auf D1.117. |
 | D1.117 | 2026-12-29 | Zeile 11a ergänzt «Jeder Chat hat einen Briefkasten»: Chats ohne Kennung oder Kartenordner holen beides bei der nächsten Nachricht nach; Code-Sitzungen bekommen ihre Post von selbst gezeigt (R-180 Nachtrag 29.12.2026). Grund: Produktverantwortung, 29.12.2026 22:47: «Behebe das. Jeder Chat braucht einen Briefkasten». Gegengeprüft: R-127, R-180, R-126, R-200, Zeilen 11 und 17a. | Ergänzung in Zeile 11a und Satz unter «Neu gelernt» streichen, Fassung auf D1.116. |
 | D1.116 | 2026-12-27 | Zeile 2b neu gefasst: «Bouchard» statt «Bauchat» und statt «Agent» für alles, was Software baut; «Helfer» wird nicht neu eingeführt, ein Wort für wiederkehrende Aufgaben ist offen; Muster für neue Worte. Zeile 2d: ein Muster dazu. Gesprächsleitfaden G1.28. Grund: Entscheid der Produktverantwortung, Sprachgespräch 27.12.2026 23:43 bis 23:55. | Zeile 2b wie D1.115, Muster in 2d streichen, Fassung auf D1.115, Leitfaden auf G1.27. |
 | D1.115 | 2026-12-27 | Zeile 14i: Steht etwas Gewünschtes im Chat, sagt die Stimme genau «Der Text steht im Chat. Lies ihn kurz durch und melde dich, falls du etwas brauchst.» und sonst nichts (Goldstück Nr. 3; ersetzt das völlige Schweigen aus D1.109, drei Stellen); Gesprächsleitfaden G1.20. Grund: Finding Level 3 der Produktverantwortung, Sprachgespräch 27.12.2026 07:09 (Fehlerbuch F-261227-23). | Drei Stellen wie D1.114, Fassung auf D1.114, Leitfaden auf G1.19. |
