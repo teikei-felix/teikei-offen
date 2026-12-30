@@ -2,13 +2,19 @@
 # Schaut alle 15 Minuten, ob die Webseiten von TEIKEI antworten, und schreibt Stand und Historie auf den Zweig «puls».
 # Die Dashboards, das Prozessuniversum und die Seite zur Zuverlässigkeit lesen sie dort. Läuft erst, wenn diese Datei auf main liegt.
 # Nur wenn eine Seite nicht antwortet, sieht ein zweiter Rechner an einem anderen Ort nach. Erst wenn beide dasselbe sehen, ist es ein Ausfall.
+#
+# Takt: Der Zeitplan von GitHub ist unverbindlich (am 30.12.2026 kam in zwei Stunden kein einziger Lauf). Darum ruft jeder Lauf den nächsten.
+# Die Umgebung «takt» (Einstellungen › Environments, Wartezeit 13 Minuten) lässt ihn warten, ohne dass dabei ein Rechner läuft.
+# Der Zeitplan bleibt als Anschub, falls die Kette einmal reisst. Fehlt die Wartezeit, hört die Kette von selbst auf.
+# Anhalten: den Ablauf unter «Actions» deaktivieren.
 name: Webseiten-Puls
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: webseiten-puls
 env:
@@ -16,12 +22,18 @@ env:
 jobs:
   messen:
     runs-on: ubuntu-24.04-arm
+    environment: takt
     timeout-minutes: 5
     outputs:
       rot: ${{ steps.m.outputs.rot }}
       messung: ${{ steps.m.outputs.messung }}
     steps:
       - uses: actions/checkout@v4
+      - id: takt
+        name: Ist die letzte Messung lang genug her, um den nächsten Lauf zu rufen?
+        run: |
+          git fetch -q --depth 1 origin puls && git show FETCH_HEAD:webseiten.json > letzte.json || true
+          python3 webseiten-puls/takt.py letzte.json >> "$GITHUB_OUTPUT"
       - id: m
         name: Messen
         run: |
@@ -31,6 +43,9 @@ jobs:
       - name: Eintragen, wenn alle antworten
         if: steps.m.outputs.rot == ''
         run: bash webseiten-puls/ablegen.sh erste.json
+      - name: Den nächsten Lauf rufen
+        if: always() && steps.takt.outputs.weiter == 'ja'
+        run: gh workflow run webseiten-puls.yml --ref main
   nachsehen:
     needs: messen
     if: needs.messen.outputs.rot != ''
