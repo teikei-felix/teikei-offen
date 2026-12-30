@@ -1,37 +1,18 @@
-# Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude, Claude Code), 30.12.2026
-# Misst alle 15 Minuten, ob die Webseiten von TEIKEI antworten, und schreibt Stand und Historie auf den Zweig «puls».
-# Die Dashboards, das Prozessuniversum und die Seite zur Zuverlässigkeit lesen sie dort. Läuft erst, wenn diese Datei auf main liegt.
 name: Webseiten-Puls
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: webseiten-puls
+  contents: read
 jobs:
-  messen:
-    runs-on: ubuntu-latest
+  sehen:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, ubuntu-24.04-arm]
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      # Gibt es den Zweig, muss sein Stand auch ankommen; sonst bricht der Lauf ab und die Historie bleibt, wie sie ist.
-      - name: Bisherigen Stand holen
-        run: |
-          mkdir alt
-          git ls-remote --heads origin puls > zweig.txt
-          if [ -s zweig.txt ]; then
-            git fetch -q --depth 1 origin puls
-            git show FETCH_HEAD:webseiten.json > alt/webseiten.json
-            git show FETCH_HEAD:historie.json > alt/historie.json
-          else
-            echo "NEU=--neu" >> "$GITHUB_ENV"
-          fi
-      - name: Messen
-        run: python3 webseiten-puls/puls.py alt aus $NEU
-      - name: Auf den Zweig «puls» legen, immer nur ein Stand
-        run: |
-          cd aus && git init -q -b puls && git add webseiten.json historie.json
-          git -c user.name=webseiten-puls -c user.email=webseiten-puls@users.noreply.github.com commit -qm "Webseiten-Puls"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" puls
+      - run: |
+          for u in https://www.teikei.org/ https://teikei.org/ http://www.teikei.org/; do curl -s -o /dev/null -m 20 -w "$u %{http_code} %{remote_ip} verbinden %{time_connect} tls %{time_appconnect} ganz %{time_total} %{errormsg}\n" $u || true; done
+          curl -s -o /dev/null -m 20 -w "Browserkennung %{http_code} %{errormsg}\n" -A "Mozilla/5.0" https://www.teikei.org/ || true
+          python3 -c "import socket;print({a[4][0] for a in socket.getaddrinfo('www.teikei.org',443)})"
