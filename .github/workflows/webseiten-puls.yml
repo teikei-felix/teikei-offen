@@ -1,0 +1,29 @@
+# Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude, Claude Code), 30.12.2026
+# Misst alle 15 Minuten, ob die Webseiten von TEIKEI antworten, und schreibt das Ergebnis auf den Zweig «puls».
+# Das Prozessuniversum liest es dort. Läuft erst, wenn diese Datei auf main liegt.
+name: Webseiten-Puls
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: webseiten-puls
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bisherigen Stand holen
+        run: |
+          if git fetch --depth 1 origin puls; then git show FETCH_HEAD:webseiten.json > stand.json || echo '{}' > stand.json; else echo '{}' > stand.json; fi
+      - name: Messen
+        run: python3 webseiten-puls/puls.py stand.json webseiten.json
+      - name: Auf den Zweig «puls» legen, immer nur ein Stand
+        run: |
+          mkdir aus && cp webseiten.json aus/ && cd aus && git init -q -b puls
+          git -c user.name=webseiten-puls -c user.email=webseiten-puls@users.noreply.github.com add webseiten.json
+          git -c user.name=webseiten-puls -c user.email=webseiten-puls@users.noreply.github.com commit -qm "Webseiten-Puls"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" puls
