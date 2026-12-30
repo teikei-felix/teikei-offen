@@ -1,6 +1,6 @@
 # Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude, Claude Code), 30.12.2026
-# Misst alle 15 Minuten, ob die Webseiten von TEIKEI antworten, und schreibt das Ergebnis auf den Zweig «puls».
-# Das Prozessuniversum liest es dort. Läuft erst, wenn diese Datei auf main liegt.
+# Misst alle 15 Minuten, ob die Webseiten von TEIKEI antworten, und schreibt Stand und Historie auf den Zweig «puls».
+# Die Dashboards, das Prozessuniversum und die Seite zur Zuverlässigkeit lesen sie dort. Läuft erst, wenn diese Datei auf main liegt.
 name: Webseiten-Puls
 on:
   schedule:
@@ -16,14 +16,22 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      # Gibt es den Zweig, muss sein Stand auch ankommen; sonst bricht der Lauf ab und die Historie bleibt, wie sie ist.
       - name: Bisherigen Stand holen
         run: |
-          if git fetch --depth 1 origin puls; then git show FETCH_HEAD:webseiten.json > stand.json || echo '{}' > stand.json; else echo '{}' > stand.json; fi
+          mkdir alt
+          git ls-remote --heads origin puls > zweig.txt
+          if [ -s zweig.txt ]; then
+            git fetch -q --depth 1 origin puls
+            git show FETCH_HEAD:webseiten.json > alt/webseiten.json
+            git show FETCH_HEAD:historie.json > alt/historie.json
+          else
+            echo "NEU=--neu" >> "$GITHUB_ENV"
+          fi
       - name: Messen
-        run: python3 webseiten-puls/puls.py stand.json webseiten.json
+        run: python3 webseiten-puls/puls.py alt aus $NEU
       - name: Auf den Zweig «puls» legen, immer nur ein Stand
         run: |
-          mkdir aus && cp webseiten.json aus/ && cd aus && git init -q -b puls
-          git -c user.name=webseiten-puls -c user.email=webseiten-puls@users.noreply.github.com add webseiten.json
+          cd aus && git init -q -b puls && git add webseiten.json historie.json
           git -c user.name=webseiten-puls -c user.email=webseiten-puls@users.noreply.github.com commit -qm "Webseiten-Puls"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" puls
