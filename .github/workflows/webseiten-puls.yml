@@ -1,18 +1,48 @@
+# Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude, Claude Code), 30.12.2026
+# Schaut alle 15 Minuten, ob die Webseiten von TEIKEI antworten, und schreibt Stand und Historie auf den Zweig «puls».
+# Die Dashboards, das Prozessuniversum und die Seite zur Zuverlässigkeit lesen sie dort. Läuft erst, wenn diese Datei auf main liegt.
+# Nur wenn eine Seite nicht antwortet, sieht ein zweiter Rechner an einem anderen Ort nach. Erst wenn beide dasselbe sehen, ist es ein Ausfall.
 name: Webseiten-Puls
 on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: webseiten-puls
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
-  sehen:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, ubuntu-24.04-arm]
+  messen:
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
+    outputs:
+      rot: ${{ steps.m.outputs.rot }}
+      messung: ${{ steps.m.outputs.messung }}
     steps:
-      - run: |
-          for u in https://www.teikei.org/ https://teikei.org/ http://www.teikei.org/; do curl -s -o /dev/null -m 20 -w "$u %{http_code} %{remote_ip} verbinden %{time_connect} tls %{time_appconnect} ganz %{time_total} %{errormsg}\n" $u || true; done
-          curl -s -o /dev/null -m 20 -w "Browserkennung %{http_code} %{errormsg}\n" -A "Mozilla/5.0" https://www.teikei.org/ || true
-          python3 -c "import socket;print({a[4][0] for a in socket.getaddrinfo('www.teikei.org',443)})"
+      - uses: actions/checkout@v4
+      - id: m
+        name: Messen
+        run: |
+          python3 webseiten-puls/puls.py messen erste.json
+          echo "messung=$(cat erste.json)" >> "$GITHUB_OUTPUT"
+          echo "rot=$(python3 -c "import json;print(' '.join(s for s,m in json.load(open('erste.json')).items() if m['farbe']=='rot'))")" >> "$GITHUB_OUTPUT"
+      - name: Eintragen, wenn alle antworten
+        if: steps.m.outputs.rot == ''
+        run: bash webseiten-puls/ablegen.sh erste.json
+  nachsehen:
+    needs: messen
+    if: needs.messen.outputs.rot != ''
+    runs-on: macos-latest
+    timeout-minutes: 5
+    env:
+      ERSTE: ${{ needs.messen.outputs.messung }}
+      ROT: ${{ needs.messen.outputs.rot }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zweite Messstelle sieht nach und trägt ein
+        run: |
+          printf '%s' "$ERSTE" > erste.json
+          python3 webseiten-puls/puls.py messen zweite.json $ROT
+          bash webseiten-puls/ablegen.sh erste.json zweite.json

@@ -1,0 +1,8 @@
+{
+ "ausfaelle": [
+  {"id": "WA-261229-1", "seiten": ["wiki", "ente"], "von": "2026-12-29T22:15:00+01:00", "bis": "2026-12-29T22:18:00+01:00", "genau": "etwa", "befund": "Wiki antwortete mit Fehler 502, ente war nicht erreichbar. de.teikei.shop lief weiter.", "ursache": "unbekannt", "quelle": "Von Hand gesehen, vor dem Start des Wächters"}
+ ],
+ "ergaenzt": {
+  "WP-2026-12-30T05:32-org": {"fehlalarm": "Nur eine Messstelle kam nicht durch, von zwei anderen aus antwortete die Seite. Seither braucht rot zwei Messstellen."}
+ }
+}

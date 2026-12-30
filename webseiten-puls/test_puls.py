@@ -26,8 +26,17 @@ st, h = puls.weiter(st, h, dict(a=G, b=G), "2027-01-20T00:00:00+00:00")
 assert st["ausfaelle"] == [] and len(h["ausfaelle"]) == 1  # klein bleibt klein, die Historie behält alles
 assert puls.grund(urllib.error.URLError(socket.gaierror())) == "Name nicht gefunden (DNS)."
 assert puls.grund(urllib.error.URLError(TimeoutError())) == "Keine Antwort innert 12 Sekunden."
+assert puls.zusammen(dict(a=R, b=G), dict(a=G))["a"]["farbe"] == "gruen"   # nur eine Messstelle sieht rot: kein Ausfall
+assert puls.zusammen(dict(a=R, b=G), dict(a=R))["a"]["farbe"] == "rot"
+h = dict(ausfaelle=[dict(id="X", seiten=["a"], von=T[1], zuletzt_rot=T[2], bis=None, rot=2)], tage={"2026-12-30": dict(a=[3, 2, 0, 300])})
+n = dict(ausfaelle=[dict(id="V", seiten=["b"], von="2026-12-01T10:00:00+01:00", bis="2026-12-01T10:05:00+01:00")], ergaenzt=dict(X=dict(fehlalarm="Messstelle")))
+for _ in range(2):                                       # zweimal nachtragen ändert nichts mehr
+    h = puls.nachtragen(h, n)
+    assert h["tage"]["2026-12-30"]["a"] == [1, 0, 0, 300] and [a["id"] for a in h["ausfaelle"]] == ["X", "V"] and h["ausfaelle"][0]["bis"]
+assert puls.weiter({}, h, dict(a=G), T[5])[0]["ausfaelle"] == []           # Fehlalarm und Altes nicht auf die Dashboards
 with tempfile.TemporaryDirectory() as d:                 # kaputter Stand: abbrechen, nie leer beginnen
     pathlib.Path(d, "webseiten.json").write_text("{")
-    assert subprocess.run([sys.executable, puls.__file__, d, d + "/neu"], capture_output=True).returncode != 0
+    pathlib.Path(d, "m.json").write_text("{}")
+    assert subprocess.run([sys.executable, puls.__file__, "eintragen", d, d + "/neu", d + "/m.json"], capture_output=True).returncode != 0
     assert not pathlib.Path(d, "neu").exists()
 print("✅ alle Prüfungen bestanden")
