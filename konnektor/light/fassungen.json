@@ -10,7 +10,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "de",
-      "sha256": "37c508cb6a0d166981efe8e7e017cdfe528f489bbb8d82a90b037447cc9ef692",
+      "sha256": "7ac98db9fe7380871873524976ea1098e3c63572b6d93b2c907b7c8d48632137",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/LIESMICH.md"
     },
     {
@@ -18,7 +18,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "en",
-      "sha256": "7dd5a1bcbd6648adb72d76c3c80e52f1b81a54362ebadafd5b7489c9deadc34a",
+      "sha256": "7ef9323198df7700f1eebd2172f4d4404be8399176fd0d527187eacf63fc1c32",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/LIESMICH-en.md"
     },
     {
@@ -66,7 +66,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "de",
-      "sha256": "69bf4ddb1e7f9c991d3d737ec1b52b4466f5d99755d7ecaec0852d0e8cb8818f",
+      "sha256": "2628a45794a0aaddf2599db91f9bbf2939552941c816aedf1660492907bee9dd",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/katalog.md"
     },
     {
@@ -188,6 +188,14 @@
       "sprache": "de",
       "sha256": "c2ce946a7860a81c7acdd94233c32bfbbd6e0e39eb2c38215ee3720a9e3e4691",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/lernbrief/SKILL.md"
+    },
+    {
+      "datei": "skills/visitenkarte/SKILL.md",
+      "fassung": "V1.0",
+      "datum": "2026-12-31",
+      "sprache": "de",
+      "sha256": "dcb0a0bb2e993f50947bfa729c65d731068f9e8921c749a6c4d29a7a1cb0bc05",
+      "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/visitenkarte/SKILL.md"
     }
   ]
 }

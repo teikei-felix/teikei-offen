@@ -103,6 +103,7 @@ Gut ist es, wenn jede Antwort kurz beginnt, am Schluss «Ich:», «Du:» und ein
 | dokument-pdf | PDF- und Word-Dokumente mit fester Kopf- und Fusszeile |
 | html-seite | Eine ruhige Seite in einer Datei, am Handy gut lesbar |
 | code-uebergabe | Code und Daten so, dass ein Entwickler sie ohne Rückfrage weiterverarbeitet |
+| [visitenkarte](skills/visitenkarte/SKILL.md) | Deine TEIKEI Visitenkarte, sofort und zum Selberdrucken. Sag deiner KI: «Ich möchte eine Visitenkarte» |
 | lernbrief | Zusammen lernen: Rückfluss zu TEIKEI und Chapter 100 |
 
 **Selbst anpassen:** Jeder Skill ist eine Textdatei ([skills](skills/)). Du darfst Ton, Beispiele und eigene Regeln ändern. Nicht ändern solltest du die Freigaben und die Formate des Koordinationsstandards – sie halten deine Ergebnisse anschlussfähig. Was du änderst, meldest du im Lernbrief.
