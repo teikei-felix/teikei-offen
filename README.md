@@ -11,6 +11,7 @@ Fassung 1.0 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erste
 - [arbeitsweise-vom-ziel-her.md](arbeitsweise-vom-ziel-her.md) – wie Menschen mit einer KI vom Ziel her arbeiten, ohne sie mit Prompts zu steuern (übertragbar).
 - [vorlagen/prozesskarte-hilfe-zur-selbsthilfe.md](vorlagen/prozesskarte-hilfe-zur-selbsthilfe.md) – Hilfe zur Selbsthilfe: wie eine KI Anleitungen baut, mit denen Menschen selbst etwas einrichten, mit Begleitung am Handy.
 - [vorlagen/einstellungsliste.md](vorlagen/einstellungsliste.md) – Einstellungsliste: wie eine KI Einstellungen und Eingabefelder einer Webseite zeigt, aufklappbar und im Aussehen des fremden Fensters.
+- [vorlagen/fundament.md](vorlagen/fundament.md) – Fundament: die sechs Punkte, die in jedem Wirkungsimpuls mitgedacht und mitgemessen werden.
 - [konnektor/](konnektor/) – was der manuelle TEIKEI Konnektor braucht.
 
 ## Was hier nie liegt
