@@ -42,7 +42,7 @@ GEFUEHRT = [
     "standard/koordinationsstandard-light.md", "standard/coordination-standard-light-en.md",
     "standard/produzentenstammdatensatz.md", "standard/koordinationsstammdatensatz.md",
     "skills/teikei-light-paket/SKILL.md", "skills/teikei-light-paket/SKILL-de.md",
-] + [f"skills/{s}/SKILL.md" for s in SKILLS]
+] + [f"skills/{s}/SKILL.md" for s in SKILLS] + ["skills/visitenkarte/SKILL.md"]
 
 FASSUNG = re.compile(r"(?i)(?:Fassung|Version|Entwurf|Draft|Package|Beta)[:\s*]+((?:[A-Z]{1,2})?\d+\.\d+(?:\.\d+)?)")
 DATUM = re.compile(r"(20\d\d-\d\d-\d\d)")

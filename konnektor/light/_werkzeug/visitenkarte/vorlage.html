@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- TEIKEI Visitenkarte · Fassung V1.1 vom 2026-12-31 · TEIKEI Intelligence
+     Eine Datei, kein Server: Alles bleibt auf deinem Gerät. Anleitung für jede KI: SKILL.md im selben Ordner.
+     Für die KI: nur den Block «daten» unten füllen. -->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEIKEI Visitenkarte</title>
+<script id="daten" type="application/json">
+{"name":"","funktion":"","bereich":"","telefon":"","mail":"","web":["https://teikei.us"],"telegram":"","ort":"","satz":"","farbe":"limette","sprache":"de"}
+</script>
+<style>
+@font-face{font-family:Geologica;src:url(data:font/woff2;base64,@@SCHRIFT@@) format("woff2");font-weight:300 900}
+:root{--sw:#101312}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Geologica,system-ui,sans-serif;color:var(--sw);background:#fff;font-size:17px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.app{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+.kopf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:20px}.kopf>svg{width:84px;height:auto;flex:none}
+h1{font-size:clamp(27px,5vw,42px);font-weight:900;line-height:1.05;letter-spacing:-.02em;flex:1 1 210px}
+h2{font-size:22px;font-weight:900;letter-spacing:-.01em;margin-bottom:10px}
+button,.knopf{font:700 17px/1.2 Geologica,sans-serif;border:0;border-radius:99px;padding:14px 22px;min-height:48px;cursor:pointer;background:var(--sw);color:#fff}
+button.zwei{background:#e3eedd;color:var(--sw)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #6D28C9;outline-offset:2px}
+.raster{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}@media(min-width:900px){.raster{grid-template-columns:minmax(0,1fr) 440px}}
+label{display:block;font-weight:700;margin-top:14px}label small{font-weight:400;color:#4a544d}
+input[type=text],textarea{display:block;width:100%;font:400 17px/1.4 Geologica,sans-serif;padding:12px 14px;margin-top:5px;border:2px solid #c9d3cc;border-radius:12px;background:#fff;color:var(--sw)}
+fieldset{border:0;margin-top:18px}legend{font-weight:700;margin-bottom:8px}
+.farben{display:flex;flex-wrap:wrap;gap:10px}.farben button{width:52px;height:52px;min-height:0;padding:0;border-radius:14px;display:block;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #c9d3cc}
+.farben button[aria-pressed=true]{box-shadow:0 0 0 4px #101312}.farben svg{display:block;width:100%;height:100%}
+.tun{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hinweis{background:#e3eedd;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:16px}.hinweis b{display:block}
+.warnung{background:#FFC21A}.warnung:empty{display:none}
+.vorschau{position:sticky;top:12px;display:grid;gap:14px;justify-items:start}
+.skal{width:100%;aspect-ratio:85/55;overflow:hidden;border-radius:10px;position:relative}
+.skal>.vk{transform-origin:0 0;position:absolute;left:0;top:0}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:44px}
+/* Karte in echten Millimetern, mit 3 mm Beschnitt aussen herum */
+.vk{position:relative;width:85mm;height:55mm;overflow:hidden;font-size:7.6pt;line-height:1.42}
+.vk.b{width:91mm;height:61mm}.vk.b>.in{left:3mm;top:3mm}
+.vk>.gr{position:absolute;inset:0}.vk>.in{position:absolute;left:0;top:0;width:85mm;height:55mm}
+.vk .a{position:absolute}.vk .na{font-weight:900;line-height:1.02;letter-spacing:-.02em;overflow-wrap:break-word}
+.vk .qr{background:#fff;border-radius:2mm;overflow:hidden;line-height:0}.vk .qr svg{width:100%;height:100%}
+.vk .ze{white-space:nowrap}
+#druck{display:none}
+@media print{.app{display:none!important}#druck{display:block}}
+html.nurdruck .app{display:none}html.nurdruck #druck{display:block}
+.bogen{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page}.bogen:last-child{break-after:auto}
+.bogen .k{position:absolute;width:91mm;height:61mm;overflow:hidden}.bogen .m{position:absolute;background:#101312}
+.bogen .fuss{position:absolute;left:20mm;right:20mm;bottom:1.5mm;font-size:6.5pt;text-align:center}
+.einzel{width:91mm;height:61mm;break-after:page;overflow:hidden}.einzel:last-child{break-after:auto}
+</style></head><body>
+<div class="app"><div class="kopf">@@LOGO@@<h1 data-t="titel"></h1><button class="zwei" id="sprache" type="button"></button></div>
+<div class="raster"><form id="f" autocomplete="on" onsubmit="return false">
+<label><span data-t="name"></span><input type="text" id="name" autocomplete="name"></label>
+<label><span data-t="funktion"></span> <small data-t="funktion2"></small><input type="text" id="funktion"></label>
+<label><span data-t="bereich"></span> <small data-t="bereich2"></small><input type="text" id="bereich" list="bl"><datalist id="bl"><option>Olive<option>Obst<option>Agora<option>Bulk<option>Network<option>Art</datalist></label>
+<label><span data-t="telefon"></span><input type="text" inputmode="tel" id="telefon" autocomplete="tel"></label>
+<label><span data-t="mail"></span><input type="text" inputmode="email" id="mail" autocomplete="email"></label>
+<label><span data-t="web"></span> <small data-t="web2"></small><input type="text" inputmode="url" id="web"></label>
+<label>Telegram <small data-t="frei"></small><input type="text" id="telegram"></label>
+<label><span data-t="ort"></span> <small data-t="frei"></small><input type="text" id="ort"></label>
+<label><span data-t="satz"></span> <small data-t="satz2"></small><input type="text" id="satz" maxlength="110"></label>
+<fieldset><legend data-t="farbe"></legend><div class="farben" id="farben"></div></fieldset>
+<details><summary data-t="ki"></summary><label><span data-t="ki2"></span><textarea id="roh" rows="5" spellcheck="false"></textarea></label><div class="tun"><button type="button" class="zwei" id="einlesen" data-t="ki3"></button></div></details>
+</form>
+<div><div class="vorschau"><div class="skal" id="v1"></div><div class="skal" id="v2"></div>
+<div class="hinweis warnung" id="warnung" role="status"></div>
+<div class="tun"><button type="button" id="pa4" data-t="a4"></button><button type="button" class="zwei" id="pdr" data-t="druckerei"></button><button type="button" class="zwei" id="dig" data-t="digital"></button><button type="button" class="zwei" id="vcf" data-t="kontakt"></button><button type="button" class="zwei" id="sich" data-t="sichern"></button></div>
+<div class="hinweis"><b data-t="so"></b><span data-t="so2"></span></div>
+<div class="hinweis"><b data-t="privat"></b><span data-t="privat2"></span></div></div></div></div></div>
+<div id="druck"></div>
+<script>@@QR@@</script>
+<script>
+(function(){'use strict';
+var LOGO=document.querySelector('.kopf svg').outerHTML,ln=0;
+function logo(mm){ln++;return LOGO.replace('id="m"','id="k'+ln+'"').replace('url(#m)','url(#k'+ln+')').replace(/width="300" height="200"/,'style="width:'+mm+'mm;height:'+(mm*2/3)+'mm;display:block"')}
+// Farbpaare aus dem Mosaik: vorne Fläche + Figur, hinten die Farbe der Figur
+var F={limette:['#EAFF5A','#101312','#6D28C9','#ffffff'],violett:['#6D28C9','#ffffff','#EAFF5A','#101312'],gruen:['#12A150','#101312','#EAFF5A','#101312'],orange:['#FF7A1A','#101312','#101312','#ffffff'],
+rosa:['#FF5CA8','#101312','#101312','#ffffff'],blau:['#1769FF','#ffffff','#C2F3C5','#101312'],schwarz:['#101312','#ffffff','#FF7A1A','#101312'],gelb:['#FFC21A','#101312','#6D28C9','#ffffff']};
+var TX={de:{titel:'Deine TEIKEI Visitenkarte',name:'Vor- und Nachname',funktion:'Aufgabe',funktion2:'zum Beispiel: Organisatorin in Freiburg',bereich:'Bereich',bereich2:'leer lassen für TEIKEI allgemein',telefon:'Telefon',mail:'E-Mail',web:'Webseite',web2:'mehrere mit Komma trennen',frei:'freiwillig',ort:'Ort',satz:'Ein Satz, der zu dir passt',satz2:'freiwillig, bis 110 Zeichen',farbe:'Farbe',ki:'Angaben von deiner KI einfügen',ki2:'Block hier einfügen',ki3:'Übernehmen',a4:'Zu Hause drucken (A4, 10 Karten)',druckerei:'Druckdaten für die Druckerei',digital:'Digitale Karte speichern',kontakt:'Kontaktdatei (.vcf)',sichern:'Diese Seite mit meinen Angaben speichern',so:'So druckst du',so2:'Im Druckfenster: Grösse 100 %, Hintergrundgrafiken an, beidseitig über die lange Kante. Festes Papier ab 200 g einlegen und an den Strichen schneiden. Wer lieber eine Datei hat, wählt «Als PDF sichern».',privat:'Deine Angaben bleiben bei dir',privat2:'Diese Seite sendet nichts ins Internet. Trag nur ein, was andere sehen dürfen.',speichern:'Kontakt speichern',anrufen:'Anrufen',schreiben:'E-Mail schreiben',
+fehlt:'Trag zuerst deinen Namen ein.',eng:'Der Code ist sehr dicht. Lass eine Webseite oder den Ort weg, dann lässt er sich sicherer scannen.',lang:'Eine Zeile ist zu lang für die Karte. Bitte kürzen: ',falsch:'Der Block ist nicht vollständig. Kopiere ihn von der ersten bis zur letzten geschweiften Klammer.',and:'English',scan:'Kontakt scannen',fuss:'Drucken: 100 %, beidseitig über die lange Kante, an den Strichen schneiden'},
+en:{titel:'Your TEIKEI business card',name:'First and last name',funktion:'Role',funktion2:'for example: community organiser in Malmö',bereich:'Area',bereich2:'leave empty for TEIKEI in general',telefon:'Phone',mail:'Email',web:'Website',web2:'separate several with commas',frei:'optional',ort:'Place',satz:'A sentence that suits you',satz2:'optional, up to 110 characters',farbe:'Colour',ki:'Paste details from your AI',ki2:'Paste the block here',ki3:'Apply',a4:'Print at home (A4, 10 cards)',druckerei:'Print file for a print shop',digital:'Save digital card',kontakt:'Contact file (.vcf)',sichern:'Save this page with my details',so:'How to print',so2:'In the print window: scale 100 %, background graphics on, two-sided on the long edge. Use sturdy paper from 200 g and cut along the marks. If you prefer a file, choose “Save as PDF”.',privat:'Your details stay with you',privat2:'This page sends nothing to the internet. Only enter what others may see.',speichern:'Save contact',anrufen:'Call',schreiben:'Write an email',
+fehlt:'Please enter your name first.',eng:'The code is very dense. Leave out one website or the place to make it easier to scan.',lang:'A line is too long for the card. Please shorten: ',falsch:'The block is incomplete. Copy it from the first to the last curly bracket.',and:'Deutsch',scan:'Scan contact',fuss:'Print at 100 %, two-sided on the long edge, cut along the marks'}};
+var D={};try{D=JSON.parse(document.getElementById('daten').textContent)}catch(e){}
+var FELD=['name','funktion','bereich','telefon','mail','telegram','ort','satz'];
+function norm(d){var r={};FELD.forEach(function(k){r[k]=String(d[k]==null?'':d[k]).trim()});var w=d.web;if(typeof w==='string')w=w.split(',');r.web=(Array.isArray(w)?w:[]).map(function(x){x=String(x).trim();return !x?'':/^https?:\/\//i.test(x)?x:'https://'+x.replace(/^[a-z]+:\/*/i,'')}).filter(Boolean);
+ r.bereich=r.bereich.replace(/^TEIKEI\s*/i,'');r.farbe=F[d.farbe]?d.farbe:'limette';r.sprache=d.sprache==='en'?'en':'de';return r}
+D=norm(D);
+function h(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function t(k){return TX[D.sprache][k]}
+function kurz(u){return u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'')}
+function tg(){return D.telegram.replace(/^(https?:\/\/)?(t\.me\/|@)?/i,'').trim()}
+function vcard(){function v(s){return s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}var n=D.name.split(/\s+/),nach=n.length>1?n.pop():'';while(n.length>1&&/^(von|vom|van|zu|zum|zur|der|den|dem|de|del|della|di|da|dos|du|la|le|ten|ter|af|av)$/.test(n[n.length-1]))nach=n.pop()+' '+nach;
+ var z=['BEGIN:VCARD','VERSION:3.0','N:'+v(nach)+';'+v(n.join(' '))+';;;','FN:'+v(D.name),'ORG:'+v('TEIKEI'+(D.bereich?' '+D.bereich:''))];
+ if(D.funktion)z.push('TITLE:'+v(D.funktion));if(D.telefon)z.push('TEL;TYPE=CELL:'+D.telefon.replace(/[^\d+]/g,''));if(D.mail)z.push('EMAIL:'+v(D.mail));D.web.forEach(function(w){z.push('URL:'+w)});if(tg())z.push('URL:https://t.me/'+tg());if(D.ort)z.push('ADR:;;;'+v(D.ort)+';;;');z.push('END:VCARD');return z.join('\r\n')+'\r\n'}
+qrcode.stringToBytes=function(s){return Array.from(new TextEncoder().encode(s))};
+var dicht=0;
+function qr(){var q=qrcode(0,'L');q.addData(vcard());q.make();var n=q.getModuleCount(),p='';dicht=n;for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x)){var w=1;while(x+w<n&&q.isDark(y,x+w))w++;p+='M'+(x+4)+' '+(y+4)+'h'+w+'v1h-'+w+'z';x+=w-1}
+ return'<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges" role="img" aria-label="QR"><path d="'+p+'" fill="#101312"/></svg>'}
+function figur(f){return'<circle cx="50" cy="25" r="21" fill="'+f+'"/><path d="M20 130V80a30 30 0 0 1 60 0V130Z" fill="'+f+'"/>'}
+function vorn(b){var f=F[D.farbe],o=b?3:0;
+ return'<div class="vk'+(b?' b':'')+'"><div class="gr" style="background:'+f[0]+'"></div><svg class="a" style="right:'+(o-7)+'mm;bottom:0;width:'+44+'mm;height:'+(o+46)+'mm" viewBox="0 0 100 '+((o+46)/44*100).toFixed(2)+'">'+figur(f[2])+'</svg><div class="in" style="color:'+f[1]+'">'
+ +'<div class="a" style="left:6mm;top:6mm;display:flex;align-items:center;gap:2.4mm">'+logo(D.bereich?16:21)+(D.bereich?'<div class="ze" style="font-weight:900;font-size:19pt;letter-spacing:-.03em;line-height:1">'+h(D.bereich)+'</div>':'')+'</div>'
+ +'<div class="a" style="left:6mm;bottom:5.5mm;width:48mm"><div class="na" data-pt="19" data-max="2" style="font-size:19pt">'+h(D.name||t('name'))+'</div>'+(D.funktion?'<div style="font-weight:600;font-size:8.6pt;line-height:1.25;margin-top:1.8mm">'+h(D.funktion)+'</div>':'')+'</div></div></div>'}
+function hint(b){var f=F[D.farbe],z=[];if(D.telefon)z.push(D.telefon);if(D.mail)z.push(D.mail.length>27?[D.mail.replace(/@.*/,''),D.mail.replace(/^[^@]*/,'')]:D.mail);D.web.slice(0,3).forEach(function(w){z.push(kurz(w))});if(tg())z.push('t.me/'+tg());if(D.ort)z.push(D.ort);
+ var s=D.satz?'<div style="font-size:7.4pt;line-height:1.32;font-weight:500">'+h(D.satz)+'</div>':'';
+ return'<div class="vk'+(b?' b':'')+'"><div class="gr" style="background:'+f[2]+'"></div><div class="in" style="color:'+f[3]+'"><div class="a qr" style="left:6mm;top:6mm;width:34mm;height:34mm">'+qr()+'</div>'
+ +'<div class="a" style="left:44mm;top:6mm;width:36mm;height:34mm;display:flex;flex-direction:column;justify-content:space-between"><div><div style="font-weight:900;font-size:10.5pt;line-height:1.1;margin-bottom:1.6mm">'+h(D.name)+'</div>'+[].concat.apply([],z).map(function(x){return'<div class="ze fit" data-pt="7.6">'+h(x)+'</div>'}).join('')+'</div></div>'
+ +'<div class="a" style="left:6mm;right:6mm;top:42.5mm;height:7.5mm;display:flex;align-items:center">'+(s||'<div style="font-weight:700;font-size:8pt">'+h(t('scan'))+'</div>')+'</div></div></div>'}
+var zulang=[];
+function passen(el){zulang=[];el.querySelectorAll('.fit').forEach(function(e){var p=7.6;e.style.fontSize=p+'pt';while(e.scrollWidth>e.clientWidth+1&&p>5.9){p-=.2;e.style.fontSize=p+'pt'}if(e.scrollWidth>e.clientWidth+1)zulang.push(e.textContent)});
+ el.querySelectorAll('.na[data-max]').forEach(function(e){var p=19;e.style.fontSize=p+'pt';function zuviel(){return e.scrollWidth>e.clientWidth+1||e.offsetHeight>2*1.02*p*96/72+3}while(zuviel()&&p>11){p-=.5;e.style.fontSize=p+'pt'}if(zuviel())zulang.push(e.textContent)})}
+function skal(){['v1','v2'].forEach(function(i){var b=document.getElementById(i),k=b.firstChild;if(k)k.style.transform='scale('+b.clientWidth/k.offsetWidth+')'})}
+function zeigen(){document.documentElement.lang=D.sprache;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});document.getElementById('sprache').textContent=t('and');
+ var a=document.getElementById('v1'),b=document.getElementById('v2');a.innerHTML=vorn();b.innerHTML=hint();passen(a);var z=zulang;passen(b);zulang=z.concat(zulang);skal();
+ document.querySelectorAll('.farben button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===D.farbe)});
+ var w=[];if(34/(dicht+8)<.42)w.push(t('eng'));if(zulang.length)w.push(t('lang')+zulang.join(', '));document.getElementById('warnung').textContent=w.join(' ')}
+function fuellen(){FELD.forEach(function(k){document.getElementById(k).value=D[k]});document.getElementById('web').value=D.web.map(kurz).join(', ')}
+function lesen(){var d={farbe:D.farbe,sprache:D.sprache};FELD.concat('web').forEach(function(k){d[k]=document.getElementById(k).value});D=norm(d)}
+function bogen(){var x0=20,y0=11,b=85,hh=55,o='';[vorn,hint].forEach(function(fn,s){var k='';
+ for(var r=0;r<5;r++)for(var c=0;c<2;c++)k+='<div class="k" style="left:'+(x0+c*b-3)+'mm;top:'+(y0+r*hh-3)+'mm;clip-path:inset('+(r?3:0)+'mm '+(c?0:3)+'mm '+(r<4?3:0)+'mm '+(c?3:0)+'mm)">'+fn(true)+'</div>';
+ for(var i=0;i<=2;i++)[y0-9,y0+5*hh+4].forEach(function(y){k+='<div class="m" style="left:'+(x0+i*b-.05)+'mm;top:'+Math.max(y,1)+'mm;width:.1mm;height:5mm"></div>'});
+ for(var j=0;j<=5;j++)[x0-10,x0+2*b+4].forEach(function(x){k+='<div class="m" style="left:'+x+'mm;top:'+(y0+j*hh-.05)+'mm;width:6mm;height:.1mm"></div>'});
+ o+='<div class="bogen">'+k+(s?'':'<div class="fuss">'+h(t('fuss'))+'</div>')+'</div>'});return o}
+function druckbild(art){var el=document.getElementById('druck'),st=document.getElementById('seitenmass')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'seitenmass'}));
+ st.textContent='@page{margin:0;size:'+(art==='a4'?'A4':'91mm 61mm')+'}';el.innerHTML=art==='a4'?bogen():'<div class="einzel">'+vorn(true)+'</div><div class="einzel">'+hint(true)+'</div>';el.style.display='block';passen(el);el.style.display=''}
+function drucken(art){if(!D.name){alert(t('fehlt'));document.getElementById('name').focus();return}var alt=document.title;document.title=datei()+(art==='a4'?' – A4':' – Druckerei');druckbild(art);setTimeout(function(){window.print();document.title=alt},60)}
+function datei(){return'TEIKEI Visitenkarte – '+(D.name||'leer').replace(/[\/\\:*?"<>|]/g,'')}
+function ablegen(name,typ,inhalt){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([inhalt],{type:typ}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function digital(){var f=F[D.farbe],schrift=(document.querySelector('style').textContent.match(/@font-face\{[^}]+\}/)||[''])[0],v='data:text/vcard;charset=utf-8,'+encodeURIComponent(vcard());
+ function k(u,x,g){return'<a href="'+h(u)+'"'+(g?' class="g" download="'+h(D.name)+'.vcf"':'')+'>'+h(x)+'</a>'}
+ return'<!doctype html><html lang="'+D.sprache+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+h(D.name)+' · TEIKEI'+(D.bereich?' '+h(D.bereich):'')+'</title><style>'+schrift
+ +'*{box-sizing:border-box;margin:0}body{font-family:Geologica,system-ui,sans-serif;background:'+f[0]+';color:'+f[1]+';min-height:100vh}main{max-width:480px;margin:0 auto;padding:26px 22px 40px}.o{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:900;letter-spacing:-.03em}.o svg{width:92px;height:auto;display:block}h1{font-size:46px;line-height:1;letter-spacing:-.025em;font-weight:900;margin:44px 0 10px;overflow-wrap:break-word}p{font-size:18px;line-height:1.4;font-weight:500}nav{display:grid;gap:10px;margin:28px 0}nav a{display:block;padding:16px 20px;border-radius:18px;background:#fff;color:#101312;font-weight:700;font-size:17px;text-decoration:none;overflow-wrap:anywhere}nav a.g{background:'+f[2]+';color:'+f[3]+';font-size:19px}.q{background:#fff;border-radius:22px;padding:8px;line-height:0}.q svg{width:100%;height:auto}</style></head><body><main><div class="o">'+LOGO.replace(/width="300" height="200"/,'')+(D.bereich?h(D.bereich):'')+'</div><h1>'+h(D.name)+'</h1>'+(D.funktion?'<p>'+h(D.funktion)+(D.ort&&D.funktion.indexOf(D.ort)<0?' · '+h(D.ort):'')+'</p>':'')
+ +'<nav>'+k(v,t('speichern'),1)+(D.telefon?k('tel:'+D.telefon.replace(/[^\d+]/g,''),t('anrufen')+' · '+D.telefon):'')+(D.mail?k('mailto:'+D.mail,D.mail):'')+D.web.map(function(w){return k(w,kurz(w))}).join('')+(tg()?k('https://t.me/'+tg(),'Telegram · '+tg()):'')+'</nav><div class="q">'+qr()+'</div>'+(D.satz?'<p style="margin-top:22px">'+h(D.satz)+'</p>':'')+'</main></body></html>'}
+function seiteMitDaten(){var e=document.documentElement.cloneNode(true);e.className='';e.querySelector('#daten').textContent='\n'+JSON.stringify(D).replace(/</g,'\\u003c')+'\n';['#druck','#v1','#v2','#farben','#warnung'].forEach(function(q){e.querySelector(q).innerHTML=''});var s=e.querySelector('#seitenmass');if(s)s.remove();return'<!doctype html>\n'+e.outerHTML}
+var fa=document.getElementById('farben');Object.keys(F).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.setAttribute('aria-label',k);b.innerHTML='<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="'+F[k][0]+'"/>'+figur(F[k][2])+'</svg>';b.onclick=function(){D.farbe=k;zeigen()};fa.appendChild(b)});
+document.getElementById('f').addEventListener('input',function(e){if(e.target.id==='roh')return;lesen();zeigen()});
+document.getElementById('sprache').onclick=function(){D.sprache=D.sprache==='de'?'en':'de';zeigen()};
+document.getElementById('einlesen').onclick=function(){var r=document.getElementById('roh').value,a=r.indexOf('{'),b=r.lastIndexOf('}');try{D=norm(JSON.parse(r.slice(a,b+1)));fuellen();zeigen()}catch(x){alert(t('falsch'))}};
+document.getElementById('pa4').onclick=function(){drucken('a4')};document.getElementById('pdr').onclick=function(){drucken('druckerei')};
+function mitName(fn){return function(){if(!D.name){alert(t('fehlt'));return}fn()}}
+document.getElementById('dig').onclick=mitName(function(){ablegen(datei()+' – digital.html','text/html',digital())});
+document.getElementById('vcf').onclick=mitName(function(){ablegen(D.name+'.vcf','text/vcard',vcard())});
+document.getElementById('sich').onclick=mitName(function(){ablegen(datei()+'.html','text/html',seiteMitDaten())});
+addEventListener('resize',skal);fuellen();zeigen();
+// Für KI mit eigenem Browser: #a4 oder #druckerei zeigt nur das Druckbild; window.teikei liefert die Dateien als Text
+window.teikei={digital:digital,vcard:vcard,pruefen:function(){return{zulang:zulang,modul_mm:34/(dicht+8)}},druckbild:druckbild};
+var m=location.hash.slice(1);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){zeigen();if(m==='a4'||m==='druckerei'){document.documentElement.className='nurdruck';druckbild(m)}document.documentElement.dataset.fertig='1'});
+})();
+</script></body></html>
