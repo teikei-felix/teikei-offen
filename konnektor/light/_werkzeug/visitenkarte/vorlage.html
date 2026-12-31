@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- TEIKEI Visitenkarte · Fassung V1.0 vom 2026-12-31 · TEIKEI Intelligence
+<!-- TEIKEI Visitenkarte · Fassung V1.1 vom 2026-12-31 · TEIKEI Intelligence
      Eine Datei, kein Server: Alles bleibt auf deinem Gerät. Anleitung für jede KI: SKILL.md im selben Ordner.
      Für die KI: nur den Block «daten» unten füllen. -->
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEIKEI Visitenkarte</title>
@@ -86,7 +86,7 @@ function h(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charC
 function t(k){return TX[D.sprache][k]}
 function kurz(u){return u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'')}
 function tg(){return D.telegram.replace(/^(https?:\/\/)?(t\.me\/|@)?/i,'').trim()}
-function vcard(){function v(s){return s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}var n=D.name.split(/\s+/),nach=n.length>1?n.pop():'';
+function vcard(){function v(s){return s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}var n=D.name.split(/\s+/),nach=n.length>1?n.pop():'';while(n.length>1&&/^(von|vom|van|zu|zum|zur|der|den|dem|de|del|della|di|da|dos|du|la|le|ten|ter|af|av)$/.test(n[n.length-1]))nach=n.pop()+' '+nach;
  var z=['BEGIN:VCARD','VERSION:3.0','N:'+v(nach)+';'+v(n.join(' '))+';;;','FN:'+v(D.name),'ORG:'+v('TEIKEI'+(D.bereich?' '+D.bereich:''))];
  if(D.funktion)z.push('TITLE:'+v(D.funktion));if(D.telefon)z.push('TEL;TYPE=CELL:'+D.telefon.replace(/[^\d+]/g,''));if(D.mail)z.push('EMAIL:'+v(D.mail));D.web.forEach(function(w){z.push('URL:'+w)});if(tg())z.push('URL:https://t.me/'+tg());if(D.ort)z.push('ADR:;;;'+v(D.ort)+';;;');z.push('END:VCARD');return z.join('\r\n')+'\r\n'}
 qrcode.stringToBytes=function(s){return Array.from(new TextEncoder().encode(s))};

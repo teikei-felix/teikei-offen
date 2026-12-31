@@ -1,6 +1,6 @@
 # Werkzeug zur Visitenkarten-Vorlage
 
-Fassung V1.0 vom 2026-12-31 · erstellt mit der TEIKEI Intelligence
+Fassung V1.1 vom 2026-12-31 · erstellt mit der TEIKEI Intelligence
 
 `vorlage.html` ist die Quelle. `python3 bauen.py` bettet Schrift, Zeichen und QR-Baustein ein und schreibt `skills/visitenkarte/visitenkarte.html`. Die fertige Datei nie von Hand ändern.
 

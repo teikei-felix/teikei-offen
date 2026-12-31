@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut skills/visitenkarte/visitenkarte.html aus vorlage.html (Schrift, Logo und QR-Baustein eingebettet).
-Aufruf: python3 bauen.py · Fassung V1.0 vom 2026-12-31 · erstellt mit der TEIKEI Intelligence
+Aufruf: python3 bauen.py · Fassung V1.1 vom 2026-12-31 · erstellt mit der TEIKEI Intelligence
 Schrift Geologica: SIL Open Font License 1.1 · qrcode.js: Kazuhiko Arase, MIT"""
 import base64,re
 from pathlib import Path

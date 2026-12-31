@@ -15,7 +15,7 @@ Fassung L2.2 vom 2026-12-25. Deine KI liest diese Seite auf «Wochenernte» und 
 | dokument-pdf | L2.1 | Protokolle, Konzepte, Aushänge als PDF oder Word brauchst |
 | html-seite | L2.0 | Einladungen oder Infoseiten als Webseite baust |
 | code-uebergabe | L2.2 | Daten, Tabellen oder Code an Entwickler gibst |
-| [visitenkarte](skills/visitenkarte/SKILL.md) | V1.0 | eine TEIKEI Visitenkarte möchtest, zum Selberdrucken und digital |
+| [visitenkarte](skills/visitenkarte/SKILL.md) | V1.1 | eine TEIKEI Visitenkarte möchtest, zum Selberdrucken und digital |
 | lernbrief | L2.1 | immer – Rückfluss zu TEIKEI und Chapter 100 |
 
 Geplant (noch nicht gebaut): protokoll, vorratskammer, veranstaltung, mitgliederinfo.

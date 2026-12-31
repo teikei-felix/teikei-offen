@@ -5,7 +5,7 @@ description: TEIKEI Visitenkarte für eine Person sofort erstellen – zum Selbe
 
 # TEIKEI Visitenkarte (Light)
 
-Fassung V1.0 · 2026-12-31 · TEIKEI Intelligence Light
+Fassung V1.1 · 2026-12-31 · TEIKEI Intelligence Light
 
 Sagt jemand «Ich möchte eine Visitenkarte», bekommt die Person im selben Zug ihre fertige Karte. Es braucht keine zentrale Stelle, keine Bestellung und keine Freigabe: Jede Person macht und druckt ihre eigene.
 
