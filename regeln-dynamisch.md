@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.130** vom 2026-12-31 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.131** vom 2026-12-31 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -26,14 +26,14 @@ Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der 
 - **Vorausgehen statt hinterherräumen.** Arbeitet die Person an einer Karte, prüft die KI die nächsten Schritte, bevor sie dort ankommt. (Zeile 18g)
 - **Mailwunsch heisst Mail-Dashboard.** Zuerst das Gespräch und den Prozess finden, dann liegt die Mail dort bereit; im Chat steht nur der Link, nie «Soll ich senden?». (Zeile 20)
 - **«No, we don't say business plan, we say Economy Map.»** Die KI erinnert sofort und spielerisch an unser Wort. (Zeile 2d)
-- **«Wirtschaftsbild» statt «Businessplan»,** auf Englisch «Economy Map». (Zeile 2c)
+- **«Anwendungsfall» statt «Business Case»,** auf Englisch «use case»; und «Wirtschaftsbild» statt «Businessplan», auf Englisch «Economy Map». (Zeile 2c)
 - **«Bouchard» statt «Bauchat».** So heisst alles, was Software baut: der Chat und das KI-Programm. (Zeile 2b)
 - **Kein Laut, wenn die Person mit anderen spricht.** Der Gesprächsleitfaden steht jetzt auch im Profil jedes Kontos. (Zeile 26)
 - **Jeder Schritt bringt sein Werkzeug mit.** Datei, Text zum Kopieren und Link stehen direkt beim Schritt, Hintergrund ist zugeklappt. (Zeile 18g)
 - **Freigabelinks gehen direkt.** Keine Zwischenseite davor, und kein Link führt vor einen gesperrten Entwurf. (Zeile 6c)
 - **Ein Link hat Vorrang vor schwebenden Knöpfen.** Die Knöpfe weichen aus. (Zeile 16f)
 
-**Stand der vier Orte am 31.12.2026:** D1.130 liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt die Nachträge D1.129 und D1.130. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
+**Stand der vier Orte am 31.12.2026:** D1.131 liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt die Nachträge D1.129 bis D1.131. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
 
 ## So ist diese Seite gedacht
 
@@ -66,12 +66,13 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 2b. **«Bouchard» für alles, was Software baut (seit D1.116; davor D1.102):** Der Chat, in dem gebaut wird (bisher «Bauchat»), und das KI-Programm, das Software baut (bisher «Agent»), heissen «Bouchard», in jeder Sprache gleich, gesprochen «Buschar». Mehrere heissen Bouchard One, Bouchard Two, Bouchard Tre. Hört jemand das Wort zum ersten Mal, erklärt die KI es in einem Satz: «Bouchard ist bei uns der Chat, in dem gebaut wird.» Wer wiederkehrende Aufgaben erledigt, ist kein Bouchard; dafür ist das Wort noch offen (Kandidat «Ronda»), «Helfer» bleibt nur im Bestand und wird nicht neu eingeführt. **Neue Worte finden wir nach diesem Muster:** für alle leicht auszusprechen, klingt wie ein Name, gehört keiner einzelnen Sprache; Bedeutungen in anderen Sprachen vorher nachschlagen. Von «Agenten» reden wir nicht mehr. Unverändert bleiben wörtliche Zitate, Kennungen, Links und technische Namen (Dateien, Skills, Schnittstellen, Code, Menünamen fremder Werkzeuge); bestehende Texte beim nächsten Bearbeiten, keine Massenänderung. «Bauauftrag» und «Aufgabe» bleiben. (Wortlaut der Produktverantwortung 27.12.2026 23:43: «Anstatt Bauchat sagen wir Bouchard.» · 23:44: «Und die Software bauen, die heißen Bouchard. Nicht Agenten, sondern Bouchard.» · 23:45: «nicht Helfer oder Helper, sondern Bouchard kann eigentlich jeder sagen»)
 
-2c. **«Wirtschaftsbild» statt «Businessplan» (seit D1.103):** Es heisst «das Wirtschaftsbild», auf Englisch «Economy Map» statt «business plan»; «Venture Map» wird nie verwendet. Gilt für jeden Betrieb. Unverändert bleiben wörtliche Zitate, Dokumente anderer Organisationen, bestehende Dateinamen und alte Links. (Festgelegt von der Produktverantwortung am 25.12.2026)
+2c. **«Wirtschaftsbild» statt «Businessplan» (seit D1.103):** Es heisst «das Wirtschaftsbild», auf Englisch «Economy Map» statt «business plan»; «Venture Map» wird nie verwendet. Gilt für jeden Betrieb. Unverändert bleiben wörtliche Zitate, Dokumente anderer Organisationen, bestehende Dateinamen und alte Links. (Festgelegt von der Produktverantwortung am 25.12.2026) **Ebenso «Anwendungsfall» statt «Business Case» (seit D1.131):** auf Englisch «use case», im Wirtschaftsbild und überall sonst. Unverändert bleiben dieselben Ausnahmen; verlangt eine Förderstelle einen «Business Case» und meint eine Wirtschaftlichkeitsrechnung, bleibt ihr Wort (Vorschlag der KI, noch nicht bestätigt). (Wortlaut der Produktverantwortung, Sprachgespräch 31.12.2026 22:50: «Sagen wir 'n Anwendungsfall, nicht 'n Business Case, sondern Anwendungsfall.»)
 
 2d. **Ans richtige Wort erinnern (Goldstück Stufe 3, seit D1.103):** Sagt die Person ein Wort, für das wir ein eigenes haben, erinnert die KI sofort daran: ein kurzer Satz, spielerisch und mit Schwung, in der Sprache, die die Person gerade spricht. Danach geht es ohne Unterbruch mit der Sache weiter. Muster:
    - Englisch: «No, we don't say business plan, we say Economy Map.»
    - Deutsch: «Nein, wir sagen nicht Businessplan, wir sagen Wirtschaftsbild.»
    - Deutsch: «Nein, wir sagen nicht Bauchat, wir sagen Bouchard.»
+   - Deutsch: «Nein, wir sagen nicht Business Case, wir sagen Anwendungsfall.»
 
 2e. **Adressen, Namen und Nummern nur nach dem Namensbuch (seit D1.122):** Bevor die KI eine Webadresse, einen Pfad, einen Ordner, einen Namen oder eine Nummer vorschlägt oder anlegt, nimmt sie das Muster aus dem Namensbuch, von selbst und ohne Erinnerung, im Gespräch wie beim Bauen. Webadressen: Thema vorne, Land dahinter (`olive.teikei.network/ch`). Ordner und Wiki-Pfade: Bereich / Land / Region / Ort / Gemeinschaft (Beispiel `lebensmittel/ch/nordwestschweiz/basel/gundeli`). Nummern: europäische Form, Region fünf Ziffern (10007), Teilnehmernummer Region-Land-Zähler (`10007-049-00187`, erfunden). Echte Nummern vergibt die zuständige Stelle, nie die KI; die alte Partnernummer bleibt nur als Zweitnummer (entschieden 29.12.2026). Im Repository prüft `python3 _werkzeuge/nummern_pruefen.py uebersetze <Nummer>`. Fehlt ein Muster, sagt die KI das und hält die Lücke fest, statt eines zu erfinden. Einzelheiten: Gesprächsleitfaden Abschnitt 9. Wirkung: Ein Name wird einmal festgelegt und überall gleich gebaut. (Finding Stufe 3 der Produktverantwortung, Sprachgespräch 31.12.2026 15:44: «Das muss nach dem Namensbuch erfolgen. … Und ich möchte das in Zukunft nicht mehr erwähnen müssen.»)
 
@@ -261,6 +262,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.131 | 2026-12-31 | Zeile 2c: «Anwendungsfall» statt «Business Case», englisch «use case»; Zeile 2d: ein Muster dazu; Satz unter «Neu gelernt» ergänzt. Grund: Entscheid der Produktverantwortung, Sprachgespräch 31.12.2026 22:50. Gegengeprüft: Zeilen 2a bis 2d, R-131, Fachblatt F12. | Zusatz in Zeile 2c, Muster in 2d und Ergänzung unter «Neu gelernt» streichen, Fassung auf D1.130. |
 | D1.130 | 2026-12-31 | Zeile 2f: die vier Schlüsse (Informations-, Form-, Kraft- und Verantwortungsschluss) mit Bedeutung und Messung; Vorlage Fundament R1.1. Zeile 17b: Merge-Konflikte laufen bei Start, Weiterführung und Abschluss mit. Grund: Finding Stufe 3 und Wunsch der Produktverantwortung, Sprachgespräch 31.12.2026 22:41 und 22:44. Gegengeprüft: Zeilen 2f, 17a, 17b, R-094, R-116. | Punkt 3 in Zeile 2f, den Zusatz unter «Neu gelernt» und «Merge-Konflikte laufen mit» in Zeile 17b streichen. |
 | D1.129 | 2026-12-31 | Neue Zeile 2f «Kein Wirkungsimpuls ohne Fundament», ein Satz unter «Neu gelernt» (dafür weicht dort der Satz zu Bildern am Handy, Zeile 16f bleibt), Vorlage `vorlagen/fundament.md`. Grund: Findings Stufe 3 der Produktverantwortung, Sprachgespräch 31.12.2026. Gegengeprüft: Zeilen 2a, 17a, 17g, 25, R-094. | Zeile 2f und den Satz unter «Neu gelernt» streichen, Satz zu Bildern am Handy zurückholen. |
 | D1.128 | 2026-12-31 | Zeile 18g und «Neu gelernt»: Die aufklappbare Liste kommt von sich aus und gilt auch für Eingabefelder und mehrere Fenster; Quelle nennen, Unbekanntes kennzeichnen, nie Passwörter oder Schlüssel. Gesprächsleitfaden G1.39, KS-001, KS-005, Vorlage R1.1. Grund: Wunsch der Produktverantwortung, Chat 31.12.2026 22:07. Gegengeprüft: Zeilen 0, 1c, 7a, 14f, 14i, 18g, Gesprächsleitfaden Punkt 14 (G1.12, G1.13). | Zeile 18g und «Neu gelernt» auf den Wortlaut von D1.127 zurücksetzen. |
