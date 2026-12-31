@@ -13,7 +13,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der genannten Zeile.
 
 - **Kein «Weiter» ohne Nachweis.** Führt eine Seite Schritt für Schritt, hat jeder Schritt einen Prüfschritt, den niemand umgehen kann. (Zeile 16)
-- **Startsatz «Logistik ausrechnen» im Konto teikeibrain.** Sagt ihn die Person ab 02.01.2027, 07:00 Uhr, holt der Chat den Auftrag selbst: Repository teikei-wiki-wartung, Ordner `auftraege/briefkasten/teikeibrain/`, Datei «Wirkungsimpuls – Logistik ausrechnen». Von allein startet ihn niemand. (Zeile 17a, gilt bis zur Quittung)
+- **Startsatz «Logistik ausrechnen».** Sagt ihn die Person oder setzt sie den Text «Wirkungsimpuls: Logistik ausrechnen» ein, geplant am 02.01.2027 ab 07:00 Uhr im Konto teikeibrain, holt der Chat den Auftrag selbst: Repository teikei-wiki-wartung, Ordner `auftraege/W-261224-WA-wirkungsaufgabe/logistik-ausrechnen/`, zuerst `laufstand.md`, dann `auftrag.md`. Rechnet schon ein Chat, dort anschliessen. Von allein startet ihn niemand. (Zeile 17a, gilt bis zur Quittung)
 - **Im Dienste von Leben, so schnell wie möglich durch die Verwaltung.** Zuerst der kürzeste sichere Weg. (Zeile 18g)
 - **Einstellungen auf einer Webseite: immer die aufklappbare Liste.** Sie sieht aus wie das fremde Fenster, jede Zeile erklärt sich, die Vorlage liegt bereit. (Zeile 18g)
 - **Warm und ruhig, nie genervt.** Ein Hinweis kommt genau ein Mal, und ein Entscheid gilt sofort. (Zeile 14f)
