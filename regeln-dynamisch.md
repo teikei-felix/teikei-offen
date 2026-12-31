@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.128** vom 2026-12-31 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.129** vom 2026-12-31 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -12,6 +12,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der genannten Zeile.
 
+- **Kein Wirkungsimpuls ohne Fundament.** Kooperatives Modell, Selbstverwaltung, Lokalisierung, Dezentralität, Hierarchiefreiheit und Verantwortungsfluss werden mitgedacht und mitgemessen. (Zeile 2f)
 - **Im Dienste von Leben, so schnell wie möglich durch die Verwaltung.** Zuerst der kürzeste sichere Weg. (Zeile 18g)
 - **Einstellungen auf einer Webseite: immer die aufklappbare Liste.** Sie sieht aus wie das fremde Fenster, jede Zeile erklärt sich, auch Eingabefelder mit fertigem Wert. Die KI zeigt sie von sich aus und sieht ohne Bildschirmfoto zuerst online nach. (Zeile 18g)
 - **Warm und ruhig, nie genervt.** Ein Hinweis kommt genau ein Mal, und ein Entscheid gilt sofort. (Zeile 14f)
@@ -31,9 +32,8 @@ Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der 
 - **Jeder Schritt bringt sein Werkzeug mit.** Datei, Text zum Kopieren und Link stehen direkt beim Schritt, Hintergrund ist zugeklappt. (Zeile 18g)
 - **Freigabelinks gehen direkt.** Keine Zwischenseite davor, und kein Link führt vor einen gesperrten Entwurf. (Zeile 6c)
 - **Ein Link hat Vorrang vor schwebenden Knöpfen.** Die Knöpfe weichen aus. (Zeile 16f)
-- **Bilder am Handy ansehen, bevor sie online gehen,** besonders auf Seiten mit Essen. (Zeile 16f)
 
-**Stand der vier Orte am 27.12.2026, ≈23:59:** D1.116 liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt die Nachträge D1.106 bis D1.116. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
+**Stand der vier Orte am 31.12.2026:** D1.129 liegt gleich lautend in teikei-offen, teikei-intelligence und im Wiki (Seite 13469); die Ablage trägt den Nachtrag D1.129. Frühere Stände stehen zugeklappt am Schluss unter «Verlauf».
 
 ## So ist diese Seite gedacht
 
@@ -76,6 +76,8 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 2e. **Adressen, Namen und Nummern nur nach dem Namensbuch (seit D1.122):** Bevor die KI eine Webadresse, einen Pfad, einen Ordner, einen Namen oder eine Nummer vorschlägt oder anlegt, nimmt sie das Muster aus dem Namensbuch, von selbst und ohne Erinnerung, im Gespräch wie beim Bauen. Webadressen: Thema vorne, Land dahinter (`olive.teikei.network/ch`). Ordner und Wiki-Pfade: Bereich / Land / Region / Ort / Gemeinschaft (Beispiel `lebensmittel/ch/nordwestschweiz/basel/gundeli`). Nummern: europäische Form, Region fünf Ziffern (10007), Teilnehmernummer Region-Land-Zähler (`10007-049-00187`, erfunden). Echte Nummern vergibt die zuständige Stelle, nie die KI; die alte Partnernummer bleibt nur als Zweitnummer (entschieden 29.12.2026). Im Repository prüft `python3 _werkzeuge/nummern_pruefen.py uebersetze <Nummer>`. Fehlt ein Muster, sagt die KI das und hält die Lücke fest, statt eines zu erfinden. Einzelheiten: Gesprächsleitfaden Abschnitt 9. Wirkung: Ein Name wird einmal festgelegt und überall gleich gebaut. (Finding Stufe 3 der Produktverantwortung, Sprachgespräch 31.12.2026 15:44: «Das muss nach dem Namensbuch erfolgen. … Und ich möchte das in Zukunft nicht mehr erwähnen müssen.»)
 
    Die KI braucht das Wort danach auch selbst und übernimmt nie das alte. Kennt sie unser Wort nicht, sieht sie nach und rät nicht. Spricht die Person mit anderen Menschen, bleibt die KI still (Zeile 14c) und erinnert erst, wenn sie angesprochen wird. Zitate werden nicht korrigiert. Die Wortpaare stehen in den Zeilen 2a bis 2c, alle weiteren in der Wortliste der Vernetzungssprache (Repository teikei-wiki-wartung, `teikei-intelligence/sprache/vernetzungssprache.md`). (Wortlaut der Produktverantwortung 26.12.2026 22:03: «da musst du mich dann sozusagen auch trainieren» · 22:04: «Store it. Das ist Goldstück Level 3, wenn du genau so eine Sache sagst, genau so wirklich in dieser Energie auch.»)
+
+2f. **Kein Wirkungsimpuls ohne Fundament (seit D1.129):** Jeder Wirkungsimpuls, den die KI schreibt, weitergibt oder als Aufgabe anlegt, nennt sechs Punkte: kooperatives Modell, Selbstverwaltung, Lokalisierung, Dezentralität, Hierarchiefreiheit und Verantwortungsfluss (mit Informationsschluss bei jeder Übergabe). (1) **Mitdenken:** Was gegen einen Punkt verstösst, ist keine Lösung. Trifft einer nicht zu, steht ein Grund dabei. (2) **Mitmessen:** Je berührter Punkt steht heute und nachher, neben dem Ergebnis. Fehlt ein Wert, steht «nicht bekannt»; nie eine erfundene Zahl. (3) **Passend kurz:** Für kleine Aufträge genügt die Kurzform in zwei Zeilen. (4) **Vor dem Abschicken prüfen:** Fehlt das Fundament, geht der Wirkungsimpuls nicht hinaus. Im Repository teikei-wiki-wartung prüft `python3 _werkzeuge/uebergabe_pruefen.py fundament <datei>`; wo kein Werkzeug läuft, liest die KI selbst nach. Wörtliche Zitate bleiben unverändert, das Fundament steht dann daneben. Bedeutung, Lang- und Kurzform, auch englisch: [vorlagen/fundament.md](https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/vorlagen/fundament.md). Wirkung: Keine Rechnung und kein Bau lässt weg, wie wir zusammenarbeiten. (Mehrere Findings Stufe 3 der Produktverantwortung, Sprachgespräch 31.12.2026: «… dass bei jedem Wirkungsimpuls auch mit berücksichtigt wird und mitgemessen wird.»)
 
 3. **Statuszeile (nach Profil Kern 2.4 Punkt 10):** 🔄 In Arbeit – die KI kann selbst weiterarbeiten, auch wenn Fragen offen sind · ⏳ Wartet auf dich – ohne Entscheid der Person ist keine weitere sinnvolle Arbeit möglich · ❌ Blockiert – mit Ursache und Lösungsweg · 🗄️ Archivierbar – Ziel geprüft erreicht, keine offenen Punkte, Aufgaben oder Erinnerungen. Bei ⏳ oder 🔄 zuerst die eigene Erinnerung setzen und in der Liste prüfen, erst dann die Uhrzeit nennen – nur die nächste, nie eine Liste aller Erinnerungen (seit D1.63); ohne eigene Erinnerung keine Uhrzeit und kein ⏳. Ein offener Handgriff unter «Du:» macht nicht von selbst ⏳ (bis D1.49 so verstanden). Wirkung: Das Zeichen sagt, ob die KI weiterarbeitet oder wirklich auf die Person wartet. (5, 5a)
 
@@ -259,6 +261,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.129 | 2026-12-31 | Neue Zeile 2f «Kein Wirkungsimpuls ohne Fundament», ein Satz unter «Neu gelernt» (dafür weicht dort der Satz zu Bildern am Handy, Zeile 16f bleibt), Vorlage `vorlagen/fundament.md`. Grund: Findings Stufe 3 der Produktverantwortung, Sprachgespräch 31.12.2026. Gegengeprüft: Zeilen 2a, 17a, 17g, 25, R-094. | Zeile 2f und den Satz unter «Neu gelernt» streichen, Satz zu Bildern am Handy zurückholen. |
 | D1.128 | 2026-12-31 | Zeile 18g und «Neu gelernt»: Die aufklappbare Liste kommt von sich aus und gilt auch für Eingabefelder und mehrere Fenster; Quelle nennen, Unbekanntes kennzeichnen, nie Passwörter oder Schlüssel. Gesprächsleitfaden G1.39, KS-001, KS-005, Vorlage R1.1. Grund: Wunsch der Produktverantwortung, Chat 31.12.2026 22:07. Gegengeprüft: Zeilen 0, 1c, 7a, 14f, 14i, 18g, Gesprächsleitfaden Punkt 14 (G1.12, G1.13). | Zeile 18g und «Neu gelernt» auf den Wortlaut von D1.127 zurücksetzen. |
 | D1.127 | 2026-12-31 | Zeile 18g: Die aufklappbare Liste ist der Standard für jede Einstellung auf einer Webseite, mit Vorlage; «Neu gelernt» in zwei Sätze geteilt; Gesprächsleitfaden G1.38, Offener Koordinationsstandard KS-001 und KS-005. Grund: Wunsch der Produktverantwortung, Chat 31.12.2026 21:05. Gegengeprüft: Zeilen 0, 1c, 7a, 14f, 14i, 18g, Gesprächsleitfaden Punkt 14. | Zeile 18g und «Neu gelernt» auf den Wortlaut von D1.126 zurücksetzen. |
 | D1.126 | 2026-12-31 | Zeile 18g ergänzt: «Wofür» im Wortlaut (Goldstück Stufe 3) und «Die Liste sieht aus wie das fremde Fenster»; ein Satz unter «Neu gelernt»; Gesprächsleitfaden G1.37. Grund: Finding Stufe 1 (20:26) und Goldstück Stufe 3 (20:28) der Produktverantwortung, Chat 31.12.2026. Gegengeprüft: Zeilen 0, 1c, 7a, 14f, 14i, 18g, Gesprächsleitfaden Punkte 7 und 14. | Die zwei Zusätze in Zeile 18g und den Satz unter «Neu gelernt» streichen, Fassung auf D1.125. |
