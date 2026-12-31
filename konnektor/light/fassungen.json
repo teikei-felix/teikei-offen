@@ -66,7 +66,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "de",
-      "sha256": "2628a45794a0aaddf2599db91f9bbf2939552941c816aedf1660492907bee9dd",
+      "sha256": "5417103094d9a9d1c79af9b44ba46e30a0a1ed834095ff2c05fbd1dc6de2cffb",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/katalog.md"
     },
     {
@@ -191,10 +191,10 @@
     },
     {
       "datei": "skills/visitenkarte/SKILL.md",
-      "fassung": "V1.0",
+      "fassung": "V1.1",
       "datum": "2026-12-31",
       "sprache": "de",
-      "sha256": "dcb0a0bb2e993f50947bfa729c65d731068f9e8921c749a6c4d29a7a1cb0bc05",
+      "sha256": "e49680e30d4c11befd70ddea1befa4d78b36207b20b5488c535a1695bf515a10",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/visitenkarte/SKILL.md"
     }
   ]
