@@ -16,6 +16,8 @@ Sagt jemand «Ich möchte eine Visitenkarte», bekommt die Person im selben Zug 
 Eine einzige Datei, läuft ohne Internet in jedem Browser:
 https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/skills/visitenkarte/visitenkarte.html
 
+Für Menschen, zum Herunterladen mit einem Klick: https://wiki.teikei.us/home/vorlagen/teikei-visitenkarte.htm
+
 Nichts nachbauen und nichts am Aussehen ändern: Schrift, Mosaik-Zeichen, Farbpaare, Abstände und QR-Code sind darin festgelegt.
 
 ## So gehst du vor
@@ -33,7 +35,7 @@ Nichts nachbauen und nichts am Aussehen ändern: Schrift, Mosaik-Zeichen, Farbpa
 3. **Karte übergeben**, je nachdem, was du kannst:
    - *Du kannst Dateien erstellen:* Vorlage laden, nur den Inhalt von `<script id="daten" …>` ersetzen (`<` im Text als `\u003c` schreiben), als «TEIKEI Visitenkarte – Vorname Nachname.html» übergeben.
    - *Du hast zusätzlich einen Browser:* Datei mit `#a4` und mit `#druckerei` am Ende der Adresse öffnen, warten, bis `<html data-fertig="1">` steht, je als PDF drucken (Hintergrund an, Seitengrösse aus der Datei). `window.teikei.digital()` gibt die digitale Karte als HTML, `window.teikei.vcard()` die Kontaktdatei.
-   - *Du kannst nur schreiben:* Gib der Person den Link zur Vorlage und den Block. Sie speichert die Seite als `.html`, öffnet sie und fügt den Block unter «Angaben von deiner KI einfügen» ein.
+   - *Du kannst nur schreiben:* Gib der Person den Link zum Herunterladen und den Block. Sie öffnet die geladene Datei und fügt den Block unter «Angaben von deiner KI einfügen» ein.
 4. **Prüfen:** `window.teikei.pruefen()` muss `zulang` leer und `modul_mm` ab 0.42 zeigen, sonst kürzen. Ohne Browser: Bitte die Person, den Code einmal mit dem Handy zu scannen, bevor sie viele druckt.
 
 ## So druckt die Person
