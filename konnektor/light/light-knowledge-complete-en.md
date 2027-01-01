@@ -191,7 +191,7 @@ The folder as a ZIP plus a summary: what it does, how to start it, what is open.
 
 # Coordination Standard – Light (preliminary version)
 
-Version L0.6 of 2026-12-25 · **Draft** · On behalf of the Product Responsibility Agora · English version of [koordinationsstandard-light.md](standard/koordinationsstandard-light.md); the German version is the authoritative one. Field names stay in German in both versions – they are the technical names and must not be translated.
+Version L0.7 of 2027-01-01 · **Draft** · On behalf of the Product Responsibility Agora · English version of [koordinationsstandard-light.md](standard/koordinationsstandard-light.md); the German version is the authoritative one. Field names stay in German in both versions – they are the technical names and must not be translated.
 
 **What this is:** The few format rules that already apply today, so that documents, pages, data and code fit together later. The idea behind it: only the joints are standardised – like an M10 screw – not how a farm or a region works on the inside.
 **What this is not:** the complete TEIKEI Coordination Standard. The producer master data set and the coordination master data set have been lying next to this file since 2026-12-14 (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); their field names are the columns of every database; both are still drafts. If you build productive software for several farms, ask first (learning letter, item "teikei").
@@ -261,5 +261,13 @@ Adopted on 2026-12-14. When templates, rules or master data sets change, everyon
 5. **Notice:** important changes go as a message to everyone who works with the standard.
 6. **Version list for machines:** the file [fassungen.json](fassungen.json) names version, date and checksum for every file of the Light version. An AI with internet access reads it and tells you what is older on your side; without internet access you compare the version in the head of your file with the list.
 
+## 8. Working with AI without wasting computing power
+With every message, an AI reads the whole conversation again. The longer it stays open, the more each further answer costs, in money and in electricity. So this applies to everyone who works with AI under this standard:
+1. **Finished means closed.** Once the goal is reached and checked, the AI saves the status and closes the conversation itself. This is not the human's job.
+2. **Long means stages.** If the work never quite ends, the AI writes the status into a short file after each stage: goal, what is done, what is open, decisions, links. A fresh conversation continues from there.
+3. **Only what is waiting stays open:** for a decision, a check, an answer or a date.
+4. **Recurring work runs in a fresh, small conversation** and only as often as there is something new.
+5. **Read what exists first, then compute.** Savings come from less rereading, never from less checking.
+
 ---
-Coordination Standard Light · Draft L0.6 · 2026-12-25 · created with the TEIKEI Intelligence (technical term: TEIKEI Ethical Artificial Intelligence)
+Coordination Standard Light · Draft L0.7 · 2027-01-01 · L0.7: section 8 on computing power · created with the TEIKEI Intelligence (technical term: TEIKEI Ethical Artificial Intelligence)
