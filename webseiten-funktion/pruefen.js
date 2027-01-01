@@ -190,8 +190,8 @@ async function gang(browser, ort) {
   const host = new URL(ort.start).host, aus = { name: ort.name, seiten: 0, nicht_geschafft: 0, befunde: {} }, ziele = new Map();
   let offen = (arg('seite') ? [sauber(arg('seite'))] : await liste(ort).catch(() => null)) || [];
   const gecrawlt = !offen.length; if (!arg('seite')) offen = [sauber(ort.start), ...offen.filter(s => s !== sauber(ort.start))];
-  const vorher = ALT[ort.id] || {}, ab = arg('seite') ? 0 : offen.indexOf(vorher.weiter); if (ab > 1) offen = [offen[0], ...offen.slice(ab), ...offen.slice(1, ab)];
-  let zuletzt = 0, gelistet = null; const bekannt = new Set(offen), herkunft = new Map(), fertig = new Set(), besucht = aus.besucht = [], max = Math.min(HOECHSTENS, ort.max || 2000);
+  const vorher = ALT[ort.id] || {}, ab = arg('seite') || gecrawlt ? 0 : vorher.weiter ? offen.indexOf(vorher.weiter) : vorher.nicht_geschafft ? offen.length - vorher.nicht_geschafft : 0; if (ab > 1) offen = [offen[0], ...offen.slice(ab), ...offen.slice(1, ab)];
+  let zuletzt = 0, gelistet = null; const bekannt = new Set(offen), herkunft = new Map(), fertig = new Set(), besucht = aus.besucht = gecrawlt ? [] : Object.keys(vorher.befunde || {}).filter(u => !offen.includes(u)), max = Math.min(HOECHSTENS, ort.max || 2000);
   for (let i = 0; i < offen.length && aus.seiten < max; i++) {
     if (Date.now() > BIS) { aus.nicht_geschafft = offen.length - i; aus.weiter = offen[i]; break; }
     if (i % 10 === 9) await ruhe(ort);
@@ -226,7 +226,7 @@ async function gang(browser, ort) {
 
   // Linkziele: jedes einmal, der Reihe nach. Interne und verborgene Ziele bleiben aussen vor.
   async function linkziele() { for (const [s, z] of ziele) {
-    if (fertig.has(s)) continue; fertig.add(s);
+    if (fertig.has(s)) continue; if (Date.now() > BIS + 15 * 6e4) break; fertig.add(s);
     const w = new URL(z.u); if (bekannt.has(s) || (/teikei\.us|chapter100/.test(w.host) && VERBORGEN.test(w.pathname)) || /(^|\.)(facebook|instagram|linkedin|x|twitter|wa|t|whatsapp|tiktok)\.(com|me)$/.test(w.host)) continue;
     const da = await gibts(z.u); if (da === 0) (aus.befunde[z.von] = aus.befunde[z.von] || []).push({ art: z.eigen || /teikei|chapter100/.test(w.host) ? 'link' : 'fremd', was: `«${z.t}» → ${decodeURI(s)}`.slice(0, 220) });
     await warte(z.eigen ? 500 : 50);
