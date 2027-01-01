@@ -20,6 +20,8 @@ const pw = require('playwright');
 const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : ''; };
 const ZIEL = process.argv[2], HOECHSTENS = +arg('hoechstens') || 1e9, NUR = arg('nur').split(',').filter(Boolean);
 const MOTOR = arg('browser') || 'webkit', BIS = Date.now() + (+arg('minuten') || 300) * 6e4;
+// Der letzte Stand: dort weitermachen, wo der vorige Gang aufhören musste, und Bekanntes nicht ein zweites Mal bestätigen
+const ALT = (() => { try { return JSON.parse(fs.readFileSync(arg('alt'), 'utf8')).orte; } catch (e) { return {}; } })();
 const GERAET = { ...pw.devices['iPhone 13'], deviceScaleFactor: 1, locale: 'de-CH', timezoneId: 'Europe/Zurich' };
 const VERBORGEN = /\/(info|intern|test|eingang|protocols)(\/|$)|\/pp-/i;
 const FASSNICHTAN = /abmeld|logout|warenkorb|cart|checkout|kasse|bestell|order|delete|entfern|hinzuf|\/add|kuendig|kündig|unsubscribe|\/login|\/admin|\/api\/|\.(pdf|zip|docx?|xlsx?|ics|jpe?g|png|webp|svg|mp4|mp3)(\?|$)/i;
@@ -72,12 +74,12 @@ async function besuch(browser, ort, url, kern) {
   try {
     const p = await ctx.newPage();
     await p.addInitScript(HERZ);
-    p.on('pageerror', e => { if (!/accessing a (cross-origin )?frame|Turnstile|ResizeObserver loop/.test(e.message)) dazu('skript', e.message); });   // Browserschutz fremder Rahmen ist kein Fehler
+    p.on('pageerror', e => { if (!/accessing a (cross-origin )?frame|Turnstile|ResizeObserver loop|access control checks|Load failed/.test(e.message)) dazu('skript', e.message); });   // Browserschutz fremder Rahmen ist kein Fehler
     p.on('dialog', d => d.dismiss().catch(() => {}));
     if (!ort.wiki) await ctx.route('**/*', r => r.request().method() === 'GET' || !/form|document/.test(r.request().resourceType()) ? r.continue() : r.abort());
     let a;
     try { a = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForLoadState('load', { timeout: 20000 }).catch(() => {}); } catch (e) { dazu('oeffnet', /Timeout/.test(e.message) ? 'nach 60 Sekunden nicht geladen' : e.message.split('\n')[0]); return { bef, links }; }
-    if (a && a.status() >= 400) { dazu('oeffnet', 'Antwort ' + a.status()); return { bef, links, code: a.status() }; }
+    if (a && a.status() >= 400) { dazu('oeffnet', 'Antwort ' + a.status() + (sauber(p.url()) !== sauber(url) ? ' auf ' + sauber(p.url()) : '')); return { bef, links, code: a.status() }; }
     await warte(ort.wiki ? 3000 : 1500);
 
     // Startseiten liegen in einem Rahmen: alles, was im eigenen Rahmen steht, zählt mit
@@ -188,35 +190,47 @@ async function gang(browser, ort) {
   const host = new URL(ort.start).host, aus = { name: ort.name, seiten: 0, nicht_geschafft: 0, befunde: {} }, ziele = new Map();
   let offen = (arg('seite') ? [sauber(arg('seite'))] : await liste(ort).catch(() => null)) || [];
   const gecrawlt = !offen.length; if (!arg('seite')) offen = [sauber(ort.start), ...offen.filter(s => s !== sauber(ort.start))];
-  let zuletzt = 0; const bekannt = new Set(offen), max = Math.min(HOECHSTENS, ort.max || 2000);
+  const vorher = ALT[ort.id] || {}, ab = arg('seite') ? 0 : offen.indexOf(vorher.weiter); if (ab > 1) offen = [offen[0], ...offen.slice(ab), ...offen.slice(1, ab)];
+  let zuletzt = 0, gelistet = null; const bekannt = new Set(offen), herkunft = new Map(), fertig = new Set(), besucht = aus.besucht = [], max = Math.min(HOECHSTENS, ort.max || 2000);
   for (let i = 0; i < offen.length && aus.seiten < max; i++) {
-    if (Date.now() > BIS) { aus.nicht_geschafft = offen.length - i; break; }
+    if (Date.now() > BIS) { aus.nicht_geschafft = offen.length - i; aus.weiter = offen[i]; break; }
     if (i % 10 === 9) await ruhe(ort);
     const url = offen[i], kern = i < 1; aus.seiten++;
     let e = await besuch(browser, ort, url, kern);
-    if (e.bef.some(b => ROT.has(b.art))) { await warte(5000); const z = await besuch(browser, ort, url, kern); z.bef = z.bef.filter(b => !ROT.has(b.art) || e.bef.some(x => x.art === b.art)); if (!z.links.length) z.links = e.links; e = z; }
+    // Während des Gangs umgezogen oder zurückgezogen: kein Fund. Zeigt noch ein Link dorthin, findet ihn die Linkprüfung.
+    if (ort.wiki && /^(404|403)$/.test(e.code) && !arg('seite')) {
+      if (!gelistet || Date.now() - gelistet.um > 6e4) gelistet = { um: Date.now(), l: new Set(await liste(ort).catch(() => offen)) };
+      if (!gelistet.l.has(url)) { aus.seiten--; besucht.push(url); bekannt.delete(url); console.log(ort.id, 'nicht mehr da', url); continue; }
+    }
+    const kennt = new Set(((vorher.befunde || {})[url] || []).map(b => b.art + b.was));
+    if (e.bef.some(b => ROT.has(b.art) && !kennt.has(b.art + b.was))) { await warte(5000); const z = await besuch(browser, ort, url, kern); z.bef = z.bef.filter(b => !ROT.has(b.art) || e.bef.some(x => x.art === b.art)); if (!z.links.length) z.links = e.links; e = z; }
     // Kein Netz ist kein Fund: Den Ausfall meldet der Wächter «Webseiten-Puls», hier bleibt der alte Stand stehen
     zuletzt = e.bef.some(b => b.art === 'oeffnet' && /nicht geladen/.test(b.was)) ? zuletzt + 1 : 0;
     if (!arg('seite') && (zuletzt >= 4 || (zuletzt && !i))) throw new Error('Server war vom Prüfrechner aus nicht erreichbar');
     for (const l of e.links) {
       const s = sauber(l.u); if (!s) continue;
       const eigen = new URL(l.u).host === host;
-      if (gecrawlt && eigen && !bekannt.has(s) && !FASSNICHTAN.test(l.u) && !VERBORGEN.test(new URL(l.u).pathname)) { bekannt.add(s); offen.push(s); }
+      if (gecrawlt && eigen && !bekannt.has(s) && !FASSNICHTAN.test(l.u) && !VERBORGEN.test(new URL(l.u).pathname)) { bekannt.add(s); offen.push(s); herkunft.set(s, url); }
       if (FASSNICHTAN.test(l.u) && eigen) continue;
       if (!ziele.has(s)) ziele.set(s, { u: l.u.split('#')[0], von: url, t: l.t, eigen });
     }
+    besucht.push(url);
+    if (herkunft.has(url)) e.bef.filter(b => b.art === 'oeffnet').forEach(b => { b.was += ', verlinkt auf ' + herkunft.get(url); });
     if (e.bef.length) aus.befunde[url] = e.bef;
     console.log(ort.id, aus.seiten + '/' + Math.min(max, offen.length), url, e.bef.map(b => b.art + ': ' + b.was).join(' | '));
+    if (ort.wiki && i % 25 === 24) await linkziele();
     await warte(1000);
   }
+  await linkziele();
+  return aus;
+
   // Linkziele: jedes einmal, der Reihe nach. Interne und verborgene Ziele bleiben aussen vor.
-  for (const [s, z] of ziele) {
-    if (Date.now() > BIS) break;
+  async function linkziele() { for (const [s, z] of ziele) {
+    if (fertig.has(s)) continue; fertig.add(s);
     const w = new URL(z.u); if (bekannt.has(s) || (/teikei\.us|chapter100/.test(w.host) && VERBORGEN.test(w.pathname)) || /(^|\.)(facebook|instagram|linkedin|x|twitter|wa|t|whatsapp|tiktok)\.(com|me)$/.test(w.host)) continue;
     const da = await gibts(z.u); if (da === 0) (aus.befunde[z.von] = aus.befunde[z.von] || []).push({ art: z.eigen || /teikei|chapter100/.test(w.host) ? 'link' : 'fremd', was: `«${z.t}» → ${decodeURI(s)}`.slice(0, 220) });
     await warte(z.eigen ? 500 : 50);
-  }
-  return aus;
+  } }
 }
 
 (async () => {

@@ -40,11 +40,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: |
           mkdir /tmp/p && cd /tmp/p && npm init -y >/dev/null && npm i --silent playwright@1.56.1 && npx playwright install --with-deps webkit >/dev/null
-      - name: Seite für Seite
-        env:
-          NUR: ${{ inputs.nur }}
-        run: NODE_PATH=/tmp/p/node_modules node webseiten-funktion/pruefen.js ergebnis.json --minuten 300 ${NUR:+--nur "$NUR"}
-      - name: Stand und Verlauf ablegen
+      - name: Letzten Stand holen
         run: |
           mkdir alt
           if git ls-remote --exit-code --heads origin funktion; then
@@ -52,6 +48,12 @@ jobs:
             git show FETCH_HEAD:funktion.json > alt/funktion.json
             git show FETCH_HEAD:verlauf.json > alt/verlauf.json
           fi
+      - name: Seite für Seite
+        env:
+          NUR: ${{ inputs.nur }}
+        run: NODE_PATH=/tmp/p/node_modules node webseiten-funktion/pruefen.js ergebnis.json --minuten 300 --alt alt/funktion.json ${NUR:+--nur "$NUR"}
+      - name: Stand und Verlauf ablegen
+        run: |
           python3 webseiten-funktion/eintragen.py alt aus ergebnis.json
           cd aus && git init -q -b funktion && git add .
           git -c user.name=webseiten-funktion -c user.email=webseiten-funktion@users.noreply.github.com commit -qm "Webseiten-Funktion"
