@@ -16,6 +16,7 @@ Nur Standardbibliothek, dazu Pillow für Fotos. Lauscht nur auf 127.0.0.1, davor
     kern.py sichern <ordner>             sichert Datenbank und Fotos, behält 14 Stände der Datenbank
 """
 import argparse
+import base64
 import contextlib
 import hashlib
 import hmac
@@ -61,6 +62,18 @@ VERGEBEN = {"admin", "api", "teikei", "login", "anmelden", "stand", "wiki", "ago
 SPERRE_SEITE = ("sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation; "
                 "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: {wiki}; media-src data: blob:; "
                 "font-src data: {wiki}; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors {rahmen}")
+
+
+
+def _beilage(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), "rb") as f:
+        return f.read()
+
+
+VERWALTUNG, SCHRIFT = _beilage("verwaltung.html"), _beilage("geologica.woff2")
+_skript = base64.b64encode(hashlib.sha256(re.search(rb"<script>(.*?)</script>", VERWALTUNG, re.S)[1]).digest()).decode()
+SPERRE_VERWALTUNG = (f"default-src 'none'; script-src 'sha256-{_skript}'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-src 'self'; "
+                     "form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS konto(id TEXT PRIMARY KEY, mail TEXT NOT NULL UNIQUE, name TEXT NOT NULL, rolle TEXT NOT NULL, zeit REAL NOT NULL,
@@ -142,6 +155,7 @@ class Kern:
             os.makedirs(os.path.join(e["ordner"], o), mode=0o700, exist_ok=True)
         self.datei = os.path.join(e["ordner"], "kern.db")
         self.salz = self._salz()
+        self.scheine, self.scheinschloss = {}, threading.Lock()      # kurze Scheine zum Anschauen: Wort -> (Fassung, bis), nur im Speicher
         self.bilder = threading.BoundedSemaphore(2)      # Bilder rechnen braucht viel Speicher
         with self.db() as c:
             c.executescript(SCHEMA)
@@ -396,6 +410,13 @@ class Kern:
                 alt = s["gezeigt"] if s["gezeigt"] != s["fassung"] else ""
                 c.execute("UPDATE seite SET stand='oeffentlich', gezeigt=fassung WHERE name=?", (name,))
                 self._melden(c, s["konto"], "seite-oeffentlich", name)
+            elif was == "zurueckgeben":                  # was schon öffentlich ist, bleibt öffentlich
+                if not admin:
+                    raise Nein(403, "rolle")
+                if s["stand"] != "eingereicht" or fassung != s["fassung"]:
+                    raise Nein(409, "fassung")
+                c.execute("UPDATE seite SET stand='entwurf' WHERE name=?", (name,))
+                self._melden(c, s["konto"], "seite-zurueckgegeben", name)
             elif was == "zurueckziehen":
                 alt = s["gezeigt"] if s["gezeigt"] != s["fassung"] else ""
                 c.execute("UPDATE seite SET stand='entwurf', gezeigt='' WHERE name=?", (name,))
@@ -434,8 +455,24 @@ class Kern:
     def seiten(self, k):
         with self.db() as c:
             eigene = [self._seite(s, True) for s in c.execute("SELECT * FROM seite WHERE konto=? ORDER BY zeit DESC", (k["id"],))]
-            warten = [{**self._seite(s), "fassung": s["fassung"]} for s in c.execute("SELECT * FROM seite WHERE stand='eingereicht' ORDER BY zeit")] if k["rolle"] == "admin" else []
+            warten = [{**self._seite(s), "fassung": s["fassung"], "von": s["von"]} for s in c.execute("SELECT seite.*, konto.name von FROM seite JOIN konto ON konto.id=seite.konto WHERE stand='eingereicht' ORDER BY seite.zeit")] if k["rolle"] == "admin" else []
         return {"eigene": eigene, **({"eingereicht": warten} if k["rolle"] == "admin" else {})}
+
+    def ansehen(self, k, name):
+        """Schein für genau eine eingereichte Fassung, fünf Minuten gültig. So läuft die Seite eingesperrt unter eigener Adresse."""
+        if k["rolle"] != "admin":
+            raise Nein(403, "rolle")
+        f, wort, jetzt = self.seite_lesen(name, k)[1], secrets.token_urlsafe(24), self.uhr()
+        with self.scheinschloss:
+            self.scheine = {w: s for w, s in self.scheine.items() if s[1] >= jetzt}
+            self.scheine[wort] = (f, jetzt + 300)
+        return {"adresse": f"/ansehen/{wort}", "fassung": f}
+
+    def schein(self, wort):
+        f, bis = self.scheine.get(wort, ("", 0))
+        if bis < self.uhr():
+            raise Nein(404, "schein")
+        return self._datei("seiten", f)
 
     def kosmos(self):
         with self.db() as c:
@@ -698,6 +735,12 @@ class Annahme(BaseHTTPRequestHandler):
         if m == "GET" and len(t) == 2 and t[0] == "s":
             daten, f = k.seite_lesen(t[1])
             return 200, daten, "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_SEITE.format(wiki=" ".join(k.e["herkunft"]), rahmen=" ".join(["'self'", *k.e["herkunft"]])), "Cache-Control": "no-cache"}
+        if m == "GET" and len(t) == 2 and t[0] == "ansehen":
+            return 200, k.schein(t[1]), "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_SEITE.format(wiki=" ".join(k.e["herkunft"]), rahmen="'self'")}
+        if m == "GET" and t == ["verwaltung"]:
+            return 200, VERWALTUNG, "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_VERWALTUNG}
+        if m == "GET" and t == ["geologica.woff2"]:
+            return 200, SCHRIFT, "font/woff2", {"Cache-Control": "max-age=86400"}
         if t[0] != "api" or len(t) < 2:
             raise Nein(404, "weg")
         t = t[1:]
@@ -743,6 +786,8 @@ class Annahme(BaseHTTPRequestHandler):
                 return gut(k.seite_sichern(ich, t[1], self.koerper(MAX_SEITE)))
             if m == "DELETE":
                 return gut(k.seite_loeschen(ich, t[1]))
+        if t[0] == "seiten" and len(t) == 3 and t[2] == "ansehen" and m == "POST":
+            return gut(k.ansehen(ich, t[1]))
         if t[0] == "seiten" and len(t) == 3 and m == "POST":
             return gut(k.seite_stand(ich, t[1], t[2], self.json().get("fassung", "")))
         if t == ["alben"] and m == "GET":
@@ -794,7 +839,8 @@ def main():
     if a.was == "dienst":
         dienst(e)[0].serve_forever()
     elif a.was == "einladen":
-        print(Kern(e).einladen(rolle="admin" if a.admin else "mitglied"))
+        wort = Kern(e).einladen(rolle="admin" if a.admin else "mitglied")
+        print(f"{e['adresse']}/verwaltung#einladung={wort}" if a.admin else wort)
     elif a.was == "code":
         print(Kern(e).code(a.mail, selbst=True) or "Zu viele Codes in einer Stunde, bitte später nochmals.")
     else:

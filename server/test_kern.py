@@ -183,6 +183,29 @@ class Pruefung(unittest.TestCase):
         self.assertEqual(self.ruf("GET", "/s/hof-beispiel")[0], 404)
         self.assertEqual(len(os.listdir(os.path.join(self.tmp.name, "seiten"))), 1, "keine verwaisten Dateien")
 
+    def test_admin_schaut_genau_eine_fassung_an(self):
+        a, w = self.mensch("admin", True), self.mensch("anna")
+        self.ruf("PUT", "/api/seiten/hof", html("Eins"), w)
+        self.assertEqual(self.ruf("POST", "/api/seiten/hof/ansehen", {}, a)[0], 404, "Entwurf")
+        self.ruf("POST", "/api/seiten/hof/einreichen", {}, w)
+        self.assertEqual(self.ruf("GET", "/api/seiten", wort=a)[1]["eingereicht"][0]["von"], "anna")
+        self.assertEqual(self.ruf("POST", "/api/seiten/hof/ansehen", {}, w)[0], 403)
+        d = self.ruf("POST", "/api/seiten/hof/ansehen", {}, a)[1]
+        z, inhalt, h = self.ruf("GET", d["adresse"], roh=True)
+        self.assertIn(b"Eins", inhalt)
+        self.assertIn("sandbox", h["Content-Security-Policy"])
+        self.assertEqual(self.ruf("GET", "/ansehen/falsch")[0], 404)
+        self.assertEqual(self.ruf("POST", "/api/seiten/hof/freigeben", {"fassung": d["fassung"]}, a)[0], 200)
+        self.zeit += 301
+        self.assertEqual(self.ruf("GET", d["adresse"])[0], 404, "abgelaufen")
+        self.ruf("PUT", "/api/seiten/hof", html("Zwei"), w)
+        self.ruf("POST", "/api/seiten/hof/einreichen", {}, w)
+        d = self.ruf("POST", "/api/seiten/hof/ansehen", {}, a)[1]
+        self.assertEqual(self.ruf("POST", "/api/seiten/hof/zurueckgeben", {"fassung": d["fassung"]}, w)[0], 403)
+        self.assertEqual(self.ruf("POST", "/api/seiten/hof/zurueckgeben", {"fassung": d["fassung"]}, a)[0], 200)
+        self.assertIn(b"Eins", self.ruf("GET", "/s/hof", roh=True)[1], "das Öffentliche bleibt")
+        self.assertEqual(self.ruf("GET", "/api/nachrichten", wort=w)[1]["nachrichten"][0]["art"], "seite-zurueckgegeben")
+
     def test_seite_weist_falsches_ab(self):
         w = self.mensch("anna")
         for name in ("..%2Fkern.db", "Hof", "-hof", "api", "a" * 80):

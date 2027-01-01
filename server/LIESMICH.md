@@ -17,7 +17,7 @@ Frisches Ubuntu 24.04, eine Zeile, rund zwei Minuten:
 
     curl -fsSL https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/server/einrichten.sh | sudo bash
 
-Danach auf dem Server: `sudo teikei-server` mit `stand`, `mail` (Mailversand eintragen), `einladen --admin` (erste Person), `code <mail>` (Anmeldecode, solange noch keine Mails hinausgehen), `sichern`, `aktualisieren`.
+Danach auf dem Server: `sudo teikei-server` mit `stand`, `mail` (Mailversand eintragen), `einladen --admin` (gibt der ersten Person einen Link zur Ansicht für Admins), `code <mail>` (Anmeldecode, solange noch keine Mails hinausgehen), `sichern`, `aktualisieren`.
 
 Jede Nacht sichert er sich und holt die neueste Fassung von `main`. Besteht sie die Prüfung nicht oder startet sie nicht, läuft die vorherige weiter. **Wer hier auf `main` schreiben darf, bestimmt also, was auf dem Server läuft.**
 
@@ -34,13 +34,14 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 | `POST /api/abmelden` `{ueberall?}` | dieses oder alle Geräte |
 | `POST /api/einladungen` | gibt einen Einladungscode, 30 Tage gültig. Mitglieder haben höchstens drei offene (Vorschlag) |
 | `GET /api/seiten` · `PUT`, `GET`, `DELETE /api/seiten/<name>` | eigene Seiten. Der Körper von `PUT` ist die HTML-Datei aus «Seite sichern», höchstens 30 MB. Das JSON mit der id `stammdaten` liest der Server mit |
-| `POST /api/seiten/<name>/einreichen` · `/freigeben` `{fassung}` · `/zurueckziehen` | Weg zur Öffentlichkeit |
+| `POST /api/seiten/<name>/einreichen` · `/freigeben` `{fassung}` · `/zurueckgeben` `{fassung}` · `/zurueckziehen` | Weg zur Öffentlichkeit. Zurückgeben lässt stehen, was schon öffentlich ist |
+| `GET /verwaltung` | Ansicht für Admins: eingereichte Seiten anschauen, freigeben oder zurückgeben, Menschen einladen |
 | `GET /api/kosmos` · `GET /s/<name>` | offen für alle: Liste der freigegebenen Seiten (ohne Stammdaten) und die Seite selbst |
 | `GET /api/alben` · `GET /api/alben/<event>` | Alben und Fotos. Schlüssel ist die Kennung der Vernetzungslandkarte |
 | `POST /api/alben/<event>?ohne_kinder=ja` | Foto als Körper, höchstens 25 MB. Ohne die Bestätigung nimmt er nichts an |
 | `GET`, `DELETE /api/fotos/<id>` | Bild holen (mit Kopfzeile, darum im Browser als Blob zeigen), eigenes löschen |
 | `PUT`, `DELETE /api/fotos/<id>/sperre` | sperren, zurücknehmen (nur wer gesperrt hat) |
-| `GET`, `POST /api/nachrichten` | lesen, als gelesen merken: `foto-gesperrt`, `seite-oeffentlich` … |
+| `GET`, `POST /api/nachrichten` | lesen, als gelesen merken: `foto-gesperrt`, `seite-eingereicht`, `seite-oeffentlich`, `seite-zurueckgegeben`, `seite-zurueckgezogen` |
 | `GET /stand` | läuft er, geht Mail hinaus, wie viel Platz ist frei |
 
 ## Schutz
@@ -61,4 +62,7 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 
 ## Prüfen
 
-`python3 -B test_kern.py` (22 Prüfungen, rund zwei Sekunden, braucht Pillow). Auf dem Übungsserver erprobt am 01.01.2027: Einrichten zweimal, erste Person, echte Seite aus der Werkstatt im Browser, fehlerhafte und nicht startende neue Fassung, Neustart, Sicherung.
+`python3 -B test_kern.py` (23 Prüfungen, rund zwei Sekunden, braucht Pillow). Auf dem Übungsserver erprobt am 01.01.2027: Einrichten zweimal, erste Person, echte Seite aus der Werkstatt im Browser, fehlerhafte und nicht startende neue Fassung, Neustart, Sicherung.
+
+Die Ansicht für Admins: `node pruefen_verwaltung.js` (Handy, Rechner, hell, dunkel, ohne Netz).
+Die Schrift `geologica.woff2` ist frei (SIL Open Font License 1.1), © The Geologica Project Authors.

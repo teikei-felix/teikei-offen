@@ -114,9 +114,9 @@ befehl() {
 # Befehle für den kleinen Server: stand, einladen [--admin], code <mail>, mail, sichern, aktualisieren
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Bitte mit sudo starten."; exit 1; }
-ENV=/etc/teikei-server/einstellung.env; DA=/opt/teikei-server
+ENV=/etc/teikei-server/einstellung.env; DA=/opt/teikei-server; TEILE="kern.py verwaltung.html geologica.woff2"
 wert() { sed -n "s/^$1=//p" "$ENV" | tail -1; }
-als() { runuser -u teikei -- env TEIKEI_ORDNER=/var/lib/teikei-server python3 -B "$@"; }
+als() { runuser -u teikei -- env TEIKEI_ORDNER=/var/lib/teikei-server TEIKEI_ADRESSE="$(wert TEIKEI_ADRESSE)" python3 -B "$@"; }
 lebt() { for _ in $(seq 15); do curl -fsS -m 3 http://127.0.0.1:8080/stand 2>/dev/null && { echo; return 0; }; sleep 1; done; return 1; }
 case "${1:-stand}" in
   stand) lebt ;;
@@ -131,13 +131,14 @@ case "${1:-stand}" in
     systemctl restart teikei-server; lebt ;;
   aktualisieren)
     Q="$(wert QUELLE)"; NEU="$(mktemp -d)"; trap 'rm -rf "$NEU"' EXIT; chmod 755 "$NEU"
-    for f in kern.py test_kern.py; do curl -fsSL -m 60 "$Q/$f" -o "$NEU/$f"; chmod 644 "$NEU/$f"; done
-    if cmp -s "$NEU/kern.py" $DA/kern.py && systemctl is-active -q teikei-server; then echo "Schon aktuell."; exit 0; fi
+    for f in $TEILE test_kern.py; do curl -fsSL -m 60 "$Q/$f" -o "$NEU/$f"; chmod 644 "$NEU/$f"; done
+    gleich=1; for f in $TEILE; do cmp -s "$NEU/$f" "$DA/$f" || gleich=""; done
+    if [ -n "$gleich" ] && systemctl is-active -q teikei-server; then echo "Schon aktuell."; exit 0; fi
     (cd "$NEU" && runuser -u teikei -- timeout 300 python3 -B test_kern.py >"$NEU/bericht" 2>&1) || { tail -20 "$NEU/bericht"; echo "Die neue Fassung besteht die Prüfung nicht. Es bleibt alles, wie es ist."; exit 1; }
-    [ -f $DA/kern.py ] && { als $DA/kern.py sichern /var/backups/teikei-server >/dev/null; cp -p $DA/kern.py $DA/kern.vorher.py; }
-    install -m 644 "$NEU/kern.py" $DA/kern.py
+    [ -f $DA/kern.py ] && { als $DA/kern.py sichern /var/backups/teikei-server >/dev/null; rm -rf $DA/vorher; mkdir $DA/vorher; for f in $TEILE; do cp -p "$DA/$f" $DA/vorher/; done; }
+    for f in $TEILE; do install -m 644 "$NEU/$f" "$DA/$f"; done
     systemctl restart teikei-server
-    lebt || { if [ -f $DA/kern.vorher.py ]; then cp -p $DA/kern.vorher.py $DA/kern.py; systemctl restart teikei-server; echo "Die neue Fassung startet nicht, die vorherige läuft wieder."; fi; exit 1; } ;;
+    lebt || { if [ -d $DA/vorher ]; then cp -p $DA/vorher/* $DA/; systemctl restart teikei-server; echo "Die neue Fassung startet nicht, die vorherige läuft wieder."; fi; exit 1; } ;;
   *) sed -n 2p "$0"; exit 1 ;;
 esac
 U
