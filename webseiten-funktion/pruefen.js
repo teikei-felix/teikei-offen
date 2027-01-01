@@ -109,20 +109,20 @@ async function klappen(p) {
   const aus = [];
   const zahl = await p.evaluate(() => { const l = [...document.querySelectorAll('details')].filter(d => { const s = d.querySelector(':scope > summary'); return s && s.getClientRects().length && s.getBoundingClientRect().height > 8; }); l.slice(0, 40).forEach((d, i) => d.setAttribute('data-wf', i)); return Math.min(40, l.length); });
   for (let i = 0; i < zahl; i++) {
-    for (const stelle of ['name', 'pfeil']) {
+    for (const stelle of ['name', 'pfeil', 'daneben']) {   // «daneben»: ein Finger trifft selten die Mitte, 11 Punkte daneben muss noch gelten
       const q = await p.evaluate(([i, stelle]) => {
         const d = document.querySelector(`details[data-wf="${i}"]`), s = d && d.querySelector(':scope > summary'); if (!s || !s.getClientRects().length) return null;
-        if (stelle === 'pfeil' && !/^tkx-se-/.test(d.className)) return null;
+        if (stelle !== 'name' && !/^tkx-se-/.test(d.className)) return null;
         s.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = s.getBoundingClientRect();
-        window.__gedruckt = 0; return { x: stelle === 'pfeil' ? r.right - 20 : r.left + Math.min(40, r.width / 3), y: r.top + r.height / 2, offen: d.open, name: s.innerText.trim().split('\n')[0].slice(0, 50), ort: location.href };
+        window.__gedruckt = 0; return { x: stelle === 'pfeil' ? r.right - 25 : stelle === 'daneben' ? r.right - 36 : r.left + Math.min(40, r.width / 3), y: r.top + r.height / 2, offen: d.open, name: s.innerText.trim().split('\n')[0].slice(0, 50), ort: location.href };
       }, [i, stelle]);
       if (!q || !q.name) continue;
       await warte(120); await p.touchscreen.tap(q.x, q.y); await warte(350);
       const n = await p.evaluate(i => { const d = document.querySelector(`details[data-wf="${i}"]`); return { offen: d && d.open, druck: window.__gedruckt, ort: location.href }; }, i).catch(() => null);
-      const wo = stelle === 'pfeil' ? 'Pfeil rechts' : 'Zeile';
-      if (!n || n.ort.split('#')[0] !== q.ort.split('#')[0]) { aus.push(`«${q.name}»: ${wo} führt auf eine andere Seite`); return aus; }
-      if (n.druck) aus.push(`«${q.name}»: ${wo} öffnet das Drucken statt des Bereichs`);
-      else if (n.offen === q.offen) aus.push(`«${q.name}»: ${wo} reagiert nicht`);
+      const wo = { name: 'Zeile', pfeil: 'Pfeil rechts', daneben: 'knapp links vom Pfeil getippt' }[stelle];
+      if (!n || n.ort.split('#')[0] !== q.ort.split('#')[0]) { aus.push(`«${q.name}»: ${wo}, führt auf eine andere Seite`); return aus; }
+      if (n.druck) aus.push(`«${q.name}»: ${wo}, öffnet das Drucken statt des Bereichs`);
+      else if (n.offen === q.offen) aus.push(`«${q.name}»: ${wo}, reagiert nicht`);
     }
   }
   return aus;
