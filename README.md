@@ -13,6 +13,7 @@ Fassung 1.0 vom 2026-12-08 · Im Auftrag der Produktverantwortung Agora · Erste
 - [vorlagen/einstellungsliste.md](vorlagen/einstellungsliste.md) – Einstellungsliste: wie eine KI Einstellungen und Eingabefelder einer Webseite zeigt, aufklappbar und im Aussehen des fremden Fensters.
 - [vorlagen/fundament.md](vorlagen/fundament.md) – Fundament: die sechs Punkte und vier Schlüsse, die in jedem Wirkungsimpuls mitgedacht und mitgemessen werden.
 - [konnektor/](konnektor/) – was der manuelle TEIKEI Konnektor braucht.
+- [server/](server/) – kleiner Server fürs Netzwerk: Anmeldung, eigene Webseiten, Fotoalben (gebaut, nicht in Betrieb).
 
 ## Was hier nie liegt
 
