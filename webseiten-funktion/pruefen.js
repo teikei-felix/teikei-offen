@@ -59,7 +59,9 @@ const MESSEN = async () => {
   o.breit = document.documentElement.scrollWidth - innerWidth;
   const ids = new Set([...document.querySelectorAll('[id],a[name]')].flatMap(e => [e.id, e.getAttribute('name')]));
   const sicht = e => e.checkVisibility ? e.checkVisibility() : e.getClientRects().length > 0;
-  o.links = [...document.querySelectorAll('a[href]')].filter(a => /^https?:$/.test(a.protocol)).map(a => ({ u: a.href, t: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60) }));
+  // Liegt die Startseite als Rahmen über dem ganzen Bildschirm, steht darunter nur der Ersatztext: nicht mitzählen.
+  const deckt = [...document.querySelectorAll('iframe')].some(f => { const r = f.getBoundingClientRect(); return r.width > innerWidth * 0.9 && r.height > innerHeight * 0.9; });
+  o.links = [...document.querySelectorAll('a[href]')].filter(a => !(deckt && a.closest('.contents')) && /^https?:$/.test(a.protocol)).map(a => ({ u: a.href, t: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60) }));
   o.anker = [...document.querySelectorAll('a[href^="#"]')].filter(a => sicht(a) && a.id !== 'tkx-zum-inhalt' && a.getAttribute('href').length > 1).map(a => a.getAttribute('href')).filter(h => { let z = h.slice(1); try { z = decodeURIComponent(z); } catch (e) {} return /^[\p{L}\d_-]+$/u.test(z) && !ids.has(z) && !ids.has(h.slice(1)); });
   return o;
 };
@@ -186,13 +188,16 @@ async function gang(browser, ort) {
   const host = new URL(ort.start).host, aus = { name: ort.name, seiten: 0, nicht_geschafft: 0, befunde: {} }, ziele = new Map();
   let offen = (arg('seite') ? [sauber(arg('seite'))] : await liste(ort).catch(() => null)) || [];
   const gecrawlt = !offen.length; if (!arg('seite')) offen = [sauber(ort.start), ...offen.filter(s => s !== sauber(ort.start))];
-  const bekannt = new Set(offen), max = Math.min(HOECHSTENS, ort.max || 2000);
+  let zuletzt = 0; const bekannt = new Set(offen), max = Math.min(HOECHSTENS, ort.max || 2000);
   for (let i = 0; i < offen.length && aus.seiten < max; i++) {
     if (Date.now() > BIS) { aus.nicht_geschafft = offen.length - i; break; }
     if (i % 10 === 9) await ruhe(ort);
     const url = offen[i], kern = i < 1; aus.seiten++;
     let e = await besuch(browser, ort, url, kern);
     if (e.bef.some(b => ROT.has(b.art))) { await warte(5000); const z = await besuch(browser, ort, url, kern); z.bef = z.bef.filter(b => !ROT.has(b.art) || e.bef.some(x => x.art === b.art)); if (!z.links.length) z.links = e.links; e = z; }
+    // Kein Netz ist kein Fund: Den Ausfall meldet der Wächter «Webseiten-Puls», hier bleibt der alte Stand stehen
+    zuletzt = e.bef.some(b => b.art === 'oeffnet' && /nicht geladen/.test(b.was)) ? zuletzt + 1 : 0;
+    if (!arg('seite') && (zuletzt >= 4 || (zuletzt && !i))) throw new Error('Server war vom Prüfrechner aus nicht erreichbar');
     for (const l of e.links) {
       const s = sauber(l.u); if (!s) continue;
       const eigen = new URL(l.u).host === host;
@@ -219,7 +224,12 @@ async function gang(browser, ort) {
   const wahl = ORTE.filter(o => arg('seite') ? new URL(arg('seite')).host === new URL(o.start).host : !NUR.length || NUR.includes(o.id));
   // Drei Server zugleich, mehr nicht: Sonst misst der Prüfrechner seine eigene Last als Stillstand
   const reihe = [...wahl];
+  // Kommt dieser Rechner bei den meisten Seiten gar nicht an, liegt es an ihm: aufhören, in der nächsten Stunde versucht es ein anderer
+  const taub = l => { if (wahl.length > 3 && l.length * 2 > wahl.length) { console.error('Kein Netz vom Prüfrechner aus zu: ' + l.join(', ')); process.exit(1); } };
+  const da = async o => { for (let i = 0; i < 2; i++) { if (await fetch(o.start, { signal: AbortSignal.timeout(25000) }).then(() => 1, () => 0)) return true; } return false; };
+  taub((await Promise.all(wahl.map(async o => await da(o) ? '' : o.id))).filter(Boolean));
   await Promise.all([1, 2, 3].map(async () => { for (let o; (o = reihe.shift());) try { orte[o.id] = await gang(browser, o); } catch (e) { orte[o.id] = { name: o.name, seiten: 0, abgebrochen: e.message.split('\n')[0], befunde: {} }; } }));
   await browser.close();
+  taub(Object.keys(orte).filter(k => orte[k].abgebrochen));
   fs.writeFileSync(ZIEL, JSON.stringify({ von, teil: !!(NUR.length || arg('seite') || arg('hoechstens')), bis: new Date().toISOString(), orte }, null, 1));
 })();
