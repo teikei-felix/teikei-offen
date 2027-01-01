@@ -1,0 +1,60 @@
+# Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeibrain2 (KI-Assistenz Claude, Claude Code), 01.01.2027
+# Geht einmal am Tag, möglichst nachts, wie ein Gast mit dem iPhone durch alle öffentlichen Seiten von TEIKEI und probiert ihre Funktionen.
+# Läuft ohne KI. Stand und Verlauf liegen auf dem Zweig «funktion». Was geprüft wird: webseiten-funktion/pruefen.js.
+# Der Zeitplan von GitHub lässt viele Termine aus, darum fragt er stündlich, und «faellig» entscheidet: nachts nach 18 Stunden, sonst nach 28.
+# Anhalten: den Ablauf unter «Actions» deaktivieren.
+name: Webseiten-Funktion
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      nur:
+        description: "Nur diese Orte (wiki,c100,de,ch,se,ente,shop,org,olive,support), leer = alle"
+        default: ""
+  push:
+    branches: [claude/project-thread-99hvv5]   # PROBE
+permissions:
+  contents: write
+concurrency:
+  group: webseiten-funktion
+jobs:
+  faellig:
+    runs-on: ubuntu-slim
+    outputs:
+      ja: ${{ steps.f.outputs.ja }}
+    steps:
+      - id: f
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$GITHUB_EVENT_NAME" = schedule ] || { echo ja=1 >> "$GITHUB_OUTPUT"; exit 0; }
+          von=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/funktion.json?ref=funktion" | python3 -c "import json,sys;print(json.load(sys.stdin)['voll'])" || echo 2000-01-01)
+          alter=$(( ($(date +%s) - $(date -d "$von" +%s)) / 3600 )); h=$(TZ=Europe/Zurich date +%-H)
+          if [ $alter -ge 28 ] || { [ $alter -ge 18 ] && [ $h -lt 6 ]; }; then echo ja=1 >> "$GITHUB_OUTPUT"; fi
+          echo "letzter Gang vor $alter Stunden"
+  gang:
+    needs: faellig
+    if: needs.faellig.outputs.ja == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/p && cd /tmp/p && npm init -y >/dev/null && npm i --silent playwright@1.56.1 && npx playwright install --with-deps webkit >/dev/null
+      - name: Seite für Seite
+        env:
+          NUR: ${{ inputs.nur }}
+        run: NODE_PATH=/tmp/p/node_modules node webseiten-funktion/pruefen.js ergebnis.json --minuten 300 ${NUR:+--nur "$NUR"} --hoechstens 5
+      - name: Stand und Verlauf ablegen
+        run: |
+          mkdir alt
+          if git ls-remote --exit-code --heads origin funktion; then
+            git fetch -q --depth 1 origin funktion
+            git show FETCH_HEAD:funktion.json > alt/funktion.json
+            git show FETCH_HEAD:verlauf.json > alt/verlauf.json
+          fi
+          python3 webseiten-funktion/eintragen.py alt aus ergebnis.json
+          cd aus && git init -q -b funktion && git add .
+          git -c user.name=webseiten-funktion -c user.email=webseiten-funktion@users.noreply.github.com commit -qm "Webseiten-Funktion"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" funktion
