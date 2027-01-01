@@ -3,12 +3,12 @@ Erstellt über: Konto teikeibrain2 (KI-Assistenz Claude, Claude Code), 01.01.202
 
 # Kleiner Server fürs Netzwerk
 
-**Stand 01.01.2027: gebaut und auf einem Übungsserver erprobt, nicht in Betrieb.** Bestellt ist nichts. Echte Menschen und echte Fotos kommen erst hinein, wenn eine Fachperson für Datenschutz draufgeschaut hat.
+**Stand 01.01.2027, Fassung 0.2: gebaut und auf einem Übungsserver erprobt, nicht in Betrieb.** Eine unabhängige Prüfung fand in Fassung 0.1 sieben Schwächen, sie sind hier behoben; die Nachprüfung steht aus. Bestellt ist nichts. Echte Menschen und echte Fotos kommen erst hinein, wenn eine Fachperson für Datenschutz draufgeschaut hat.
 
 Er macht, was das Wiki nicht kann, mit einer Anmeldung für alles:
 
 - **Anmelden** nur auf Einladung, mit einem Code per Mail. Kein Passwort, keine Cookies. Die Anmeldung gilt vier Wochen.
-- **Eigene Webseiten** aus der Werkstatt sichern und zeigen. Öffentlich wird eine Seite erst nach dem Ja einer Person mit der Rolle «admin», und zwar genau in der Fassung, die sie angeschaut hat.
+- **Eigene Webseiten** aus der Werkstatt sichern und zeigen. Öffentlich wird eine Seite erst nach dem Ja einer Person mit der Rolle «admin», und zwar genau in der Fassung, die sie angeschaut hat. Die Seiten sind still: ohne Skripte und Formulare, unter einer eigenen Adresse.
 - **Fotoalben** je Veranstaltung, nur für Angemeldete. Jede Person kann jedes Foto sofort sperren. Wer es hochgeladen hat, erfährt es ohne Namen.
 
 ## Einrichten
@@ -17,9 +17,21 @@ Frisches Ubuntu 24.04, eine Zeile, rund zwei Minuten:
 
     curl -fsSL https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/server/einrichten.sh | sudo bash
 
-Danach auf dem Server: `sudo teikei-server` mit `stand`, `mail` (Mailversand eintragen), `einladen --admin` (gibt der ersten Person einen Link zur Ansicht für Admins), `code <mail>` (Anmeldecode, solange noch keine Mails hinausgehen), `sichern`, `aktualisieren`.
+Ohne Angabe nimmt er eine kostenlose Adresse aus der Nummer des Servers. Mit eigenen Adressen: `… | sudo bash -s -- <adresse> <adresse für die Seiten der Menschen>`, am besten zwei verschiedene Domains.
 
-Jede Nacht sichert er sich und holt die neueste Fassung von `main`. Besteht sie die Prüfung nicht oder startet sie nicht, läuft die vorherige weiter. **Wer hier auf `main` schreiben darf, bestimmt also, was auf dem Server läuft.**
+Danach auf dem Server `sudo teikei-server` mit:
+
+- `stand`, `mail` (Mailversand eintragen)
+- `einladen --admin` (gibt der ersten Person einen Link zur Ansicht für Admins), `code <mail>` (Anmeldecode, solange noch keine Mails hinausgehen)
+- `loeschen <mail>` (wenn ein Mensch darum bittet und nicht selbst hineinkommt)
+- `sichern`, `zurueckspielen` (zeigt die Stände), `zurueckspielen <stand>`
+- `aktualisieren` (zeigt, ob es eine andere Fassung gibt, und ihre Kennung), `aktualisieren <kennung>`
+
+**Neue Fassungen kommen nie von selbst.** Ein Mensch nennt die Kennung der geprüften Fassung, nur genau die wird installiert. So bestimmt niemand über den Server, nur weil er hier auf `main` schreiben darf. Vor dem Tausch laufen die Prüfungen eingesperrt, ohne Daten, Netz und Passwort. Startet die neue Fassung nicht, kommen die vorherige und ihre Datenbank zurück. Die Kennung rechnet jeder selbst nach:
+
+    sha256sum kern.py verwaltung.html geologica.woff2 test_kern.py | sha256sum | cut -c1-20
+
+Sicherheitsflicken von Ubuntu kommen weiter jede Nacht von selbst.
 
 ## Schnittstelle
 
@@ -27,30 +39,33 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 
 | Aufruf | Was |
 |---|---|
-| `POST /api/code` `{mail, einladung?}` | schickt den Code. Antwortet immer gleich, damit niemand erfährt, wer ein Konto hat |
+| `POST /api/code` `{mail, einladung?}` | schickt den Code. Antwortet immer gleich, damit niemand erfährt, wer ein Konto hat. Zwölf Ziffern, eine Stunde gültig |
 | `POST /api/anmelden` `{mail, code, einladung?, name?}` | gibt `schluessel` und `bis`. Beim ersten Mal mit Einladung und Name |
 | `GET`, `DELETE /api/ich` · `GET /api/ich/daten` | eigenes Konto sehen, ganz löschen, alles über mich lesen |
 | `PUT /api/ich/zustimmungen` | fünf Schalter, alle am Anfang Nein: `vorschlaege`, `fotos`, `verbindungen`, `oeffentlich`, `mail` |
 | `POST /api/abmelden` `{ueberall?}` | dieses oder alle Geräte |
-| `POST /api/einladungen` | gibt einen Einladungscode, 30 Tage gültig. Mitglieder haben höchstens drei offene (Vorschlag) |
-| `GET /api/seiten` · `PUT`, `GET`, `DELETE /api/seiten/<name>` | eigene Seiten. Der Körper von `PUT` ist die HTML-Datei aus «Seite sichern», höchstens 30 MB. Das JSON mit der id `stammdaten` liest der Server mit |
-| `POST /api/seiten/<name>/einreichen` · `/freigeben` `{fassung}` · `/zurueckgeben` `{fassung}` · `/zurueckziehen` | Weg zur Öffentlichkeit. Zurückgeben lässt stehen, was schon öffentlich ist |
-| `GET /verwaltung` | Ansicht für Admins: eingereichte Seiten anschauen, freigeben oder zurückgeben, Menschen einladen |
+| `POST /api/einladungen` | gibt einen Einladungscode, 30 Tage gültig. Mitglieder haben höchstens drei in 30 Tagen, offene und eingelöste zusammen (Vorschlag) |
+| `GET /api/seiten` · `PUT`, `GET`, `DELETE /api/seiten/<name>` | eigene Seiten. Der Körper von `PUT` ist die HTML-Datei aus «Seite sichern», höchstens 30 MB. Mit Skript, Formular, Eingabefeld, Rahmen oder `on…` kommt `skript` zurück. Das JSON mit der id `stammdaten` merkt sich der Server und nimmt es aus der gezeigten Seite heraus |
+| `POST /api/seiten/<name>/einreichen` · `/freigeben` `{fassung}` · `/zurueckgeben` `{fassung, satz?}` · `/zurueckziehen` | Weg zur Öffentlichkeit. Zurückgeben lässt stehen, was schon öffentlich ist |
+| `GET /verwaltung` | Ansicht für Admins: eingereichte Seiten anschauen, freigeben oder zurückgeben, Menschen einladen, ausschliessen, Rechte geben |
+| `GET /api/menschen` · `PUT /api/menschen/<id>` `{rolle}` | nur Admins: `mitglied`, `admin` oder `aus`. «aus» heisst sofort abgemeldet, Seiten und Fotos unsichtbar, nichts gelöscht, umkehrbar |
 | `GET /api/kosmos` · `GET /s/<name>` | offen für alle: Liste der freigegebenen Seiten (ohne Stammdaten) und die Seite selbst |
 | `GET /api/alben` · `GET /api/alben/<event>` | Alben und Fotos. Schlüssel ist die Kennung der Vernetzungslandkarte |
-| `POST /api/alben/<event>?ohne_kinder=ja` | Foto als Körper, höchstens 25 MB. Ohne die Bestätigung nimmt er nichts an |
+| `POST /api/alben/<event>?ohne_kinder=ja` | Foto als Körper, höchstens 25 MB. Ohne die Bestätigung nimmt er nichts an. `gesperrt` heisst: Dieses Bild hat jemand gesperrt |
 | `GET`, `DELETE /api/fotos/<id>` | Bild holen (mit Kopfzeile, darum im Browser als Blob zeigen), eigenes löschen |
-| `PUT`, `DELETE /api/fotos/<id>/sperre` | sperren, zurücknehmen (nur wer gesperrt hat) |
-| `GET`, `POST /api/nachrichten` | lesen, als gelesen merken: `foto-gesperrt`, `seite-eingereicht`, `seite-oeffentlich`, `seite-zurueckgegeben`, `seite-zurueckgezogen` |
-| `GET /stand` | läuft er, geht Mail hinaus, wie viel Platz ist frei |
+| `PUT`, `DELETE /api/fotos/<id>/sperre` | sperren, zurücknehmen (nur die eigene Sperre; sichtbar wird es erst, wenn alle zurückgenommen sind) |
+| `GET`, `POST /api/nachrichten` | lesen, als gelesen merken: `foto-gesperrt`, `seite-eingereicht`, `seite-oeffentlich`, `seite-zurueckgegeben`, `seite-zurueckgezogen`. In `text` steht der Satz des Admins, falls es einen gibt |
+| `GET /stand` | läuft er, geht Mail hinaus (eigene Probe alle zehn Minuten), wie viel Platz ist frei |
 
 ## Schutz
 
 - Gespeichert sind Name, Mailadresse, wer eingeladen hat, und was jemand selbst hochlädt. Kein Protokoll über Besuche, keine Internetadressen.
-- Anmeldungen, Einladungen und Codes liegen nur als Abdruck in der Datenbank. Ein Code steht bis zum Versand, höchstens zehn Minuten, lesbar in der Post.
-- Fotos zeichnet der Server neu. Ort, Zeit und Gerät fallen weg.
-- Seiten von Menschen laufen eingesperrt: Sie sehen keine Anmeldungen, senden nichts und haben keine Formulare.
-- Wer sein Konto löscht, nimmt Seiten und Fotos mit. Was jemand gesperrt hat, bleibt gesperrt. In älteren Sicherungen der Datenbank stehen Name und Mailadresse noch bis zu 14 Tage.
+- Anmeldungen, Einladungen und Codes liegen nur als Abdruck in der Datenbank. Ein Code steht bis zum Versand, höchstens eine Stunde, lesbar in der Post.
+- Niemand kann andere aussperren: Es gibt keine Sperre nach falschen Codes (zwölf Ziffern, Raten lohnt sich nie), und wer für fremde Adressen Codes bestellt, verhindert keine Anmeldung.
+- Fotos zeichnet der Server neu. Ort, Zeit und Gerät fallen weg. Ein gesperrtes Foto nimmt er auch verkleinert oder neu gespeichert nicht mehr an, in keinem Album. Zugeschnitten oder stark verändert erkennt er es nicht. Er vergleicht Bilder, keine Gesichter.
+- Seiten von Menschen können nichts ausführen und nichts hinaussenden, der Admin sieht dasselbe wie alle. Täuschen kann eine Seite noch mit Text, Bild und gewöhnlichen Links: Darauf achtet der Mensch, der sie freigibt.
+- Wer sein Konto löscht, nimmt Seiten und Fotos mit. Was jemand gesperrt hat, bleibt gesperrt. In den Sicherungen steht Gelöschtes noch 14 Tage, dann ist es weg.
+- Beim Zurückspielen gelten Sperren, Löschungen, Rückzüge und Rechte aus neueren Ständen weiter. Ist der Server samt Platte verloren, fehlt, was seit der letzten Nacht dazukam, auch Sperren: dann zuerst die Menschen fragen, bevor Alben wieder offen sind.
 
 ## Was er noch nicht kann
 
@@ -62,7 +77,7 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 
 ## Prüfen
 
-`python3 -B test_kern.py` (23 Prüfungen, rund zwei Sekunden, braucht Pillow). Auf dem Übungsserver erprobt am 01.01.2027: Einrichten zweimal, erste Person, echte Seite aus der Werkstatt im Browser, fehlerhafte und nicht startende neue Fassung, Neustart, Sicherung.
+`python3 -B test_kern.py` (33 Prüfungen, rund zehn Sekunden, braucht Pillow). Auf dem Übungsserver erprobt am 01.01.2027: Einrichten zweimal, erste Person, stille Seite aus der Werkstatt, Fassung ohne und mit falscher Kennung, ausspähende, fehlerhafte und nicht startende Fassung, Sichern, Zurückspielen auf denselben und auf einen leeren Server. Mail nur nachgestellt.
 
 Die Ansicht für Admins: `node pruefen_verwaltung.js` (Handy, Rechner, hell, dunkel, ohne Netz).
 Die Schrift `geologica.woff2` ist frei (SIL Open Font License 1.1), © The Geologica Project Authors.
