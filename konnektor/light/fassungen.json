@@ -1,7 +1,7 @@
 {
   "was": "Fassungsliste der TEIKEI Intelligence Light. Eine KI vergleicht damit, ob ihre Dateien aktuell sind.",
   "what": "Version list of TEIKEI Intelligence Light. An AI compares its files against it.",
-  "stand": "2026-12-25",
+  "stand": "2027-01-01",
   "quelle": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/fassungen.json",
   "regel": "Neue Fassungen fuegen hinzu, sie nehmen nichts weg; eine alte Fassung bleibt zwoelf Monate gueltig (Koordinationsstandard Light, Abschnitt 7).",
   "dateien": [
@@ -42,7 +42,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "de",
-      "sha256": "a233c0b8bcd0792b941882228ea64753bc52346bbc95c2cd7aca110feb2d0b80",
+      "sha256": "6c0982153395d26c95167ae446d579b3804b62e922903a821ace19e3129f7cb4",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/light-wissen-komplett.md"
     },
     {
@@ -50,7 +50,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "en",
-      "sha256": "b73c253b427d1e2e3e2352958fa8b4700d314db9a67a96d1a4e0239797994ac8",
+      "sha256": "1e337e64de611b6546a0c3bc3b0286cab7f4632dd670b2a7cd1923c80cb2360f",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/light-knowledge-complete-en.md"
     },
     {
@@ -95,18 +95,18 @@
     },
     {
       "datei": "standard/koordinationsstandard-light.md",
-      "fassung": "L0.6",
-      "datum": "2026-12-25",
+      "fassung": "L0.7",
+      "datum": "2027-01-01",
       "sprache": "de",
-      "sha256": "9f376e5efa05fb96b8f9d626d8a52ffa022f9120278e1fe3608a521c36bed07a",
+      "sha256": "63c2ff32df599bee7c877afaed6f9105678c3b0fa89b661b86e9cdc25fc62626",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/koordinationsstandard-light.md"
     },
     {
       "datei": "standard/coordination-standard-light-en.md",
-      "fassung": "L0.6",
-      "datum": "2026-12-25",
+      "fassung": "L0.7",
+      "datum": "2027-01-01",
       "sprache": "en",
-      "sha256": "356a79c46db90bdffc704e87d80e7114dfc7a27e9dd4175c54992c6e0e1a661d",
+      "sha256": "491c47dd1a1bf2838a2106bdac7dd0daf438e86149941bb25f80c297d4ca194d",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/coordination-standard-light-en.md"
     },
     {
