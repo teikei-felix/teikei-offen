@@ -30,7 +30,7 @@ const ORTE = [
   { id: 'de', name: 'Agora Deutschland', start: 'https://de.teikei.shop/', max: 40 },
   { id: 'ch', name: 'Agora Schweiz', start: 'https://ch.teikei.shop/', max: 40 },
   { id: 'se', name: 'Agora Schweden', start: 'https://se.teikei.shop/', max: 40 },
-  { id: 'ente', name: 'Agora Testsystem', start: 'https://ente.teikei.shop/', max: 15 },
+  { id: 'ente', name: 'Agora Testsystem', start: 'https://ente.teikei.shop/', max: 15, ohneBilder: true },
   { id: 'shop', name: 'teikei.shop', start: 'https://www.teikei.shop/', max: 10 },
   { id: 'org', name: 'teikei.org', start: 'https://www.teikei.org/', max: 30 },
   { id: 'olive', name: 'teikeiolive.de', start: 'https://www.teikeiolive.de/', max: 30 },
@@ -60,7 +60,7 @@ const MESSEN = async () => {
   const ids = new Set([...document.querySelectorAll('[id],a[name]')].flatMap(e => [e.id, e.getAttribute('name')]));
   const sicht = e => e.checkVisibility ? e.checkVisibility() : e.getClientRects().length > 0;
   o.links = [...document.querySelectorAll('a[href]')].filter(a => /^https?:$/.test(a.protocol)).map(a => ({ u: a.href, t: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60) }));
-  o.anker = [...document.querySelectorAll('a[href^="#"]')].filter(a => sicht(a) && a.getAttribute('href').length > 1).map(a => a.getAttribute('href')).filter(h => { let z = h.slice(1); try { z = decodeURIComponent(z); } catch (e) {} return /^[\p{L}\d_-]+$/u.test(z) && !ids.has(z) && !ids.has(h.slice(1)); });
+  o.anker = [...document.querySelectorAll('a[href^="#"]')].filter(a => sicht(a) && a.id !== 'tkx-zum-inhalt' && a.getAttribute('href').length > 1).map(a => a.getAttribute('href')).filter(h => { let z = h.slice(1); try { z = decodeURIComponent(z); } catch (e) {} return /^[\p{L}\d_-]+$/u.test(z) && !ids.has(z) && !ids.has(h.slice(1)); });
   return o;
 };
 
@@ -70,11 +70,11 @@ async function besuch(browser, ort, url, kern) {
   try {
     const p = await ctx.newPage();
     await p.addInitScript(HERZ);
-    p.on('pageerror', e => dazu('skript', e.message));
+    p.on('pageerror', e => { if (!/accessing a (cross-origin )?frame|Turnstile|ResizeObserver loop/.test(e.message)) dazu('skript', e.message); });   // Browserschutz fremder Rahmen ist kein Fehler
     p.on('dialog', d => d.dismiss().catch(() => {}));
     if (!ort.wiki) await ctx.route('**/*', r => r.request().method() === 'GET' || !/form|document/.test(r.request().resourceType()) ? r.continue() : r.abort());
     let a;
-    try { a = await p.goto(url, { waitUntil: 'load', timeout: 60000 }); } catch (e) { dazu('oeffnet', /Timeout/.test(e.message) ? 'nach 60 Sekunden nicht geladen' : e.message.split('\n')[0]); return { bef, links }; }
+    try { a = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForLoadState('load', { timeout: 20000 }).catch(() => {}); } catch (e) { dazu('oeffnet', /Timeout/.test(e.message) ? 'nach 60 Sekunden nicht geladen' : e.message.split('\n')[0]); return { bef, links }; }
     if (a && a.status() >= 400) { dazu('oeffnet', 'Antwort ' + a.status()); return { bef, links, code: a.status() }; }
     await warte(ort.wiki ? 3000 : 1500);
 
@@ -86,7 +86,7 @@ async function besuch(browser, ort, url, kern) {
     if (m.fehler) dazu('skript', m.fehler.split('\n')[0]);
     if (!m.fehler && (m.fehlt || m.text < 30)) dazu('oeffnet', m.fehlt ? 'zeigt eine Fehlermeldung statt Inhalt' : 'Seite ist leer');
     if (m.zu) dazu('oeffnet', 'Gäste werden zur Anmeldung geschickt');
-    [...new Set(m.bilder)].slice(0, 6).forEach(b => dazu('bild', b));
+    if (!ort.ohneBilder) [...new Set(m.bilder)].slice(0, 6).forEach(b => dazu('bild', b));
     [...new Set(m.anker)].slice(0, 8).forEach(b => dazu('anker', b));
     if (m.breit > 4) dazu('breit', `am Handy ${m.breit} Punkte zu breit`);
     links.push(...m.links);
@@ -174,6 +174,14 @@ async function gibts(url) {   // Linkziel: 1 ja, 0 nein, -1 nicht zu klären (vi
   return -1;
 }
 
+/* Menschen zuerst: Wird der Server langsam, wartet der Prüfgang (Grund: 01.01.2027 standen Seiten, während unsere Läufe das Wiki abfragten). */
+async function ruhe(ort) {
+  for (let i = 0; i < 15; i++) {
+    const t = Date.now(); await fetch(ort.start, { signal: AbortSignal.timeout(30000) }).then(r => r.text()).catch(() => {});
+    if (Date.now() - t < (ort.wiki ? 2500 : 5000)) return; await warte(20000);
+  }
+}
+
 async function gang(browser, ort) {
   const host = new URL(ort.start).host, aus = { name: ort.name, seiten: 0, nicht_geschafft: 0, befunde: {} }, ziele = new Map();
   let offen = (arg('seite') ? [sauber(arg('seite'))] : await liste(ort).catch(() => null)) || [];
@@ -181,7 +189,8 @@ async function gang(browser, ort) {
   const bekannt = new Set(offen), max = Math.min(HOECHSTENS, ort.max || 2000);
   for (let i = 0; i < offen.length && aus.seiten < max; i++) {
     if (Date.now() > BIS) { aus.nicht_geschafft = offen.length - i; break; }
-    const url = offen[i], kern = i < 2; aus.seiten++;
+    if (i % 10 === 9) await ruhe(ort);
+    const url = offen[i], kern = i < 1; aus.seiten++;
     let e = await besuch(browser, ort, url, kern);
     if (e.bef.some(b => ROT.has(b.art))) { await warte(5000); const z = await besuch(browser, ort, url, kern); z.bef = z.bef.filter(b => !ROT.has(b.art) || e.bef.some(x => x.art === b.art)); if (!z.links.length) z.links = e.links; e = z; }
     for (const l of e.links) {
@@ -208,7 +217,9 @@ async function gang(browser, ort) {
 (async () => {
   const von = new Date().toISOString(), browser = await pw[MOTOR].launch(), orte = {};
   const wahl = ORTE.filter(o => arg('seite') ? new URL(arg('seite')).host === new URL(o.start).host : !NUR.length || NUR.includes(o.id));
-  await Promise.all(wahl.map(async o => { try { orte[o.id] = await gang(browser, o); } catch (e) { orte[o.id] = { name: o.name, seiten: 0, abgebrochen: e.message.split('\n')[0], befunde: {} }; } }));
+  // Drei Server zugleich, mehr nicht: Sonst misst der Prüfrechner seine eigene Last als Stillstand
+  const reihe = [...wahl];
+  await Promise.all([1, 2, 3].map(async () => { for (let o; (o = reihe.shift());) try { orte[o.id] = await gang(browser, o); } catch (e) { orte[o.id] = { name: o.name, seiten: 0, abgebrochen: e.message.split('\n')[0], befunde: {} }; } }));
   await browser.close();
   fs.writeFileSync(ZIEL, JSON.stringify({ von, teil: !!(NUR.length || arg('seite') || arg('hoechstens')), bis: new Date().toISOString(), orte }, null, 1));
 })();

@@ -45,7 +45,7 @@ jobs:
       - name: Seite für Seite
         env:
           NUR: ${{ inputs.nur }}
-        run: NODE_PATH=/tmp/p/node_modules node webseiten-funktion/pruefen.js ergebnis.json --minuten 300 ${NUR:+--nur "$NUR"} --hoechstens 5
+        run: NODE_PATH=/tmp/p/node_modules node webseiten-funktion/pruefen.js ergebnis.json --minuten 300 ${NUR:+--nur "$NUR"}
       - name: Stand und Verlauf ablegen
         run: |
           mkdir alt
