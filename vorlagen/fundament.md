@@ -1,6 +1,6 @@
 # Vorlage Fundament
 
-Fassung R1.1 · 31.12.2026 · Quelle: TEIKEI Intelligence. Für jede KI und jeden Menschen im Netzwerk, sobald ein Wirkungsimpuls geschrieben wird.
+Fassung R1.2 · 01.01.2027 · Quelle: TEIKEI Intelligence. Für jede KI und jeden Menschen im Netzwerk, sobald ein Wirkungsimpuls geschrieben wird.
 
 > **Merksatz:** Kein Wirkungsimpuls ohne Fundament. Es wird mitgedacht und mitgemessen, auch wenn es um Paletten, eine Seite oder eine Rechnung geht.
 
@@ -85,6 +85,7 @@ MEASURE: <each point touched>: today <value or "not known">, after <value>; open
 
 ## Quellen
 
+- [Der Fluss](https://wiki.teikei.us/de/home/0_Einstieg-und-%C3%9Cberblick/Werte/der-fluss#ausserhalb-der-politischen-farben) – Prinzipien und Werte, dazu der Grundsatz «Wir arbeiten bei TEIKEI ausserhalb der politischen Farben» / "At TEIKEI, we work outside political colours"
 - [Prinzip 7 – beziehungsgetragene Selbstverwaltung](https://wiki.teikei.us/de/home/0_Einstieg-und-%C3%9Cberblick/TEIKEI-Prinzipien/Prinzip-7)
 - [Verantwortungsfluss](https://wiki.teikei.us/de/home/0_Einstieg-und-%C3%9Cberblick/Glossar/Verantwortungsfluss)
 - [Informationsschluss](https://wiki.teikei.us/de/home/0_Einstieg-und-%C3%9Cberblick/Glossar/informationsschluss)
