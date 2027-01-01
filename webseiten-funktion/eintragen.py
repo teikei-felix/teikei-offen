@@ -14,6 +14,11 @@ def zusammen(alt, neu):
         if o.get("abgebrochen") and k in alt.get("orte", {}):   # kein Ergebnis ist kein gutes Ergebnis: der alte Stand bleibt
             neu["orte"][k] = dict(alt["orte"][k], abgebrochen=o["abgebrochen"])
             continue
+        besucht = set(o.pop("besucht", []))
+        if o.get("nicht_geschafft"):   # Gang war zu kurz: Was er nicht besucht hat, behält seinen alten Befund
+            for u, l in alt.get("orte", {}).get(k, {}).get("befunde", {}).items():
+                if u not in besucht:
+                    o["befunde"].setdefault(u, [dict(b) for b in l])
         for u, l in o["befunde"].items():
             for b in l:
                 b["seit"] = seit.get((u, b["art"], b["was"]), neu["von"])
