@@ -59,7 +59,9 @@ const MESSEN = async () => {
   o.breit = document.documentElement.scrollWidth - innerWidth;
   const ids = new Set([...document.querySelectorAll('[id],a[name]')].flatMap(e => [e.id, e.getAttribute('name')]));
   const sicht = e => e.checkVisibility ? e.checkVisibility() : e.getClientRects().length > 0;
-  o.links = [...document.querySelectorAll('a[href]')].filter(a => /^https?:$/.test(a.protocol)).map(a => ({ u: a.href, t: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60) }));
+  // Liegt die Startseite als Rahmen über dem ganzen Bildschirm, steht darunter nur der Ersatztext: nicht mitzählen.
+  const deckt = [...document.querySelectorAll('iframe')].some(f => { const r = f.getBoundingClientRect(); return r.width > innerWidth * 0.9 && r.height > innerHeight * 0.9; });
+  o.links = [...document.querySelectorAll('a[href]')].filter(a => !(deckt && a.closest('.contents')) && /^https?:$/.test(a.protocol)).map(a => ({ u: a.href, t: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60) }));
   o.anker = [...document.querySelectorAll('a[href^="#"]')].filter(a => sicht(a) && a.id !== 'tkx-zum-inhalt' && a.getAttribute('href').length > 1).map(a => a.getAttribute('href')).filter(h => { let z = h.slice(1); try { z = decodeURIComponent(z); } catch (e) {} return /^[\p{L}\d_-]+$/u.test(z) && !ids.has(z) && !ids.has(h.slice(1)); });
   return o;
 };
