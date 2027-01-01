@@ -12,8 +12,6 @@ on:
       nur:
         description: "Nur diese Orte (wiki,c100,de,ch,se,ente,shop,org,olive,support), leer = alle"
         default: ""
-  push:
-    branches: [claude/project-thread-99hvv5]   # PROBE
 permissions:
   contents: write
 concurrency:
