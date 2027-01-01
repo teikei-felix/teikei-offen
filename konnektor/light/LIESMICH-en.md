@@ -99,6 +99,7 @@ It is good if every answer starts short, ends with "Me:", "You:" and a status li
 | teikei-leitplanken | attitude, answer form, approvals – always active |
 | foerderantrag | applications and reports from your own texts, in your voice |
 | [visitenkarte](skills/visitenkarte/SKILL.md) | Your TEIKEI business card, right away and ready to print yourself. Tell your AI: “I would like a business card” |
+| [wissensgartenbank](skills/wissensgartenbank/SKILL.md) | Draft: record a conversation once everyone says yes. Tell your AI: “knowledge garden bench” |
 | dokument-pdf | PDF and Word documents with a fixed header and footer |
 | html-seite | a calm page in one file, easy to read on the phone |
 | code-uebergabe | code and data so that a developer can process them without asking back |

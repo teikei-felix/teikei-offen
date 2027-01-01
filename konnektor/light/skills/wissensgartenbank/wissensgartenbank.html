@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Wissensgartenbank"><title>Wissensgartenbank</title>
+<!-- Angaben fest eintragen / preset your details: gemeinschaft, kontakt, dienste (KI-Dienste / AI services), wiki (wo veröffentlicht wird / where you publish) -->
+<script>window.WGB={};</script></head><body>
+<script>
+/* Wissensgartenbank · Fassung W0.1 vom 2027-01-01 · TEIKEI Intelligence
+   Alles geschieht auf dem Gerät: kein Server, keine Anmeldung. Geteilt wird nur, was der Mensch selbst teilt.
+   Everything stays on the device: no server, no sign-in. Nothing leaves it unless a person shares it. */
+(function(){
+if(window.WGB_DA)return;window.WGB_DA=1;
+var TEXTFASSUNG='Z0.1 (Entwurf / draft)',C=Object.assign({gemeinschaft:'',ki:'',dienste:'',kontakt:'',wiki:'',sprache:''},window.WGB||{});
+var FREI=!C.gemeinschaft;if(FREI)try{Object.assign(C,JSON.parse(localStorage.getItem('wgb-ort')||'{}'))}catch(e){}
+var en=(C.sprache||(navigator.language||'de')).slice(0,2)!=='de';try{var ls=localStorage.getItem('wgb-sprache');if(ls)en=ls==='en'}catch(e){}
+var T=function(d,e){return en?e:d};
+/* ---------- Zustimmungen ---------- */
+function G(){return C.gemeinschaft||T('unsere Gemeinschaft','our community')}
+function W(){return (en&&C.wikiEn)||C.wiki||T('auf der öffentlichen Webseite von ','on the public website of ')+G()}
+function KI(){return (en&&C.kiEn)||C.ki||T('Die KI von ','The AI used by ')+G()}
+function PUNKTE(){return[
+['aufnahme',T('Dieses Gespräch darf aufgenommen werden.','This conversation may be recorded.'),T('Ohne dieses Ja nehmen wir nicht auf.','Without this yes we do not record.')],
+['verschriften',T('Die Aufnahme darf in Text umgewandelt werden.','The recording may be turned into text.'),T('Das macht ein Computerprogramm.','A computer program does this.')+(C.dienste?' '+T('Es kann von einem Anbieter aus den USA sein.','It may come from a provider in the USA.'):'')],
+['ki',KI()+T(' darf den Text verarbeiten.',' may process the text.'),T('Sie fasst zusammen und ordnet.','It summarises and sorts.')+(C.dienste?' '+T('Dafür nutzt sie Dienste aus den USA: ','It uses services from the USA: ')+C.dienste+'.':'')],
+['anonym',T('Was ich sage, darf ohne meinen Namen veröffentlicht werden.','What I say may be published without my name.'),T('Sinngemäss, ','In substance, ')+W()+'.'],
+['zitat',T('Ich darf wörtlich und mit Namen zitiert werden.','I may be quoted word for word, with my name.'),T('Öffentlich, ','Publicly, ')+W()+'.'],
+['runde',T('Es darf öffentlich stehen, dass diese Runde stattgefunden hat.','It may be made public that this round took place.'),T('Mit Tag, Ort und Thema, ohne deinen Namen.','With day, place and topic, without your name.')],
+['name',T('Dabei darf auch mein Name stehen.','My name may be shown there too.'),T('Als eine der Personen, die dabei waren.','As one of the people who took part.')]]}
+/* ---------- Speicher auf dem Gerät ---------- */
+var DB=null;
+function db(){return DB||(DB=new Promise(function(ok,nein){var r=indexedDB.open('wissensgartenbank',1);r.onupgradeneeded=function(){r.result.createObjectStore('runden',{keyPath:'id'});r.result.createObjectStore('stuecke',{keyPath:['id','teil','nr']})};r.onsuccess=function(){ok(r.result)};r.onerror=function(){DB=null;nein(r.error)}}))}
+function tu(s,art,f){return db().then(function(d){return new Promise(function(ok,nein){var t=d.transaction(s,art),r=f(t.objectStore(s));t.oncomplete=function(){ok(r&&r.result)};t.onerror=t.onabort=function(){nein(t.error)}})})}
+function merk(){return tu('runden','readwrite',function(s){return s.put(JSON.parse(JSON.stringify(R)))})}
+function alle(){return tu('runden','readonly',function(s){return s.getAll()})}
+function bereich(id){return IDBKeyRange.bound([id,0,0],[id,1e6,1e9])}
+function stuecke(id){return tu('stuecke','readonly',function(s){return s.getAll(bereich(id))})}
+function weg(id){return tu('stuecke','readwrite',function(s){return s.delete(bereich(id))}).then(function(){return tu('runden','readwrite',function(s){return s.delete(id)})})}
+/* ---------- Kleine Helfer ---------- */
+var z2=function(n){return('0'+n).slice(-2)};
+function uhr(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600);return(h?h+':'+z2(Math.floor(s/60)%60):Math.floor(s/60))+':'+z2(s%60)}
+function zeit(d){d=d||new Date();var o=-d.getTimezoneOffset(),a=Math.abs(o);return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())+'T'+z2(d.getHours())+':'+z2(d.getMinutes())+':'+z2(d.getSeconds())+(o<0?'-':'+')+z2(Math.floor(a/60))+':'+z2(a%60)}
+function lesbar(i){return i.slice(8,10)+'.'+i.slice(5,7)+'.'+i.slice(0,4)+' '+i.slice(11,16)}
+function rein(t){return String(t||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').replace(/[–—]/g,'-').replace(/\s+/g,' ').trim().slice(0,60)}
+function el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
+function kn(x,f,k){var b=el('button','k '+(k||''),x);b.type='button';b.onclick=f;return b}
+function feld(l,w,f,p){var a=el('label','feld'),i=el('input');i.value=w||'';i.placeholder=p||'';i.maxLength=80;i.autocomplete='off';i.oninput=function(){f(i.value)};a.append(el('span','',l),i);a.i=i;return a}
+/* ---------- Bild: Mit jedem Ja setzt sich jemand auf die Bank ---------- */
+var FARBE=['#FF7A1A','#6D28C9','#F26FB0','#1F6FEB','#EAFF5A','#FFFFFF'];
+function szene(n,nacht){var v=Math.min(n,6),b=Math.max(150,v*50+20),x=200-b/2,i,m='';
+for(i=0;i<v;i++){var c=200-v*25+25+i*50;m+='<g><path d="M'+(c-19)+' 196v-32a19 19 0 0 1 38 0v32z" fill="'+FARBE[i]+'"/><circle cx="'+c+'" cy="129" r="14" fill="'+['#8D5524','#F1C27D','#5C3A21','#FFDBAC','#C68642','#E0AC69'][i]+'"/></g>'}
+return'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="250" fill="'+(nacht?'#101312':'#BDE8F5')+'"/><circle cx="262" cy="56" r="26" fill="'+(nacht?'#F4F1DC':'#EAFF5A')+'"/><path d="M0 178Q110 120 220 168T400 150V250H0Z" fill="'+(nacht?'#1B3A2A':'#8CCB5E')+'"/><path d="M0 206Q200 184 400 206V250H0Z" fill="'+(nacht?'#12291D':'#3E8E41')+'"/><path d="M52 200V126" stroke="#6B4226" stroke-width="12"/><circle cx="52" cy="98" r="40" fill="'+(nacht?'#244D37':'#2F7A38')+'"/><g fill="#E5383B"><circle cx="38" cy="88" r="5"/><circle cx="66" cy="104" r="5"/><circle cx="52" cy="76" r="5"/></g><g fill="#8A5A33"><rect x="'+x+'" y="150" width="'+b+'" height="9" rx="3"/><rect x="'+x+'" y="166" width="'+b+'" height="9" rx="3"/></g>'+m+'<g fill="#6B4226"><rect x="'+(x-4)+'" y="192" width="'+(b+8)+'" height="11" rx="3"/><rect x="'+(x+10)+'" y="203" width="9" height="26"/><rect x="'+(x+b-19)+'" y="203" width="9" height="26"/></g></svg>'}
+/* ---------- Rahmen ---------- */
+var host,wur,buehne,R=null,DATEI=[],URLS=[];
+var CSS=':host{all:initial;position:fixed;inset:0;z-index:2147483000;display:block}*{box-sizing:border-box;margin:0}'+
+'#b{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#FFFEF5;color:#101312;font:400 18px/1.45 Geologica,system-ui,sans-serif;-webkit-text-size-adjust:100%}'+
+'#b.nacht{background:#101312;color:#fff}.bild{height:min(34vh,290px);overflow:hidden}.bild svg{width:100%;height:100%;display:block}'+
+'.in{max-width:560px;margin:0 auto;padding:20px 20px calc(28px + env(safe-area-inset-bottom))}h1{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}h1:focus{outline:0!important}p{margin-bottom:14px}.klein{font-size:15px}'+
+'.k{display:block;width:100%;min-height:58px;padding:12px 20px;margin:0 0 12px;border:2px solid #101312;border-radius:16px;background:#fff;color:#101312;font:700 18px/1.25 Geologica,system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none}.k.y{background:#EAFF5A}.k.r{background:#C81E1E;color:#fff;border-color:#C81E1E}.k.l{border-color:transparent;background:transparent;color:inherit;min-height:46px;font-weight:600;text-decoration:underline}.k:disabled{background:#E4E4DC;color:#5A5D58;border-color:#9A9C96;cursor:default}.nacht .k{border-color:#fff}.nacht .k.r{border-color:#C81E1E}.nacht .k.l{border-color:transparent}'+
+':focus-visible{outline:4px solid #6D28C9;outline-offset:2px}.nacht :focus-visible{outline-color:#EAFF5A}.feld{display:block;margin-bottom:16px}.feld span{display:block;font-weight:700;margin-bottom:6px}.feld input{width:100%;min-height:56px;padding:10px 14px;border:2px solid #101312;border-radius:14px;font:400 19px Geologica,system-ui,sans-serif;background:#fff;color:#101312}.feld input::placeholder{color:#666A64}'+
+'.ja{display:flex;gap:14px;align-items:flex-start;padding:13px 14px;margin-bottom:10px;border:2px solid #101312;border-radius:16px;background:#fff;color:#101312;cursor:pointer}.ja input{flex:none;width:30px;height:30px;margin:0;accent-color:#2F7A38}.ja b{display:block;font-weight:700;line-height:1.3}.ja small{display:block;font-size:15px;margin-top:3px}.ja.an{background:#E6F7DA}'+
+'.zeit{font-size:68px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0 14px}.pegel{height:14px;border-radius:7px;background:#3A403C;overflow:hidden;margin-bottom:18px}.pegel i{display:block;height:100%;width:0;background:#EAFF5A;border-radius:7px}'+
+'.hin{padding:12px 14px;border-radius:14px;background:#FFE3B8;color:#101312;margin-bottom:14px}.hin:empty{display:none}audio{width:100%;margin-bottom:12px}.oben{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;min-width:48px;min-height:48px;border:0;border-radius:24px;background:#101312;color:#fff;font:700 15px Geologica,system-ui,sans-serif;cursor:pointer}'+
+'details{margin:6px 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline}ul{list-style:none;padding:0;margin-bottom:10px}a{color:inherit}@media(orientation:landscape) and (max-height:520px){.bild{height:110px}}';
+function zeig(titel,nacht,n){buehne.className=nacht?'nacht':'';buehne.innerHTML='';buehne.scrollTop=0;var b=el('div','bild'),d=el('div','in'),h=el('h1','',titel);b.innerHTML=szene(n==null?(R?R.personen.length:0):n,nacht);h.tabIndex=-1;d.append(h);buehne.append(b,d);setTimeout(function(){h.focus({preventScroll:true})},30);return d}
+function sprache(){var k=el('button','oben',en?'DE':'EN');k.type='button';k.setAttribute('aria-label',en?'Deutsch':'English');k.onclick=function(){en=!en;try{localStorage.setItem('wgb-sprache',en?'en':'de')}catch(e){}anfang()};buehne.append(k)}
+function fuss(d){d.append(el('p','klein',T('Die Zustimmungstexte sind ein Entwurf und noch nicht rechtlich geprüft. Fassung ','The consent texts are a draft and have not been legally reviewed yet. Version ')+'W0.1 · 01.01.2027'))}
+/* ---------- 1 Anfang ---------- */
+function anfang(){R=null;if(!C.gemeinschaft)return einrichten();
+var d=zeig(T('Wissensgartenbank','Knowledge garden bench'),0,2);sprache();
+d.append(el('p','',T('Setzt euch. Erzählt. Das Handy hört zu, wenn alle Ja sagen.','Sit down. Talk. The phone listens once everyone says yes.')));
+var th='',o='';
+var a=feld(T('Worüber sprecht ihr? (freiwillig)','What is it about? (optional)'),'',function(v){th=v},T('Zum Beispiel: Kompost','For example: compost')),b=feld(T('Wo sitzt ihr? (freiwillig)','Where are you sitting? (optional)'),'',function(v){o=v},T('Ort','Place'));
+d.append(a,b,kn(T('Platz nehmen ›','Take a seat ›'),function(){R={id:zeit()+'-'+Math.random().toString(36).slice(2,6),beginn:zeit(),thema:th.trim(),ort:o.trim(),personen:[],luecken:[],teile:0,sekunden:0,stand:'sitzt'};person()},'y'));
+var l=el('div');d.append(l);alle().then(function(r){r=r.filter(function(x){return x.teile}).reverse();if(!r.length)return;l.append(el('h1','',T('Noch auf diesem Handy','Still on this phone')));r.forEach(function(x){l.append(kn(lesbar(x.beginn)+(x.thema?' · '+x.thema:'')+' · '+uhr(x.sekunden),function(){R=x;fertig()}))})}).catch(function(){});
+var de=el('details');de.append(el('summary','',T('Als App auf den Bildschirm legen','Put it on your home screen')),el('p','',T('iPhone: unten auf Teilen tippen, dann «Zum Home-Bildschirm». Android: Menü mit drei Punkten, dann «Zum Startbildschirm hinzufügen».','iPhone: tap Share, then “Add to Home Screen”. Android: menu with three dots, then “Add to Home screen”.')));d.append(de);
+if(FREI)d.append(kn(T('Gemeinschaft ändern','Change community'),einrichten,'l'));fuss(d)}
+function einrichten(){var d=zeig(T('Wem gehört diese Bank?','Whose bench is this?'),0,0),g=C.gemeinschaft,k=C.kontakt,s=C.dienste;
+d.append(el('p','',T('Einmal ausfüllen, dann steht es in jeder Zustimmung.','Fill this in once; it then appears in every consent.')));
+var f=feld(T('Name eurer Gemeinschaft','Name of your community'),g,function(v){g=v;b.disabled=!(g.trim()&&k.trim())}),h=feld(T('Wo kann man später Nein sagen? (Mail oder Telefon)','Where can people say no later? (email or phone)'),k,function(v){k=v;b.disabled=!(g.trim()&&k.trim())}),i=feld(T('Welche KI-Dienste nutzt ihr? (leer, wenn keine)','Which AI services do you use? (empty if none)'),s,function(v){s=v});
+var b=kn(T('Fertig','Done'),function(){C.gemeinschaft=g.trim();C.kontakt=k.trim();C.dienste=s.trim();try{localStorage.setItem('wgb-ort',JSON.stringify({gemeinschaft:C.gemeinschaft,kontakt:C.kontakt,dienste:C.dienste}))}catch(e){}anfang()},'y');b.disabled=!(g&&k);d.append(f,h,i,b)}
+/* ---------- 2 Reihum: Name, Ja, OK ---------- */
+function person(nr,zurueck){var alt=nr!=null?R.personen[nr]:null,na=alt?alt.name:'',ja=alt?Object.assign({},alt.ja):{};
+var d=zeig(alt?alt.name:R.personen.length?T('Wer sitzt noch da?','Who else is here?'):T('Wer sitzt da?','Who is here?'),0);
+d.append(el('p','',T('Nimm das Handy selbst in die Hand. Tippe nur an, was für dich stimmt.','Take the phone yourself. Tap only what is right for you.')));
+var b=kn('OK',function(){var p={name:na.trim(),ja:{},zeit:zeit(),text:TEXTFASSUNG,sprache:en?'en':'de'};PUNKTE().forEach(function(x){p.ja[x[0]]=!!ja[x[0]]});
+if(alt){p.zeit=alt.zeit;p.geaendert=(alt.geaendert||[]).concat([{zeit:zeit(),vorher:alt.ja}]);R.personen[nr]=p}else R.personen.push(p);if(R.teile)merk().catch(speicherFehler);zurueck?zurueck():runde()},'y');
+function pruef(){b.disabled=!na.trim()||(!ja.aufnahme&&!alt)}
+var f=feld(T('Dein Name','Your name'),na,function(v){na=v;pruef()});f.i.autocapitalize='words';d.append(f);
+var ks=[];PUNKTE().forEach(function(x){var l=el('label','ja'),i=el('input'),s=el('span');i.type='checkbox';i.checked=!!ja[x[0]];l.classList.toggle('an',i.checked);i.onchange=function(){ja[x[0]]=i.checked;l.classList.toggle('an',i.checked);pruef()};s.append(el('b','',x[1]),el('small','',x[2]));l.append(i,s);ks.push(i);d.append(l)});
+d.append(kn(T('Ja zu allem','Yes to everything'),function(){ks.forEach(function(i){i.checked=true;i.onchange()})}));
+var w=el('p','klein',T('Alles ist freiwillig. Du kannst jedes Ja später zurücknehmen: ','Everything is voluntary. You can take back any yes later: '));
+if(/^https:/.test(C.kontakt)){var a=el('a','',C.kontaktName||C.kontakt);a.href=C.kontakt;a.target='_blank';a.rel='noopener';w.append(a)}else w.append(C.kontakt);
+w.append(T('. Verantwortlich ist ','. Responsible: ')+G()+T('. Die Tondatei wird nicht veröffentlicht. Unter 18 entscheidet ein Elternteil mit.','. The sound file is not published. Under 18, a parent decides with you.'));d.append(w,b);
+if(!alt)d.append(kn(T('Ich möchte nicht aufgenommen werden','I do not want to be recorded'),nein,'l'));else d.append(kn(T('Zurück','Back'),zurueck||runde,'l'));pruef()}
+function nein(){var lief=R.teile>0,d=zeig(T('Dann hört das Handy nicht zu','Then the phone does not listen'),0);d.append(el('p','',T('Ein Gespräch ohne Aufnahme ist genauso schön.','A conversation without a recording is just as good.')));d.append(kn(T('Ohne Aufnahme weiterreden','Carry on without recording'),lief?fertig:anfang,'y'),kn(T('Zurück','Back'),function(){person()},'l'))}
+function runde(){var n=R.personen.length,d=zeig(n===1?R.personen[0].name+T(' sitzt auf der Bank',' is on the bench'):n+T(' auf der Bank',' on the bench'));
+d.append(el('p','',T('Gib das Handy weiter, bis alle dran waren.','Pass the phone on until everyone has had a turn.')));
+d.append(kn(T('Nächste Person ›','Next person ›'),function(){person()},n<2?'y':''));
+d.append(kn(R.teile?T('Alle sind da, weiter aufnehmen ›','Everyone is here, keep recording ›'):T('Alle sind da ›','Everyone is here ›'),bereit,n<2?'':'y'));liste(d,runde)}
+function liste(d,z){var de=el('details');de.append(el('summary','',T('Wer hat wozu Ja gesagt?','Who said yes to what?')));R.personen.forEach(function(p,i){var j=PUNKTE().filter(function(x){return p.ja[x[0]]}).length;de.append(kn(p.name+': '+j+T(' von 7 Ja, ansehen oder ändern',' of 7 yes, view or change'),function(){person(i,z)}))});d.append(de)}
+/* ---------- 3 Aufnehmen ---------- */
+var A=null;
+function bereit(){if(R.personen.some(function(p){return!p.ja.aufnahme})){var f=zeig(T('Nicht alle haben Ja gesagt','Not everyone said yes'));f.append(el('p','',T('Ohne alle nehmen wir nicht auf.','We only record if everyone agrees.')),kn(T('Zurück','Back'),runde,'y'));return}
+var d=zeig(T('Bereit?','Ready?'),1);d.append(el('p','',T('Legt das Handy in die Mitte. Sagt zuerst reihum euren Namen und «Ja, ich bin einverstanden».','Put the phone in the middle. First, each of you says your name and “Yes, I agree”.')));
+d.append(el('p','',T('Lasst diese Seite offen. Sperrt ihr das Handy oder wechselt die App, hört es nicht mehr zu.','Keep this page open. If you lock the phone or switch apps, it stops listening.')));
+var h=el('p','hin');h.setAttribute('role','alert');d.append(h,kn(T('● Aufnehmen','● Record'),function(e){var b=e.currentTarget;b.disabled=true;nimm().catch(function(x){b.disabled=false;h.textContent=x&&x.wgb||T('Das Mikrofon ist für diese Seite gesperrt. Erlaube es in den Einstellungen des Browsers und tippe nochmals.','The microphone is blocked for this page. Allow it in the browser settings and tap again.')})},'r'),kn(T('Zurück','Back'),runde,'l'))}
+function art(){var k=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'];for(var i=0;i<k.length;i++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(k[i])&&!(i===1&&MediaRecorder.isTypeSupported(k[2])))return k[i];return''}
+function wach(){try{if(navigator.wakeLock&&A&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(w){if(A)A.licht=w;else w.release()}).catch(function(){})}catch(e){}}
+function speicherFehler(){if(A){A.fehler=T('Das Handy kann nicht mehr sichern, vielleicht ist der Speicher voll. Beendet die Aufnahme jetzt.','The phone can no longer save, storage may be full. Stop the recording now.')}}
+async function nimm(){if(!(navigator.mediaDevices&&window.MediaRecorder))throw{wgb:T('Dieser Browser kann nicht aufnehmen. Öffne die Seite in Safari oder Chrome.','This browser cannot record. Open the page in Safari or Chrome.')};
+try{await db()}catch(e){throw{wgb:T('Dieser Browser kann nichts sichern. Schalte das private Surfen aus.','This browser cannot save. Turn off private browsing.')}}
+var st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+var spur=st.getAudioTracks()[0];A={st:st,spur:spur,pegel:0,still:0,gesamt:R.sekunden,seit:0,offen:null,kette:Promise.resolve(),pause:false};
+spur.addEventListener('mute',function(){luecke('mikrofon')});spur.addEventListener('unmute',function(){lueckeZu()});spur.addEventListener('ended',function(){if(A&&!A.ende)abgerissen()});
+try{var AC=window.AudioContext||window.webkitAudioContext;A.ac=new AC();A.an=A.ac.createAnalyser();A.an.fftSize=1024;A.ac.createMediaStreamSource(st).connect(A.an);A.ac.resume&&A.ac.resume()}catch(e){A.an=null}
+R.stand='laeuft';teil();await merk();wach();lauf()}
+/* Ein Teil dauert höchstens 45 Minuten: So bleibt jede Datei klein genug zum Teilen. */
+function teil(){var a=A,id=R.id,t=++R.teile,nr=0,m=art(),o={audioBitsPerSecond:64000};if(m)o.mimeType=m;var mr=new MediaRecorder(a.st,o);a.mr=mr;a.teilSeit=0;a.seit=performance.now();
+mr.ondataavailable=function(e){if(!e.data||!e.data.size)return;var n=++nr,b=e.data,ty=(mr.mimeType||b.type||'audio/webm').split(';')[0];a.kette=a.kette.then(function(){return new Response(b).arrayBuffer()}).then(function(u){return tu('stuecke','readwrite',function(s){return s.put({id:id,teil:t,nr:n,typ:ty,daten:u})})}).then(function(){if(A===a){R.sekunden=dauer();return merk()}}).catch(speicherFehler)};
+mr.onerror=function(){if(A===a&&!a.ende)abgerissen()};mr.start(4000)}
+function dauer(){return A?A.gesamt+(A.seit?(performance.now()-A.seit)/1000:0):R.sekunden}
+function halte(){if(A.seit){var s=(performance.now()-A.seit)/1000;A.gesamt+=s;A.teilSeit+=s;A.seit=0}}
+function luecke(w){if(A&&!A.offen&&!A.pause)A.offen={ab:Math.round(dauer()),uhrzeit:zeit(),grund:w,t:Date.now()}}
+function lueckeZu(){if(!A||!A.offen||A.spur.muted||document.visibilityState!=='visible')return;var l=A.offen;A.offen=null;var s=Math.round((Date.now()-l.t)/1000);if(s<2)return;R.luecken.push({ab:l.ab,uhrzeit:l.uhrzeit,sekunden:s,grund:l.grund});merk().catch(speicherFehler);A.gap=T('Das Handy war ','The phone was away for ')+uhr(s)+T(' weg. Diese Zeit fehlt vielleicht in der Aufnahme.','. That part may be missing from the recording.')}
+document.addEventListener('visibilitychange',function(){if(!A)return;if(document.visibilityState==='hidden'){luecke('bildschirm');try{A.mr.state==='recording'&&A.mr.requestData()}catch(e){}}else{wach();A.ac&&A.ac.resume&&A.ac.resume().catch(function(){});lueckeZu();if(A.spur.readyState==='ended'||A.mr.state==='inactive')abgerissen()}});
+function stopp(mr){return new Promise(function(ok){if(!mr||mr.state==='inactive')return ok();mr.addEventListener('stop',function(){setTimeout(ok,0)});try{mr.stop()}catch(e){ok()}})}
+async function ende(){var a=A;if(!a||a.ende)return;a.ende=1;halte();R.sekunden=a.gesamt;if(a.offen)R.luecken.push({ab:a.offen.ab,uhrzeit:a.offen.uhrzeit,sekunden:Math.round((Date.now()-a.offen.t)/1000),grund:a.offen.grund});
+await stopp(a.mr);await a.kette;a.st.getTracks().forEach(function(t){t.stop()});try{a.ac&&a.ac.close()}catch(e){}try{a.licht&&a.licht.release()}catch(e){}A=null;cancelAnimationFrame(a.raf);R.stand='fertig';R.ende=zeit();await merk().catch(function(){})}
+async function abgerissen(){if(!A||A.ende)return;await ende();fertig(T('Das Handy hat die Aufnahme unterbrochen. Alles bis dahin ist gesichert.','The phone interrupted the recording. Everything up to that point is saved.'))}
+function lauf(){var d=zeig(T('Ich höre zu','I am listening'),1),t=el('div','zeit',uhr(dauer())),p=el('div','pegel'),i=el('i'),h=el('p','hin');t.setAttribute('role','timer');p.append(i);h.setAttribute('role','status');
+var s=kn(T('■ Stopp','■ Stop'),function(){if(!s.sicher){s.sicher=1;s.textContent=T('Nochmals tippen zum Beenden','Tap again to finish');setTimeout(function(){s.sicher=0;s.textContent=T('■ Stopp','■ Stop')},4000);return}s.disabled=true;ende().then(function(){fertig()})},'r');
+var z=kn(T('Kurz pausieren','Pause'),function(){if(A.pause){A.mr.resume();A.pause=false;A.seit=performance.now();z.textContent=T('Kurz pausieren','Pause');h1.textContent=T('Ich höre zu','I am listening')}else{halte();A.pause=true;A.mr.pause();z.textContent=T('Weiter aufnehmen','Resume');h1.textContent=T('Pause','Paused')}});
+var g=kn(T('Jemand setzt sich dazu','Someone joins'),function(){g.disabled=true;ende().then(function(){person()})});
+d.append(t,p,h,s,z,g);var h1=d.querySelector('h1'),buf=A.an&&new Uint8Array(A.an.fftSize),vor=performance.now(),alt='',gez=0,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function tick(){var a=A;if(!a||a.ende||!t.isConnected)return;var j=performance.now(),dt=j-vor;vor=j;var x=uhr(dauer());if(x!==t.textContent)t.textContent=x;
+if(a.an){a.an.getByteTimeDomainData(buf);var q=0,k;for(k=0;k<buf.length;k++)q+=(buf[k]-128)*(buf[k]-128);q=Math.sqrt(q/buf.length)/128;a.pegel+=(q-a.pegel)*.3;if(!ruhig||j-gez>1000){gez=j;i.style.width=a.pause?'0':Math.min(100,a.pegel*420)+'%'}a.still=q<.0012&&!a.pause?a.still+dt:0}
+var m=a.fehler||(a.still>8000?T('Ich höre nichts. Liegt etwas auf dem Mikrofon?','I hear nothing. Is something covering the microphone?'):a.gap||'');if(m!==alt)h.textContent=alt=m;
+if(!a.pause&&a.seit&&a.teilSeit+(j-a.seit)/1000>2700){halte();var mr=a.mr;teil();stopp(mr)}
+a.raf=requestAnimationFrame(tick)})()}
+/* ---------- 4 Anhören, teilen ---------- */
+function name0(){var b=R.beginn;return b.slice(0,10)+' '+b.slice(11,13)+b.slice(14,16)+' - Wissensgartenbank'+(rein(R.thema)?' - '+rein(R.thema):'')}
+function zettel(){var P=PUNKTE(),L=[],alleJa=function(k){return R.personen.every(function(p){return p.ja[k]})};
+L.push(T('WISSENSGARTENBANK: ZUSTIMMUNGEN','KNOWLEDGE GARDEN BENCH: CONSENTS'),'',T('Gemeinschaft: ','Community: ')+G(),T('Beginn: ','Start: ')+lesbar(R.beginn),T('Dauer: ','Length: ')+uhr(R.sekunden)+(R.teile>1?' ('+R.teile+T(' Teile',' parts')+')':''),T('Thema: ','Topic: ')+(R.thema||'-'),T('Ort: ','Place: ')+(R.ort||'-'),T('Fassung der Zustimmungstexte: ','Version of the consent texts: ')+TEXTFASSUNG,'',T('GILT FÜR DIE GANZE RUNDE (nur wenn alle Ja gesagt haben)','APPLIES TO THE WHOLE ROUND (only if everyone said yes)'));
+P.forEach(function(x){if(x[0]!=='zitat'&&x[0]!=='name')L.push((alleJa(x[0])?T('JA    ','YES   '):T('NEIN  ','NO    '))+x[1])});
+R.personen.forEach(function(p){L.push('',p.name.toUpperCase(),T('bestätigt am ','confirmed on ')+lesbar(p.zeit)+(p.geaendert?T(', geändert am ',', changed on ')+p.geaendert.map(function(g){return lesbar(g.zeit)}).join(', '):''));P.forEach(function(x){L.push((p.ja[x[0]]?T('JA    ','YES   '):T('NEIN  ','NO    '))+x[1]+' '+x[2])})});
+L.push('',T('Jedes Ja ist freiwillig und kann zurückgenommen werden: ','Every yes is voluntary and can be taken back: ')+C.kontakt);
+if(R.luecken.length){L.push('',T('LÜCKEN IN DER AUFNAHME','GAPS IN THE RECORDING'));R.luecken.forEach(function(l){L.push(T('bei ','at ')+uhr(l.ab)+': '+uhr(l.sekunden))})}
+L.push('','--- wissensgartenbank-json ---',JSON.stringify({art:'wissensgartenbank',fassung:1,text:TEXTFASSUNG,gemeinschaft:G(),beginn:R.beginn,ende:R.ende||'',sekunden:Math.round(R.sekunden),teile:R.teile,thema:R.thema,ort:R.ort,alle:P.reduce(function(o,x){o[x[0]]=alleJa(x[0]);return o},{}),personen:R.personen,luecken:R.luecken}));return L.join('\r\n')}
+async function dateien(){var s=await stuecke(R.id),T1={},n=name0(),aus=[];s.forEach(function(x){(T1[x.teil]=T1[x.teil]||[]).push(x)});var k=Object.keys(T1).sort(function(a,b){return a-b});
+k.forEach(function(t,i){var ty=T1[t][0].typ,e=/mp4/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm';aus.push(new File(T1[t].map(function(x){return x.daten}),n+(k.length>1?' - Teil '+(i+1):'')+'.'+e,{type:ty}))});
+aus.push(new File(['\ufeff'+zettel()],n+' - Zustimmungen.txt',{type:'text/plain'}));return aus}
+function lade(f){var a=el('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;wur.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},6e4)}
+async function fertig(hinweis){URLS.forEach(function(u){URL.revokeObjectURL(u)});URLS=[];
+var d=zeig(T('Danke fürs Teilen','Thank you for sharing')),h=el('p','hin',hinweis||'');h.setAttribute('role','status');d.append(h);
+try{DATEI=await dateien()}catch(e){h.textContent=T('Ich kann die Aufnahme gerade nicht lesen. Lade die Seite neu, sie liegt noch auf dem Handy.','I cannot read the recording right now. Reload the page, it is still on the phone.');return}
+if(!d.isConnected)return;var ton=DATEI.slice(0,-1),sperre=R.personen.some(function(p){return!p.ja.aufnahme});
+if(sperre){h.textContent=T('Jemand möchte die Aufnahme nicht mehr. Bitte entfernt sie.','Someone no longer wants this recording. Please remove it.')}
+else{d.append(el('p','',T('Das Gespräch liegt auf diesem Handy, ','The conversation is on this phone, ')+uhr(R.sekunden)+T(' lang. Teile es jetzt, am einfachsten in die Dropbox.',' long. Share it now, for example to Dropbox.')));
+ton.forEach(function(f){var a=el('audio'),u=URL.createObjectURL(f);URLS.push(u);a.controls=true;a.preload='metadata';a.src=u;a.setAttribute('aria-label',f.name);d.append(a)});
+var geht=function(x){try{return!!(navigator.canShare&&navigator.canShare({files:x}))}catch(e){return false}};
+var teile=function(x){navigator.share({files:x}).then(function(){R.geteilt=zeit();merk();h.textContent=T('Weitergegeben. Sieh kurz nach, ob Ton und Zustimmungen angekommen sind, bevor du sie hier entfernst.','Handed over. Check that sound and consents have arrived before you remove them here.')}).catch(function(e){if(e&&e.name==='AbortError')return;h.textContent=T('Das Teilen hat nicht geklappt. Öffne «Dateien einzeln» und sichere sie dort.','Sharing did not work. Open “Single files” and save them there.');de.open=true})};
+if(geht(DATEI))d.append(kn(T('Teilen ›','Share ›'),function(){teile(DATEI)},'y'),el('p','klein',T('Wähle Dropbox und dort den Ordner.','Choose Dropbox and then the folder.')));
+else d.append(kn(T('Auf dem Gerät sichern','Save to this device'),function(){DATEI.forEach(function(f,i){setTimeout(function(){lade(f)},i*700)});R.geteilt=zeit();merk()},'y'));
+var de=el('details');de.append(el('summary','',T('Dateien einzeln','Single files')));DATEI.forEach(function(f){de.append(el('p','klein',f.name+' · '+(f.size>1e6?(f.size/1e6).toFixed(1)+' MB':Math.ceil(f.size/1e3)+' KB')));if(geht([f]))de.append(kn(T('Teilen','Share'),function(){teile([f])}));de.append(kn(T('Sichern','Save'),function(){lade(f)}))});d.append(de);
+d.append(kn(T('Weiter aufnehmen','Keep recording'),bereit))}
+liste(d,fertig);var w=kn(T('Vom Handy entfernen','Remove from this phone'),function(){if(!w.sicher){w.sicher=1;w.textContent=R.geteilt||sperre?T('Wirklich entfernen? Nochmals tippen','Really remove? Tap again'):T('Noch nicht geteilt! Trotzdem entfernen? Nochmals tippen','Not shared yet! Remove anyway? Tap again');setTimeout(function(){w.sicher=0;w.textContent=T('Vom Handy entfernen','Remove from this phone')},5000);return}weg(R.id).then(anfang)});d.append(w,kn(T('Zum Anfang','Back to start'),anfang,'l'))}
+/* ---------- Los ---------- */
+window.addEventListener('beforeunload',function(e){if(A){e.preventDefault();e.returnValue=''}});
+function los(){host=document.createElement('div');host.id='wgb-app';wur=host.attachShadow({mode:'open'});var s=el('style');s.textContent=CSS;buehne=el('div');buehne.id='b';wur.append(s,buehne);document.body.append(host);document.documentElement.style.overflow='hidden';document.title='Wissensgartenbank';anfang()}
+document.body?los():document.addEventListener('DOMContentLoaded',los);
+})();
+</script></body></html>
