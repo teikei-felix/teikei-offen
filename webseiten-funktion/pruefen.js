@@ -11,6 +11,7 @@
      link        Link führt ins Leere                skript   Fehler in einem Skript
      navigator   kommt nicht oder öffnet nicht       anker    Sprungziel fehlt
      suche       findet ein bekanntes Wort nicht     fremd    Link nach aussen antwortet nicht
+     wackelt     hinter einem Vollbild rollt die Seite mit
    Ein roter Befund zählt erst, wenn ein zweiter, frischer Besuch dasselbe sieht.
 
    Grenzen: nur lesen, nie ein Formular abschicken, nie bestellen, nichts in den Warenkorb. Je Server immer nur eine Seite aufs Mal.
@@ -68,6 +69,18 @@ const MESSEN = async () => {
   return o;
 };
 
+/* Liegt ein Fenster oder Vollbild über der Seite, muss die Seite dahinter stillstehen. Sonst klappt am iPhone die Leiste des Browsers auf und zu,
+   und alles wackelt (Produktverantwortung, 02.01.2027). Gibt den Namen des Vollbilds zurück, hinter dem die Seite noch rollt, sonst ''. */
+const WACKELT = () => {
+  const D = document.documentElement, fest = e => { let f = null; for (; e && e !== document.body && e !== D; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') f = e; return f; };
+  let v = [...document.querySelectorAll('dialog[open]')].find(d => d.matches(':modal'));
+  for (const e of v ? [] : document.elementsFromPoint(innerWidth / 2, innerHeight / 2)) { const f = fest(e); if (!f) break; const r = f.getBoundingClientRect(); if (r.width >= innerWidth * 0.98 && r.height >= innerHeight * 0.9) { v = f; break; } }
+  if (!v || v.closest('[data-tkx-rollt]')) return '';
+  // Gilt am html ein eigenes overflow, wirkt «hidden» am body nicht: genau das war der Fehler
+  const h = getComputedStyle(D).overflowY, b = getComputedStyle(document.body).overflowY, zu = h === 'hidden' || h === 'clip' || (h === 'visible' && b === 'hidden');
+  return !zu && D.scrollHeight > innerHeight + 4 ? (v.getAttribute('aria-label') || v.id || String(v.className).split(' ')[0] || v.tagName.toLowerCase()) : '';
+};
+
 async function besuch(browser, ort, url, kern) {
   const ctx = await browser.newContext(GERAET), bef = [], links = [];
   const dazu = (art, was) => { if (!bef.some(b => b.art === art && b.was === was)) bef.push({ art, was: String(was).replace(/\s+/g, ' ').slice(0, 160) }); };
@@ -96,6 +109,7 @@ async function besuch(browser, ort, url, kern) {
     links.push(...m.links);
 
     if (ort.wiki) for (const b of await klappen(p)) dazu('klappt', b);
+    const offen = await p.evaluate(WACKELT).catch(() => ''); if (offen) dazu('wackelt', `hinter «${offen}» rollt die Seite mit`);
     if (kern) await grund(p, ort, dazu);
 
     const still = Math.round(await p.evaluate(() => window.__still).catch(() => 0));
@@ -147,6 +161,10 @@ async function grund(p, ort, dazu) {
       if (!da) { dazu('navigator', `kommt mit zwei Fingern nicht zurück (Versuch ${i})`); await p.evaluate(() => document.documentElement.classList.remove('tkx-nv-weg')); break; }
     }
   }
+  if (await p.evaluate(() => typeof window.tkxSuche === 'function' && (window.tkxSuche(''), true)).catch(() => false)) {   // das Suchfenster steht für alle Fenster aus dem Kopf
+    await warte(900); const offen = await p.evaluate(WACKELT).catch(() => ''); if (offen) dazu('wackelt', `hinter «${offen}» rollt die Seite mit`);
+    await p.keyboard.press('Escape').catch(() => {}); await warte(400);
+  }
   if (ort.suche) {
     const n = await p.evaluate(async w => { const r = await fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: `{pages{search(query:"${w}",locale:"de"){totalHits}}}` }) }); const d = await r.json(); return d.data.pages.search.totalHits; }, ort.suche).catch(() => -1);
     if (!(n > 0)) dazu('suche', `findet «${ort.suche}» nicht`);
@@ -154,7 +172,7 @@ async function grund(p, ort, dazu) {
 }
 
 /* ---------- alle Seiten eines Ortes ---------- */
-const ROT = new Set(['oeffnet', 'haengt', 'klappt', 'link', 'navigator', 'suche']);
+const ROT = new Set(['oeffnet', 'haengt', 'klappt', 'link', 'navigator', 'suche', 'wackelt']);
 
 async function liste(ort) {   // Wiki.js nennt Gästen, was Gäste lesen dürfen
   if (!ort.wiki) return null;

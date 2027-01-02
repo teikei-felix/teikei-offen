@@ -5,7 +5,7 @@ funktion.json   jetziger Stand: je Ort geprüfte Seiten und Befunde, je Befund �
 verlauf.json    je Gang und Ort [Seiten, rot, gelb], höchstens 800 Gänge"""
 import json, pathlib, sys
 
-ROT = {"oeffnet", "haengt", "klappt", "link", "navigator", "suche"}
+ROT = {"oeffnet", "haengt", "klappt", "link", "navigator", "suche", "wackelt"}
 
 
 def zusammen(alt, neu):
