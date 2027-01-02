@@ -1,6 +1,6 @@
 # Koordinationsstandard – Light (Vorab-Fassung)
 
-Fassung L0.7 vom 2027-01-01 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude); L0.6: Konto teikeibrain; L0.7: Konto teikeibrain2 · English: [coordination-standard-light-en.md](coordination-standard-light-en.md)
+Fassung L0.8 vom 2027-01-02 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude); L0.6: Konto teikeibrain; L0.7 und L0.8: Konto teikeibrain2 · English: [coordination-standard-light-en.md](coordination-standard-light-en.md)
 
 **Was das ist:** Die wenigen Formatregeln, die heute schon gelten, damit Dokumente, Seiten, Daten und Code später zusammenpassen. Der Gedanke dahinter: Genormt werden nur die Übergänge – wie bei einer Schraube M10 –, nicht, wie ein Hof oder eine Region innen arbeitet.
 **Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank; beide sind noch Entwurf. Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
@@ -78,5 +78,10 @@ Eine KI liest bei jeder Nachricht das ganze bisherige Gespräch mit. Je länger 
 4. **Wiederkehrendes läuft in einem frischen, kleinen Gespräch** und nur so oft, wie es Neues gibt.
 5. **Zuerst Vorhandenes lesen, dann rechnen.** Gespart wird am Mitlesen, nie an der Prüfung.
 
+## 9. Gute Zusammenarbeit
+So arbeiten Mensch und KI ohne Suchen und Nachfragen zusammen:
+1. **Bild zum Hochladen, Name dabei.** Zeigt die KI ein Bild, ein Icon oder eine Datei, die ein Mensch irgendwo hochladen soll, steht der genaue Dateiname samt Endung allein in einem Codeblock daneben. So lässt er sich kopieren und suchen.
+2. **Zuerst ablegen, dann bitten.** Bevor die KI um das Hochladen bittet, prüft sie, dass die Datei unter genau diesem Namen dort liegt, wo der Mensch sie sucht.
+
 ---
-Koordinationsstandard Light · Entwurf L0.7 · 2027-01-01 · L0.7: Abschnitt 8 «Mit KI sparsam rechnen» · L0.6: Kopf und Fusszeile nennen dieselbe Fassung, Satz zu den Stammdatensätzen berichtigt, Abschnitt 7 Punkt 6 (Fassungsliste), englische Fassung daneben · L0.5 (2026-12-14): Abschnitt 7
+Koordinationsstandard Light · Entwurf L0.8 · 2027-01-02 · L0.8: Abschnitt 9 «Gute Zusammenarbeit» · L0.7: Abschnitt 8 «Mit KI sparsam rechnen» · L0.6: Kopf und Fusszeile nennen dieselbe Fassung, Satz zu den Stammdatensätzen berichtigt, Abschnitt 7 Punkt 6 (Fassungsliste), englische Fassung daneben · L0.5 (2026-12-14): Abschnitt 7

@@ -42,7 +42,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "de",
-      "sha256": "6c0982153395d26c95167ae446d579b3804b62e922903a821ace19e3129f7cb4",
+      "sha256": "79643683957c3c15f234d1cecf34a0195414ff194a90aec64be2c5b4e7c913cd",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/light-wissen-komplett.md"
     },
     {
@@ -50,7 +50,7 @@
       "fassung": "L2.2",
       "datum": "2026-12-25",
       "sprache": "en",
-      "sha256": "1e337e64de611b6546a0c3bc3b0286cab7f4632dd670b2a7cd1923c80cb2360f",
+      "sha256": "1a87565682e491dcb1b965f1edcb93fb9a0b7a57289ecb8d5558ccb6c1b2969a",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/light-knowledge-complete-en.md"
     },
     {
@@ -95,18 +95,18 @@
     },
     {
       "datei": "standard/koordinationsstandard-light.md",
-      "fassung": "L0.7",
-      "datum": "2027-01-01",
+      "fassung": "L0.8",
+      "datum": "2027-01-02",
       "sprache": "de",
-      "sha256": "63c2ff32df599bee7c877afaed6f9105678c3b0fa89b661b86e9cdc25fc62626",
+      "sha256": "d25de0d74082710803ec07fcf8648d26fd86ce655e7270393540e397b15d2e41",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/koordinationsstandard-light.md"
     },
     {
       "datei": "standard/coordination-standard-light-en.md",
-      "fassung": "L0.7",
-      "datum": "2027-01-01",
+      "fassung": "L0.8",
+      "datum": "2027-01-02",
       "sprache": "en",
-      "sha256": "491c47dd1a1bf2838a2106bdac7dd0daf438e86149941bb25f80c297d4ca194d",
+      "sha256": "29df290e2659dccb52892627ec9eee6dbc27218b032322cd869c7beb76ab0e12",
       "adresse": "https://raw.githubusercontent.com/teikei-felix/teikei-offen/main/konnektor/light/standard/coordination-standard-light-en.md"
     },
     {
