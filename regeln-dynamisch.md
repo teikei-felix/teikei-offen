@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.160** vom 2027-01-02 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.161** vom 2027-01-02 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -12,6 +12,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der genannten Zeile.
 
+- **Zuerst die Seiten hinter der Mail, dann die Mail.** Jeder Link einer Mail und drei Links dahinter werden geprüft und aufgewertet, bevor jemand die Mail zu sehen bekommt. Ein Wunsch gilt gleich für alle Mails zum selben Thema. (Zeile 20f)
 - **Local First auf jeder Karte.** Was hier wächst, kommt auch im Beispiel von hier. Von weit her nur, was wirklich Sinn ergibt, und das wird gerechnet. (Zeile 17n)
 - **Überall zweisprachig.** Was Menschen lesen oder weiterverwenden, entsteht im selben Zug auf Deutsch und Englisch, getrennt und gegenseitig verlinkt. (Zeile 16b)
 - **Keine neuen Test-Repositories.** Prüfpakete liegen in einem bestehenden Repository, nach aussen gehen sie als ZIP-Datei. Niemand wird gebeten, eines anzulegen. (Zeile 19b)
@@ -257,6 +258,8 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 20e. **Stichwort «Wissensgartenbank» (seit D1.133):** Sagt oder schreibt die Person «Wissensgartenbank», antwortet jeder Chat in jedem Konto sofort mit dem Link zur Gesprächsseite und fragt vorher nichts. Die Seite fragt selbst, wer dabei ist und wer wozu Ja sagt, nimmt auf und gibt Ton und Zettel «Zustimmungen» zum Teilen frei. Den Link nennt der Skill «wissensgartenbank» im Repository teikei-wiki-wartung (`.claude/skills/wissensgartenbank/SKILL.md`); ist er nicht erreichbar, die interne Wiki-Seite «Die Wissensgartenbank» im Ideenpool. Bis die Zustimmungstexte abgenommen sind, steht die Adresse nie öffentlich. Kommt eine Aufnahme an, liest die KI zuerst den Zettel und tut nur, was er erlaubt. Andere Gemeinschaften legen die Seite bei sich ab; nichts läuft über unsere Ablage. Wirkung: Hinsetzen, Ja sagen, erzählen; niemand wird ohne sein Ja aufgenommen oder zitiert. (Auftrag der Produktverantwortung, Anruf 01.01.2027 01:34: «egal wo ich das sage … bekomme sofort den Link zu dieser Webseite reingestellt. Von Claude, von allen Chats kontenübergreifend»)
 
+20f. **Zuerst die Seiten hinter der Mail, dann die Mail (seit D1.161):** (1) Bevor eine Mail zur Freigabe kommt, prüft die KI jede Seite, auf die sie führt, und von jeder Seite die ersten drei weiterführenden Links, bis drei Schritte tief: Text, Bilder, neues Aussehen, veröffentlicht, passt zur Mail. Was nicht gut ist, wertet sie selbst auf, ohne dass es jemand sagen muss. Grundlagentexte ändert sie nicht, dort legt sie den neuen Text als Vorschlag daneben. (2) Bis die direkt verlinkten Seiten gut sind, steht die Mail auf der Warteliste, mit Grund und Frist, nie in der Reihe zum Durchklicken. Sie rückt von selbst nach. Das gilt auch für Mails, die auf eine andere Mail warten. (3) Die wichtigsten bereiten Mails stehen zuerst. (4) Ein Wunsch zu einer Mail gilt für alle Mails zum gleichen Thema, ihr Stand wechselt von selbst auf «in Überarbeitung». **Ein Ja zum Senden überträgt sich nie.** Wirkung: Mails durchgehen macht Freude. (Finding Stufe 3 der Produktverantwortung, 02.01.2027 07:12 bis 07:16; Regeln R-191 Nachtrag 02.01.2027 und R-202 Punkt 72)
+
 21. **Nie ein Doppel-Entwurf:** ein Empfänger, ein Betreff, ein Entwurf. Ist eine Mail gesendet, wird ihr Entwurf zurückgezogen. (10b, R-208)
 22. **Kein Platzhalter, kein Google-Link:** keine Mail mit «[LINK]» oder Platzhalter, und kein Link über google.com/url – Mails mit Links nur über das Mail-Werkzeug. (2d, 10a)
 23. **Systemnachrichten nur aus der gültigen Mustervorlage**; der rote Kasten «Für Felix – vor dem Senden» wird nie gesendet. **Der rote Kasten ist höchstens eine halbe Smartphone-Seite** (60 Wörter, ≈ 3–4 kurze Sätze), mit einem Blick erfassbar; nichts wird gekürzt: Was nicht hineinpasst, steht auf der Arbeitskarte im Schritt «Mailfreigabe» – je Thema ein Satz, aufklappbar zum Vertiefen –, und der Kasten verlinkt genau dorthin; mehr im Kasten nur mit einer Zeile «Begründung für mehr: …», die trägt. Die Mail-Abnahme prüft es (L83). Wirkung: Die Produktverantwortung erfasst den Kasten auf dem Handy mit einem Blick. (Sprachgespräch 10.12.2026 15:34) (8i, 10c)
@@ -281,6 +284,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.161 | 2027-01-02 | Neue Zeile 20f: zuerst die Seiten hinter der Mail, Warteliste mit Frist, ein Wunsch für das ganze Thema; ein Satz unter «Neu gelernt». Grund: Finding Stufe 3 der Produktverantwortung, 02.01.2027 07:12: «Bevor die Mails entstehen, müssen diese Links an diese Mails kontrolliert werden.» Gegengeprüft: Zeilen 0b, 20, 20d, 16b, intern R-191, R-202, R-187, R-088; kein Widerspruch. | Zeile 20f und den Satz unter «Neu gelernt» streichen. |
 | D1.160 | 2027-01-02 | Neue Zeile 17n: Local First auf jeder Karte und in jedem Beispiel mit Waren; ein Satz unter «Neu gelernt». Grund: Finding Stufe 3 der Produktverantwortung, 02.01.2027 07:57: «Es muss immer Local First eigentlich sein auf diesen Karten.» Gegengeprüft: Zeilen 16, 17d, 17k, intern R-187; kein Widerspruch. | Zeile 17n und den Satz unter «Neu gelernt» streichen. |
 | D1.159 | 2027-01-02 | Zeile 16b: überall zweisprachig, Deutsch und Englisch im selben Zug; ein Satz unter «Neu gelernt». Grund: Vorgabe der Produktverantwortung, Sprachgespräch 02.01.2027 07:10. Gegengeprüft: Zeilen 16, 16b, 16e, intern R-076, R-191, F12 (Internationales in Englisch, dort angepasst). | Absatz «Überall zweisprachig» in Zeile 16b und den Satz unter «Neu gelernt» streichen. |
 | D1.158 | 2027-01-02 | Neue Zeile 19b: keine neuen Test-Repositories; ein Satz unter «Neu gelernt». Grund: Vorgabe der Produktverantwortung, Sprachgespräch 02.01.2027 06:54. Gegengeprüft: Zeilen 18, 19, 19a, 11c, 15k, intern R-009, R-104, R-169. | Zeile 19b und den Satz streichen. |
