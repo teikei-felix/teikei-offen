@@ -366,6 +366,19 @@ class Zugang(Basis):
         self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "app", "code": Z.app_code(g, int(self.zeit // 30) + 1)}, b)[0], 429)
         self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "not", "code": nc[0]}, b)[0], 200)
 
+    def test_notfallcode_laesst_sich_von_fremden_nicht_sperren(self):
+        w = self.mensch("anna")
+        self.stark(w)
+        nc = self.ruf("POST", "/api/zugang/notcodes", {}, w)[1]["notcodes"]
+        dieb = self.mailcode("anna", kennzeichen="d" * 24)["schluessel"]
+        zahlen = [self.ruf("POST", "/api/bestaetigen", {"art": "not", "code": "a" * 16}, dieb, kopf={"X-Forwarded-For": f"10.{i}.1.1"})[0] for i in range(60)]
+        self.assertEqual(set(zahlen), {401})
+        b = self.mailcode("anna", kennzeichen="n" * 24)["schluessel"]
+        self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "not", "code": nc[0]}, b, kopf={"X-Forwarded-For": "10.99.1.1"})[0], 200)
+        dieb = self.mailcode("anna", kennzeichen="d" * 24)["schluessel"]
+        zahlen = [self.ruf("POST", "/api/bestaetigen", {"art": "not", "code": "a" * 16}, dieb, kopf={"X-Forwarded-For": "10.77.1.1"})[0] for _ in range(25)]
+        self.assertIn(429, zahlen, "je Anschluss gebremst")
+
     def test_admin_nie_nur_mit_dem_postfach(self):
         a, w = self.mensch("admin", True), self.mensch("anna")
         kid = self.ruf("GET", "/api/ich", wort=w)[1]["id"]
@@ -419,6 +432,46 @@ class Zugang(Basis):
             wort = json.loads(c.execute("SELECT daten FROM post WHERE art='mail-neu' ORDER BY id DESC").fetchone()[0])["_wort"]
         self.zeit += Z.ZURUECK + 1
         self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": wort})[0], 404, "nach sieben Tagen vorbei")
+
+    def wechsel(self, wort, neu):
+        """Ändert die Mailadresse. Gibt das Wort aus der Mail an die alte, oder None, und die Art der Mail."""
+        self.briefe()
+        self.ruf("POST", "/api/ich/mail", {"mail": neu}, wort)
+        self.assertEqual(self.ruf("PUT", "/api/ich/mail", {"code": self.post_code(neu)}, wort)[0], 200)
+        with self.k.db() as c:
+            z = c.execute("SELECT art, daten FROM post WHERE art LIKE 'mail-%' ORDER BY id DESC").fetchone()
+        return json.loads(z["daten"]).get("_wort"), z["art"]
+
+    def test_juengeres_wort_laesst_das_aeltere_gelten(self):
+        w = self.mensch("anna")
+        erstes, _ = self.wechsel(w, "dieb@beispiel.test")
+        zweites, _ = self.wechsel(w, "dieb2@beispiel.test")
+        self.briefe()
+        self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": zweites})[0], 200)
+        self.assertEqual(self.briefe(), [("dieb2", "mail-weg")], "die wegfallende Adresse erfährt es")
+        self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": zweites})[0], 404)
+        self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": erstes})[0], 200)
+        self.assertEqual(self.ruf("GET", "/api/ich", wort=self.mailcode("anna")["schluessel"])[1]["mail"], "anna@beispiel.test")
+
+    def test_fremdes_altes_postfach_stoert_nicht_dauernd(self):
+        for alt, art in ((20, "mail-fest"), (1, "mail-neu")):       # ein junger zweiter Schritt könnte vom Dieb sein
+            n = f"anna{alt}"
+            w = self.mensch(n)
+            g = self.stark(w)
+            self.zeit += alt * Z.TAG
+            def rein():
+                self.zeit += 60
+                x = self.mailcode(n)["schluessel"]
+                self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "app", "code": Z.app_code(g, int(self.zeit // 30))}, x)[0], 200)
+                return x
+            wort, a = self.wechsel(rein(), f"neu{alt}@beispiel.test")
+            self.assertEqual(a, "mail-neu")
+            self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": wort})[0], 200)
+            w = rein()
+            wort, a = self.wechsel(w, f"neu{alt}@beispiel.test")
+            self.assertEqual((a, bool(wort)), (art, art == "mail-neu"))
+            if art == "mail-fest":
+                self.assertTrue(self.wechsel(w, "weiter@beispiel.test")[0], "der nächste Wechsel gibt wieder ein Wort")
 
     def test_halbe_zeichen_sind_ein_falsches_format(self):
         for weg, d in (("anmelden", b'{"mail":"a@b.ch","code":"1","einladung":"\\ud800"}'), ("oauth/weiter", b'{"client_id":"\\udfff"}')):
@@ -622,7 +675,7 @@ class Zugang(Basis):
                 self.assertNotIn("<b>", h)
                 self.assertNotRegex(b + t, r"mailto:|\b(?:Antworte|Reply)\b")
                 self.assertRegex(t, "Antworten liest hier niemand|Nobody reads replies here")
-                self.assertEqual(h.count("background-color:#eaff5a"), 0 if art == "konto-weg" else 1, "ein gelber Knopf")
+                self.assertEqual(h.count("background-color:#eaff5a"), 0 if art in ("konto-weg", "mail-fest", "mail-weg") else 1, "ein gelber Knopf")
                 self.assertLessEqual(len(b), 60)
         self.assertEqual(briefe.brief("hilfe-ja", "de", daten, links)[1].split("Ab ")[1][:23], "15. Januar, 09:00 Uhr l")
         self.assertEqual(set(briefe.WAS["de"]), set(briefe.WAS["en"]))
