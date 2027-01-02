@@ -1339,7 +1339,10 @@ class Annahme(BaseHTTPRequestHandler):
         if t == ["ich", "mail"] and m == "PUT":
             return gut(k.mail_fertig(ich, self.json().get("code")))
         if t == ["bestaetigen"] and m == "POST":
-            return gut(k.bestaetigen(ich, self.json(), agent))
+            d = self.json()
+            if d.get("art") == "not" and not self.bremse.darf_netz(wer, "notfallcode", 10):
+                raise Nein(429, "langsam")
+            return gut(k.bestaetigen(ich, d, agent))
         if t == ["geraete"] and m == "GET":
             return gut(k.geraete(ich))
         if t[0] == "geraete" and len(t) == 2 and m == "DELETE":

@@ -3,7 +3,7 @@ Erstellt über: Konto teikeibrain2 (KI-Assistenz Claude, Claude Code), 01.01.202
 
 # Kleiner Server fürs Netzwerk
 
-**Stand 02.01.2027, Fassung 0.5: gebaut, nicht in Betrieb.** Fassung 0.4 mit dem ganzen Login-Bereich ist unabhängig geprüft, ihre fünf Funde sind in 0.5 behoben, die Nachprüfung steht aus. Echte Menschen und echte Fotos kommen erst hinein, wenn sie bestanden ist, das Einloggen einmal mit einem echten iPhone und einem echten Android geklappt hat und eine Fachperson für Datenschutz draufgeschaut hat.
+**Stand 02.01.2027, Fassung 0.6: gebaut, nicht in Betrieb.** Der ganze Login-Bereich ist zweimal unabhängig geprüft. Die Funde zu 0.4 und 0.5 sind behoben, die Nachprüfung der letzten drei steht aus. Echte Menschen und echte Fotos kommen erst hinein, wenn sie bestanden ist, das Einloggen einmal mit einem echten iPhone und einem echten Android geklappt hat und eine Fachperson für Datenschutz draufgeschaut hat.
 
 Er macht, was das Wiki nicht kann, mit einer Anmeldung für alles:
 
@@ -56,14 +56,15 @@ Im Ausweis (`id_token`) steht mit `acr` «2», wenn der zweite Schritt in den le
 |---|---|
 | Handy mit dem Passkey | Notfallcode, danach neuen Passkey einrichten |
 | Postfach | mit Passkey einloggen, unter «Mein Zugang» die Adresse ändern |
-| Mailadresse, weil jemand sie geändert hat | Knopf in der Mail an die alte Adresse, sieben Tage lang: Sie gilt wieder, alle Geräte sind abgemeldet, der zweite Schritt bleibt |
+| Mailadresse, weil jemand sie geändert hat | Knopf in der Mail an die alte Adresse, sieben Tage lang: Sie gilt wieder, alle Geräte sind abgemeldet, der zweite Schritt bleibt. Die wegfallende Adresse bekommt auch eine Mail. Frühere Adressen behalten ihren eigenen Rückweg |
+| Mailadresse, weil ein fremdes altes Postfach den Wechsel zurücknimmt | nochmals wechseln. Ist der zweite Schritt seit mindestens vierzehn Tagen vor dem Zurücknehmen unverändert, gilt der Wechsel danach endgültig |
 | Handy und Notfallcodes | auf der Seite um Hilfe bitten. Ein Admin spricht persönlich mit dem Menschen und sagt Ja, danach vergeht ein Tag. Wer in der Zeit mit dem alten zweiten Schritt bestätigt, beim Einloggen oder unter «Mein Zugang», beendet die Anfrage |
 | Alles, und es gibt keinen zweiten Admin | am Server: `zuruecksetzen`, danach `einladen --admin` und den Link beim Einloggen mit derselben Mailadresse benutzen |
 | Postfach, kein Passkey | neue Einladung. Darum beim ersten Einloggen gleich den zweiten Schritt anbieten |
 
 ## Nachrichten
 
-Dreizehn Mails in `briefe.py`, jede Deutsch und Englisch, in der Sprache des Menschen. Alle führen ins Profil, in keiner steht ein Name oder Inhalt, antworten kann man nicht. Ansehen: `python3 briefe.py <ordner>`. Auch wer ohne Konto seine Adresse eingibt, bekommt eine Antwort ins Postfach, höchstens eine in der Woche; auf der Seite steht für alle dasselbe.
+Fünfzehn Mails in `briefe.py`, jede Deutsch und Englisch, in der Sprache des Menschen. Alle führen ins Profil, in keiner steht ein Name oder Inhalt, antworten kann man nicht. Ansehen: `python3 briefe.py <ordner>`. Auch wer ohne Konto seine Adresse eingibt, bekommt eine Antwort ins Postfach, höchstens eine in der Woche; auf der Seite steht für alle dasselbe.
 
 ## Schnittstelle
 
@@ -99,7 +100,7 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 
 - Gespeichert sind Name, Mailadresse, wer eingeladen hat, und was jemand selbst hochlädt. Keine Internetadressen, kein Protokoll darüber, was jemand anschaut. Gemerkt ist ein halbes Jahr lang, was am Zugang geschah: eingeloggt, zweiter Schritt geändert, bei welcher Webseite, und welcher Admin wann Namen und Mailadresse sah. Das sieht nur der Mensch selbst.
 - Alles, was den Zugang ändert, braucht eine Bestätigung aus den letzten zehn Minuten, mit dem Stärksten, was das Konto hat. Jede Änderung und jedes neue Gerät meldet eine Mail.
-- Falsche App-Codes: zehn in der Stunde, fünfzig im Monat, und nur, wer den Mailcode schon hatte. Raten gelingt so gerechnet in einem Jahr mit 0,2 Prozent. Ein Gerät, das das Konto schon kennt, zählt für sich, Notfallcodes auch: Wer von anderswo rät, sperrt den Menschen nicht aus. Ab dem sechsten Versuch am Tag kommt eine Mail.
+- Falsche App-Codes: zehn in der Stunde, fünfzig im Monat, und nur, wer den Mailcode schon hatte. Raten gelingt so gerechnet in einem Jahr mit 0,2 Prozent. Ein Gerät, das das Konto schon kennt, zählt für sich. Notfallcodes haben 80 Bit und keine Grenze je Konto, nur zehn in der Minute je Anschluss: Wer von anderswo rät, sperrt den Menschen nicht aus. Ab dem sechsten Versuch am Tag kommt eine Mail.
 - Admin wird niemand, der nur ein Postfach hat: Die Rolle gibt es nur für Konten mit zweitem Schritt, oder mit einer Einladung, wenn er in derselben Anmeldung eingerichtet wird. Nach einem Zurücksetzen ist sie weg, ein anderer Admin gibt sie neu.
 - Ein Passkey gilt nur für die Adresse dieses Servers: Auf einer nachgemachten Seite geht er nicht. Wechselt der Server die Adresse, richten alle ihn neu ein. Darum zuerst die endgültige Adresse, dann die Menschen.
 - Eine Webseite auf der Liste bekommt einen eigenen Zugang für zwölf Stunden. Kommt ein Einmal-Code zweimal, endet auch der erste Zugang.
@@ -121,7 +122,7 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 
 ## Prüfen
 
-`python3 -B test_kern.py` und `python3 -B test_zugang.py` (34 und 40 Prüfungen, zusammen rund zwanzig Sekunden, brauchen Pillow, cryptography und qrcode). Auf dem Übungsserver erprobt am 02.01.2027 mit 0.4: Einrichten über 0.3 und nochmals, erste Person samt zweitem Schritt, zweite Anmeldung nur noch mit beidem, Webseite eintragen, stille Seite, geänderte, fehlerhafte und nicht startende Fassung, Zurückspielen auf einen leeren Server samt zweitem Schritt, Zurücksetzen. Am 01.01.2027 mit 0.3: stille Seite aus der Werkstatt, Fassung ohne und mit falscher Kennung, ausspähende, fehlerhafte und nicht startende Fassung, Sichern, Zurückspielen auf denselben und auf einen leeren Server. Mail nur nachgestellt.
+`python3 -B test_kern.py` und `python3 -B test_zugang.py` (34 und 43 Prüfungen, zusammen rund zwanzig Sekunden, brauchen Pillow, cryptography und qrcode). Auf dem Übungsserver erprobt am 02.01.2027 mit 0.4: Einrichten über 0.3 und nochmals, erste Person samt zweitem Schritt, zweite Anmeldung nur noch mit beidem, Webseite eintragen, stille Seite, geänderte, fehlerhafte und nicht startende Fassung, Zurückspielen auf einen leeren Server samt zweitem Schritt, Zurücksetzen. Am 01.01.2027 mit 0.3: stille Seite aus der Werkstatt, Fassung ohne und mit falscher Kennung, ausspähende, fehlerhafte und nicht startende Fassung, Sichern, Zurückspielen auf denselben und auf einen leeren Server. Mail nur nachgestellt.
 
 Einloggen, zweiter Schritt, verlorener Zugang und Rücksprung von einer anderen Webseite: `node pruefen_anmelden.js`. Die Ansicht für Admins: `node pruefen_verwaltung.js` (Handy, Rechner, hell, dunkel, ohne Netz).
 Die Schrift `geologica.woff2` ist frei (SIL Open Font License 1.1), © The Geologica Project Authors.

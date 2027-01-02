@@ -32,8 +32,9 @@ KURZ = 12 * 3600                 # Anmeldung ohne «angemeldet bleiben», und Zu
 FRAGE = 5 * 60
 WARTEN = TAG                     # Zurücksetzen wirkt erst einen Tag nach dem Ja des Admins
 VERLAUF = 180 * TAG
-FEHLER = {"app": ((3600, 10), (30 * TAG, 50)), "neu": ((3600, 10),), "not": ((3600, 30),)}      # falsche Codes: App je Stunde und je Monat, Notfallcodes (80 Bit) für sich
+FEHLER = {"app": ((3600, 10), (30 * TAG, 50)), "neu": ((3600, 10),), "not": ()}      # falsche Codes: App je Stunde und je Monat. Notfallcodes haben 80 Bit und keine Grenze je Konto, sonst sperrt ein Fremder den Menschen aus; je Anschluss bremst der Kern
 MELDEN_AB = 5                    # nach so vielen falschen Codes am Tag erfährt es der Mensch
+RUHIG = 14 * TAG                # so lange muss der zweite Schritt schon unverändert sein, damit er einen zurückgeholten Wechsel endgültig macht
 ZURUECK = 7 * TAG                # so lange lässt sich eine geänderte Mailadresse von der alten aus zurückholen
 MAX_SCHLUESSEL = 10
 NOTCODES = 10
@@ -586,14 +587,25 @@ class Zugang:
             a = c.execute("SELECT * FROM aufgabe WHERE abdruck=? AND konto=? AND bis>=?", (self.abdruck("mailneu", k["id"], code), k["id"], self.uhr())).fetchone()
             if not a:
                 raise Nein(401, "code")
-            self._mail_setzen(c, k["id"], a["inhalt"])
+            self._mail_setzen(c, k["id"], a["inhalt"], self._endgueltig(c, k))
             c.execute("DELETE FROM aufgabe WHERE abdruck=?", (a["abdruck"],))
 
-    def _mail_setzen(self, c, kid, mail):
+    def _endgueltig(self, c, k):
+        """Wurde der letzte Wechsel zurückgeholt und bestätigt ihn der Mensch nun nochmals mit dem zweiten Schritt, gibt es kein neues Wort: Sonst nähme ein fremdes altes Postfach jeden Wechsel wieder zurück.
+        Ein zweiter Schritt, der erst kurz vor dem Zurückholen oder danach dazukam, zählt nicht: Er könnte von dem sein, der die Adresse gestohlen hat."""
+        jetzt, kid = self.uhr(), k["id"]
+        z = c.execute("SELECT art, zeit FROM ereignis WHERE konto=? AND art IN ('mail-neu','mail-zurueck') ORDER BY id DESC LIMIT 1", (kid,)).fetchone()
+        return bool(z and z["art"] == "mail-zurueck" and jetzt - z["zeit"] <= 30 * TAG and self._hat(c, kid) and jetzt - k["s_stark"] <= FRISCH
+                    and not c.execute("SELECT 1 FROM ereignis WHERE konto=? AND art IN ('schluessel-neu','app-neu') AND zeit>?", (kid, z["zeit"] - RUHIG)).fetchone())
+
+    def _mail_setzen(self, c, kid, mail, endgueltig=False):
         alt = c.execute("SELECT mail FROM konto WHERE id=?", (kid,)).fetchone()["mail"]
-        wort = secrets.token_urlsafe(32)
-        self._brief(c, kid, "mail-neu", {"_wort": wort})  # an die alte Adresse, solange sie noch im Konto steht
-        c.execute("INSERT INTO aufgabe VALUES(?,?,'mailzurueck',?,?)", (self.abdruck("mailzurueck", wort), kid, alt, self.uhr() + ZURUECK))
+        if endgueltig:
+            self._brief(c, kid, "mail-fest", {})
+        else:
+            wort = secrets.token_urlsafe(32)
+            self._brief(c, kid, "mail-neu", {"_wort": wort})  # an die alte Adresse, solange sie noch im Konto steht
+            c.execute("INSERT INTO aufgabe VALUES(?,?,'mailzurueck',?,?)", (self.abdruck("mailzurueck", wort), kid, alt, self.uhr() + ZURUECK))
         self._post_weg(c, alt)
         try:
             c.execute("UPDATE konto SET mail=? WHERE id=?", (mail, kid))
@@ -604,17 +616,19 @@ class Zugang:
     def mail_zurueck(self, wort):
         """«Das war ich nicht» aus der Mail an die alte Adresse: Sie gilt wieder, und alle Geräte sind abgemeldet. Der zweite Faktor bleibt, mehr bekommt niemand nur mit dem alten Postfach."""
         with self.db() as c:
-            a = c.execute("SELECT * FROM aufgabe WHERE abdruck=? AND art='mailzurueck' AND bis>=?", (self.abdruck("mailzurueck", self._einfach(wort, 100)), self.uhr())).fetchone()
+            a = c.execute("SELECT rowid AS nr, * FROM aufgabe WHERE abdruck=? AND art='mailzurueck' AND bis>=?", (self.abdruck("mailzurueck", self._einfach(wort, 100)), self.uhr())).fetchone()
             if not a:
                 raise Nein(404, "link")
             kid = a["konto"]
             jetzt_mail = c.execute("SELECT mail FROM konto WHERE id=?", (kid,)).fetchone()["mail"]
             self._post_weg(c, jetzt_mail)
+            self._brief(c, kid, "mail-weg", {})       # an die Adresse, die jetzt wegfällt
             try:
                 c.execute("UPDATE konto SET mail=? WHERE id=?", (a["inhalt"], kid))
             except sqlite3.IntegrityError:
                 raise Nein(409, "vergeben") from None
-            c.execute("DELETE FROM aufgabe WHERE konto=? AND art IN ('mail','mailzurueck')", (kid,))      # auch spätere Wechsel, die jemand hinterher gemacht hat
+            # Dieses Wort und jüngere sind verbraucht. Ältere bleiben: Sie gehören früheren Adressen, und die ursprüngliche darf ihren Rückweg nie durch einen späteren Wechsel verlieren.
+            c.execute("DELETE FROM aufgabe WHERE konto=? AND (art='mail' OR art='mailzurueck' AND rowid>=?)", (kid, a["nr"]))
             self._sitzungen_weg(c, "konto=?", (kid,))
             self._ereignis(c, kid, "mail-zurueck")
 
