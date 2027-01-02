@@ -32,7 +32,9 @@ KURZ = 12 * 3600                 # Anmeldung ohne «angemeldet bleiben», und Zu
 FRAGE = 5 * 60
 WARTEN = TAG                     # Zurücksetzen wirkt erst einen Tag nach dem Ja des Admins
 VERLAUF = 180 * TAG
-FEHLER_JE_STUNDE = 10            # falsche App- und Notfallcodes. Zählt nur, wer den Mailcode schon hatte: niemand kann andere aussperren
+FEHLER = {"app": ((3600, 10), (30 * TAG, 50)), "neu": ((3600, 10),), "not": ((3600, 30),)}      # falsche Codes: App je Stunde und je Monat, Notfallcodes (80 Bit) für sich
+MELDEN_AB = 5                    # nach so vielen falschen Codes am Tag erfährt es der Mensch
+ZURUECK = 7 * TAG                # so lange lässt sich eine geänderte Mailadresse von der alten aus zurückholen
 MAX_SCHLUESSEL = 10
 NOTCODES = 10
 
@@ -41,7 +43,7 @@ CREATE TABLE IF NOT EXISTS schluessel(id TEXT PRIMARY KEY, konto TEXT NOT NULL, 
 CREATE TABLE IF NOT EXISTS app(konto TEXT PRIMARY KEY, geheim TEXT NOT NULL, schritt INTEGER NOT NULL, zeit REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS notcode(abdruck TEXT PRIMARY KEY, konto TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS aufgabe(abdruck TEXT PRIMARY KEY, konto TEXT NOT NULL, art TEXT NOT NULL, inhalt TEXT NOT NULL, bis REAL NOT NULL);
-CREATE TABLE IF NOT EXISTS fehlversuch(konto TEXT NOT NULL, zeit REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS fehlversuch(konto TEXT NOT NULL, zeit REAL NOT NULL, art TEXT NOT NULL DEFAULT 'app');
 CREATE TABLE IF NOT EXISTS geraet(abdruck TEXT PRIMARY KEY, konto TEXT NOT NULL, zeit REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS ruecksetzung(konto TEXT PRIMARY KEY, zeit REAL NOT NULL, ab REAL NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS ereignis(id INTEGER PRIMARY KEY, zeit REAL NOT NULL, konto TEXT NOT NULL, wer TEXT NOT NULL, art TEXT NOT NULL, text TEXT NOT NULL DEFAULT '');
@@ -49,7 +51,8 @@ CREATE INDEX IF NOT EXISTS ereignis_konto ON ereignis(konto, zeit);
 CREATE TABLE IF NOT EXISTS webseite(id TEXT PRIMARY KEY, name TEXT NOT NULL, ziele TEXT NOT NULL, geheim TEXT NOT NULL DEFAULT '', darf TEXT NOT NULL DEFAULT '', stark INTEGER NOT NULL DEFAULT 0, ohne_pkce INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS weiter(abdruck TEXT PRIMARY KEY, webseite TEXT NOT NULL, sitzung TEXT NOT NULL, ziel TEXT NOT NULL, pruefwort TEXT NOT NULL, nonce TEXT NOT NULL, umfang TEXT NOT NULL, bis REAL NOT NULL, kind TEXT NOT NULL DEFAULT '');
 """
-SPALTEN = {"konto": ("sprache TEXT NOT NULL DEFAULT 'de'", "bild TEXT NOT NULL DEFAULT ''", "ziel TEXT NOT NULL DEFAULT ''", "brief REAL NOT NULL DEFAULT 0"),
+SPALTEN = {"fehlversuch": ("art TEXT NOT NULL DEFAULT 'app'",),
+           "konto": ("anwaerter TEXT NOT NULL DEFAULT ''", "sprache TEXT NOT NULL DEFAULT 'de'", "bild TEXT NOT NULL DEFAULT ''", "ziel TEXT NOT NULL DEFAULT ''", "brief REAL NOT NULL DEFAULT 0"),
            "sitzung": ("nr TEXT NOT NULL DEFAULT ''", "zeit REAL NOT NULL DEFAULT 0", "gesehen REAL NOT NULL DEFAULT 0", "geraet TEXT NOT NULL DEFAULT ''", "kennzeichen TEXT NOT NULL DEFAULT ''",
                        "frisch REAL NOT NULL DEFAULT 0", "stark REAL NOT NULL DEFAULT 0", "halb INTEGER NOT NULL DEFAULT 0", "dauer REAL NOT NULL DEFAULT 0", "webseite TEXT NOT NULL DEFAULT ''",
                        "eltern TEXT NOT NULL DEFAULT ''", "umfang TEXT NOT NULL DEFAULT ''"),
@@ -208,14 +211,22 @@ class Zugang:
         if self.uhr() - k["s_frisch"] > FRISCH:
             raise Nein(403, "frisch")
 
-    def _versuch(self, kid):
-        """Eigene Buchung vor der Prüfung, damit auch viele gleichzeitige Versuche zählen."""
-        jetzt = self.uhr()
+    def _versuch(self, k, was):
+        """Eigene Buchung vor der Prüfung, damit auch viele gleichzeitige Versuche zählen. Gibt ihre Nummer, ein richtiger Code nimmt sie zurück.
+        Geräte, die das Konto schon kennt, zählen für sich: Wer von anderswo rät, sperrt den Menschen an seinem Handy nicht aus."""
+        jetzt, kid = self.uhr(), k["id"]
         with self.db() as c:
-            c.execute("DELETE FROM fehlversuch WHERE zeit<?", (jetzt - 3600,))
-            if c.execute("SELECT count(*) FROM fehlversuch WHERE konto=?", (kid,)).fetchone()[0] >= FEHLER_JE_STUNDE:
-                raise Nein(429, "versuche")
-            c.execute("INSERT INTO fehlversuch VALUES(?,?)", (kid, jetzt))
+            kennt = was == "app" and k["s_kennzeichen"] and c.execute("SELECT 1 FROM geraet WHERE abdruck=? AND konto=?", (k["s_kennzeichen"], kid)).fetchone()
+            art = f"{was} {k['s_kennzeichen']}" if kennt else was
+            c.execute("DELETE FROM fehlversuch WHERE zeit<?", (jetzt - 30 * TAG,))
+            for zeit, zahl in FEHLER[was]:
+                if c.execute("SELECT count(*) FROM fehlversuch WHERE konto=? AND art=? AND zeit>?", (kid, art, jetzt - zeit)).fetchone()[0] >= zahl:
+                    raise Nein(429, "versuche")
+            if was != "neu" and c.execute("SELECT count(*) FROM fehlversuch WHERE konto=? AND art<>'neu' AND zeit>?", (kid, jetzt - TAG)).fetchone()[0] >= MELDEN_AB \
+                    and not c.execute("SELECT 1 FROM ereignis WHERE konto=? AND art='geraten' AND zeit>?", (kid, jetzt - TAG)).fetchone():
+                self._ereignis(c, kid, "geraten")
+                self._brief(c, kid, "geraten", {})
+            return c.execute("INSERT INTO fehlversuch(konto,zeit,art) VALUES(?,?,?)", (kid, jetzt, art)).lastrowid
 
     def _zu(self, zweck, text):
         """Verschlüsselt für die Datenbank. Der Schlüssel liegt daneben im «salz», das schützt eine einzeln weggekommene Datenbank, nicht den ganzen Server."""
@@ -256,7 +267,7 @@ class Zugang:
         """Jetzt ist jemand wirklich angemeldet. Kennt das Konto dieses Gerät noch nicht, geht eine Nachricht hinaus."""
         s, jetzt = c.execute("SELECT * FROM sitzung WHERE abdruck=?", (sid,)).fetchone(), self.uhr()
         if stark:
-            c.execute("DELETE FROM ruecksetzung WHERE konto=?", (kid,))      # wer den zweiten Faktor hat, braucht kein Zurücksetzen; fremde Anfragen enden so auch
+            self._hilfe_ende(c, kid)
         c.execute("DELETE FROM geraet WHERE zeit<?", (jetzt - 400 * TAG,))
         bekannt = s["kennzeichen"] and c.execute("SELECT 1 FROM geraet WHERE abdruck=?", (s["kennzeichen"],)).fetchone()
         erstes = not c.execute("SELECT 1 FROM ereignis WHERE konto=? AND art='angemeldet'", (kid,)).fetchone()
@@ -269,8 +280,7 @@ class Zugang:
     def bestaetigen(self, k, d, agent=""):
         """Zweiter Faktor beim Anmelden, oder nochmals für heikle Dinge. Ohne zweiten Faktor im Konto zählt ein neuer Mailcode."""
         art, kid = d.get("art"), k["id"]
-        if art in ("app", "not"):
-            self._versuch(kid)
+        versuch = self._versuch(k, art) if art in ("app", "not") else 0
         with self.db() as c:
             self._da(c, k)
             hat = self._hat(c, kid)
@@ -291,8 +301,10 @@ class Zugang:
             else:
                 raise Nein(400, "art")
             stark, jetzt = art != "code", self.uhr()
-            if art in ("app", "not"):
-                c.execute("DELETE FROM fehlversuch WHERE konto=?", (kid,))
+            if versuch:
+                c.execute("DELETE FROM fehlversuch WHERE rowid=?", (versuch,))
+            if stark:
+                self._hilfe_ende(c, kid)
             s = c.execute("SELECT * FROM sitzung WHERE abdruck=?", (k["s_abdruck"],)).fetchone()
             if not s:
                 raise Nein(401, "anmelden")
@@ -333,9 +345,22 @@ class Zugang:
         c.execute("UPDATE sitzung SET frisch=?, stark=? WHERE abdruck=?", (jetzt, jetzt, k["s_abdruck"]))
         if len(self._hat(c, k["id"])) == 1 and erster:
             self._sitzungen_weg(c, "konto=? AND webseite='' AND abdruck<>?", (k["id"], k["s_abdruck"]))
+            self._anwaerter(c, k)
         self._ereignis(c, k["id"], art, text)
         self._brief(c, k["id"], "faktor-neu", {"was": art})
         return {"notcodes": self._notcodes(c, k["id"])} if erster else {}
+
+    def _anwaerter(self, c, k):
+        """Erster zweiter Faktor in einem Admin-Konto: Admin bleibt nur, wer ihn in der Anmeldung mit der Einladung einrichtet. Sonst genügte das Postfach, um Admin zu werden."""
+        z = c.execute("SELECT rolle, anwaerter FROM konto WHERE id=?", (k["id"],)).fetchone()
+        if z["rolle"] == "admin" and z["anwaerter"] != k["s_abdruck"]:
+            self._kein_admin(c, k["id"])
+        c.execute("UPDATE konto SET anwaerter='' WHERE id=?", (k["id"],))
+
+    def _kein_admin(self, c, kid):
+        if c.execute("UPDATE konto SET rolle='mitglied', anwaerter='' WHERE id=? AND rolle='admin'", (kid,)).rowcount:
+            c.execute("DELETE FROM einladung WHERE von=? AND rolle='admin'", (kid,))
+            self._ereignis(c, kid, "rolle-zurueck")
 
     def _notcodes(self, c, kid):
         c.execute("DELETE FROM notcode WHERE konto=?", (kid,))
@@ -427,6 +452,8 @@ class Zugang:
 
     def _faktor_weg(self, c, k, art, text=""):
         if not self._hat(c, k["id"]):
+            if c.execute("SELECT 1 FROM konto WHERE id=? AND rolle='admin'", (k["id"],)).fetchone():
+                raise Nein(409, "admin-schritt")
             c.execute("DELETE FROM notcode WHERE konto=?", (k["id"],))
             c.execute("UPDATE sitzung SET stark=0 WHERE konto=?", (k["id"],))
         self._ereignis(c, k["id"], art, text)
@@ -446,7 +473,7 @@ class Zugang:
 
     def app_neu(self, k, code):
         self.frisch(k)
-        self._versuch(k["id"])
+        versuch = self._versuch(k, "neu")
         with self.db() as c:
             self._da(c, k)
             a = c.execute("SELECT * FROM aufgabe WHERE konto=? AND art='app' AND bis>=?", (k["id"], self.uhr())).fetchone()
@@ -455,7 +482,7 @@ class Zugang:
             c.execute("INSERT OR REPLACE INTO app VALUES(?,?,0,?)", (k["id"], a["inhalt"], self.uhr()))
             self._app_pruefen(c, k["id"], code)
             c.execute("DELETE FROM aufgabe WHERE abdruck=?", (a["abdruck"],))
-            c.execute("DELETE FROM fehlversuch WHERE konto=?", (k["id"],))
+            c.execute("DELETE FROM fehlversuch WHERE rowid=?", (versuch,))
             return self._faktor_neu(c, k, "app-neu")
 
     def _app_pruefen(self, c, kid, code):
@@ -515,6 +542,11 @@ class Zugang:
             self._ereignis(c, kid, "hilfe-ja" if ja else "hilfe-nein", wer=k["id"])
             self._brief(c, kid, "hilfe-ja" if ja else "hilfe-nein", {"ab": self.uhr() + WARTEN} if ja else {})
 
+    def _hilfe_ende(self, c, kid):
+        """Wer den zweiten Faktor hat, braucht kein Zurücksetzen. Fremde Anfragen enden so auch."""
+        if c.execute("DELETE FROM ruecksetzung WHERE konto=?", (kid,)).rowcount:
+            self._ereignis(c, kid, "hilfe-ende")
+
     def _hilfe_wirkt(self, c, kid):
         """Beim Anmelden mit dem Mailcode: Ist der Tag um, fallen die verlorenen Faktoren weg."""
         c.execute("DELETE FROM ruecksetzung WHERE zeit<?", (self.uhr() - 14 * TAG,))
@@ -526,6 +558,7 @@ class Zugang:
             c.execute(f"DELETE FROM {t} WHERE konto=?", (kid,))
         self._sitzungen_weg(c, "konto=?", (kid,))
         self._ereignis(c, kid, "zurueckgesetzt")
+        self._kein_admin(c, kid)
         self._brief(c, kid, "faktor-weg", {"was": "zurueckgesetzt"})
 
     # --- Mailadresse
@@ -558,13 +591,32 @@ class Zugang:
 
     def _mail_setzen(self, c, kid, mail):
         alt = c.execute("SELECT mail FROM konto WHERE id=?", (kid,)).fetchone()["mail"]
-        self._brief(c, kid, "mail-neu", {})               # an die alte Adresse, solange sie noch im Konto steht
+        wort = secrets.token_urlsafe(32)
+        self._brief(c, kid, "mail-neu", {"_wort": wort})  # an die alte Adresse, solange sie noch im Konto steht
+        c.execute("INSERT INTO aufgabe VALUES(?,?,'mailzurueck',?,?)", (self.abdruck("mailzurueck", wort), kid, alt, self.uhr() + ZURUECK))
         self._post_weg(c, alt)
         try:
             c.execute("UPDATE konto SET mail=? WHERE id=?", (mail, kid))
         except sqlite3.IntegrityError:
             raise Nein(409, "vergeben") from None
         self._ereignis(c, kid, "mail-neu")
+
+    def mail_zurueck(self, wort):
+        """«Das war ich nicht» aus der Mail an die alte Adresse: Sie gilt wieder, und alle Geräte sind abgemeldet. Der zweite Faktor bleibt, mehr bekommt niemand nur mit dem alten Postfach."""
+        with self.db() as c:
+            a = c.execute("SELECT * FROM aufgabe WHERE abdruck=? AND art='mailzurueck' AND bis>=?", (self.abdruck("mailzurueck", self._einfach(wort, 100)), self.uhr())).fetchone()
+            if not a:
+                raise Nein(404, "link")
+            kid = a["konto"]
+            jetzt_mail = c.execute("SELECT mail FROM konto WHERE id=?", (kid,)).fetchone()["mail"]
+            self._post_weg(c, jetzt_mail)
+            try:
+                c.execute("UPDATE konto SET mail=? WHERE id=?", (a["inhalt"], kid))
+            except sqlite3.IntegrityError:
+                raise Nein(409, "vergeben") from None
+            c.execute("DELETE FROM aufgabe WHERE konto=? AND art IN ('mail','mailzurueck')", (kid,))      # auch spätere Wechsel, die jemand hinterher gemacht hat
+            self._sitzungen_weg(c, "konto=?", (kid,))
+            self._ereignis(c, kid, "mail-zurueck")
 
     def profil(self, k, d):
         """Name, Sprache, und fürs Bild oben rechts: Bild und Profilseite, beides nur von den eigenen Webseiten."""
