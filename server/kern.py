@@ -4,15 +4,19 @@
 """Kleiner Server fürs Netzwerk: Anmeldung, eigene Webseiten, Fotoalben (Entwurf, nicht in Betrieb).
 
 Eine Anmeldung für alles, was das Wiki nicht kann:
-  Anmeldung   nur auf Einladung, mit Einmal-Code per Mail. Kein Passwort, keine Cookies. Gilt 28 Tage.
+  Anmeldung   nur auf Einladung, mit Passkey oder Einmal-Code per Mail. Kein Passwort, keine Cookies. Gilt 28 Tage.
+  Zugang      zweiter Faktor, Geräte, verlorener Zugang, Anmelden für andere Webseiten: zugang.py
+  Nachrichten alle Mails, Deutsch und Englisch: briefe.py
   Webseiten   in der Werkstatt gebaute Seiten sichern und zeigen, öffentlich unter /s/<name>.
               Öffentlich wird eine Seite erst, wenn jemand mit der Rolle «admin» sie freigibt.
   Fotoalben   ein Album je Veranstaltung, nur für Angemeldete. Jede Person kann jedes Foto sofort sperren.
 
-Nur Standardbibliothek, dazu Pillow für Fotos. Lauscht nur auf 127.0.0.1, davor steht Caddy mit Verschlüsselung.
+Dazu braucht er Pillow für Fotos, cryptography für Unterschriften und qrcode, alles aus Ubuntu. Lauscht nur auf 127.0.0.1, davor steht Caddy mit Verschlüsselung.
     kern.py dienst                       startet (Einstellungen aus der Umgebung, siehe EINSTELLUNG)
     kern.py einladen [--admin]           gibt einen Einladungscode aus (für die erste Person)
     kern.py code <mail>                  gibt einen Anmeldecode aus, solange noch kein Mailversand eingerichtet ist
+    kern.py zuruecksetzen <mail>         nimmt den zweiten Faktor weg, wenn der einzige Admin alles verloren hat
+    kern.py webseite …                   wer diese Anmeldung benutzen darf: liste, neu <id> <name> <rücksprung…>, weg <id>
     kern.py loeschen <mail>              löscht ein Konto mit allem, wenn ein Mensch darum bittet und nicht selbst hineinkommt
     kern.py sichern <ordner>             sichert Datenbank und Dateien, behält die Stände der letzten 14 Tage
     kern.py zurueckspielen <stand>       holt eine Sicherung zurück (Dienst vorher anhalten); Sperren und Löschungen von danach bleiben gültig
@@ -22,6 +26,7 @@ import base64
 import contextlib
 import hashlib
 import hmac
+import html
 import io
 import ipaddress
 import json
@@ -35,12 +40,16 @@ import sys
 import threading
 import time
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
-FASSUNG = "0.3"
-TAG = 86400
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import briefe  # noqa: E402
+from zugang import FAKTOREN, FRISCH, STARK, TAG, Nein, OauthNein, Zugang, geraet_name  # noqa: E402
+
+FASSUNG = "0.4"
 GILT_ANMELDUNG = 28 * TAG        # Entscheid der Produktverantwortung: vier Wochen
 GILT_CODE = 60 * 60
 GILT_EINLADUNG = 30 * TAG
@@ -48,6 +57,9 @@ GILT_EINLADUNG = 30 * TAG
 # Mails je Adresse: die ersten drei in einer Stunde mit einer Minute Abstand, danach alle 20 Minuten. Kommt keine neue, liegt also immer
 # schon eine gültige im Postfach, auch wenn Fremde für diese Adresse bestellen.
 ABSTAND_CODE = (60, 60, 60, 20 * 60)
+FREMDE_AM_TAG = 100              # so viele Mails am Tag an Menschen ohne Konto, je Adresse höchstens eine in der Woche
+GILT_BRIEF = 3 * TAG             # so lange versucht er es mit allen anderen Nachrichten
+ABSTAND_NEUES = TAG / 2          # «Neu in deinem Profil» höchstens zweimal am Tag
 GLEICH_LANG = 0.3                # so lange dauert jede Antwort auf eine Code-Anfrage, damit auch die Zeit nichts verrät
 EINLADUNGEN = 3                  # je Mitglied in 30 Tagen, offene und eingelöste zusammen, Vorschlag
 MAX_SEITE = 30_000_000
@@ -70,7 +82,7 @@ _TEIL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
 MAIL = re.compile(rf"(?=[^@]{{1,64}}@.{{1,190}}$)[a-z0-9_+'-]+(?:\.[a-z0-9_+'-]+)*@(?:{_TEIL}\.)+(?:[a-z]{{2,24}}|xn--[a-z0-9-]{{2,40}}[a-z0-9])", re.ASCII)
 NAME_SEITE = re.compile(r"[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])")
 ALBUM = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,79})")
-VERGEBEN = {"admin", "api", "teikei", "login", "anmelden", "stand", "wiki", "agora", "hilfe", "konto"}
+VERGEBEN = {"admin", "api", "teikei", "login", "anmelden", "stand", "wiki", "agora", "hilfe", "konto", "oauth"}
 
 # Seiten von Menschen sind still: kein Skript, keine Verbindung, kein Formular, keine Weiterleitung von selbst. So sieht der Admin genau das,
 # was alle sehen, und die Seite kann nichts hinaussenden. Nur Bilder und Schrift dürfen aus dem Wiki kommen.
@@ -85,16 +97,21 @@ def _beilage(name):
         return f.read()
 
 
-VERWALTUNG, SCHRIFT = _beilage("verwaltung.html"), _beilage("geologica.woff2")
-_skript = base64.b64encode(hashlib.sha256(re.search(rb"<script>(.*?)</script>", VERWALTUNG, re.S)[1]).digest()).decode()
-SPERRE_VERWALTUNG = (f"default-src 'none'; script-src 'sha256-{_skript}'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-src {{seiten}}; "
-                     "form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
+def _sperre(seite):
+    """Nur das eine Skript, das in der Seite steht, und keine fremde Adresse."""
+    skript = base64.b64encode(hashlib.sha256(re.search(rb"<script>(.*?)</script>", seite, re.S)[1]).digest()).decode()
+    return f"default-src 'none'; script-src 'sha256-{skript}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+
+
+VERWALTUNG, ANMELDEN, SCHRIFT, BILD = _beilage("verwaltung.html"), _beilage("anmelden.html"), _beilage("geologica.woff2"), _beilage("willkommen.webp")
+SPERRE_VERWALTUNG, SPERRE_ANMELDEN = "frame-src {seiten}; " + _sperre(VERWALTUNG), _sperre(ANMELDEN)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS konto(id TEXT PRIMARY KEY, mail TEXT NOT NULL UNIQUE, name TEXT NOT NULL, rolle TEXT NOT NULL, zeit REAL NOT NULL,
   eingeladen_von TEXT NOT NULL DEFAULT '', ja TEXT NOT NULL DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS einladung(abdruck TEXT PRIMARY KEY, von TEXT NOT NULL, rolle TEXT NOT NULL, bis REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS code(abdruck TEXT PRIMARY KEY, mail TEXT NOT NULL, bis REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS fremdbrief(abdruck TEXT PRIMARY KEY, zeit REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS codezahl(mail TEXT NOT NULL, zeit REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS sitzung(abdruck TEXT PRIMARY KEY, konto TEXT NOT NULL, bis REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS seite(name TEXT PRIMARY KEY, konto TEXT NOT NULL, titel TEXT NOT NULL, stand TEXT NOT NULL, fassung TEXT NOT NULL,
@@ -112,14 +129,6 @@ CREATE TABLE IF NOT EXISTS post(id INTEGER PRIMARY KEY, an TEXT NOT NULL, code T
 SICHTBAR = "NOT EXISTS(SELECT 1 FROM sperre WHERE sperre.foto=foto.id) AND foto.konto NOT IN (SELECT id FROM konto WHERE rolle='aus')"
 
 
-class Nein(Exception):
-    """Abgelehnt: Statuszahl und kurzer Name des Grundes."""
-
-    def __init__(self, zahl, grund):
-        super().__init__(grund)
-        self.zahl, self.grund = zahl, grund
-
-
 def einstellung():
     u = os.environ.get
     return {
@@ -131,6 +140,10 @@ def einstellung():
         "herkunft": [h for h in u("TEIKEI_HERKUNFT", "https://wiki.teikei.us").split() if h],
         "smtp": u("TEIKEI_SMTP", ""), "smtp_port": int(u("TEIKEI_SMTP_PORT", "587")),
         "smtp_name": u("TEIKEI_SMTP_NAME", ""), "smtp_wort": u("TEIKEI_SMTP_WORT", ""),
+        "absender": u("TEIKEI_ABSENDER", ""),              # leer: dieselbe Adresse wie die Anmeldung am Postfach
+        "rp": u("TEIKEI_PASSKEY_ADRESSE", ""),             # leer: die Adresse des Servers. Wechselt sie, gelten alte Passkeys nicht mehr
+        "hilfe": u("TEIKEI_HILFE", "https://wiki.teikei.us/{sprache}/home/mitschreiben"),
+        "logo": u("TEIKEI_LOGO", "https://wiki.teikei.us/home/logo/teikei-favicon-180.png"),
     }
 
 
@@ -148,13 +161,37 @@ def mail_rein(w):
     return w
 
 
+def stil_texte(stil):
+    """Jeder Text in Anführungszeichen aus einem Stil, egal in welcher Eigenschaft oder Variable, dazu alles aus @counter-style und die Namen in attr()."""
+    texte, namen = [], set()
+    for s in dict.fromkeys((stil, html.unescape(stil))):     # in gezeichneten Bildern (SVG) löst der Browser Zeichen wie &quot; auch im Stil auf
+        for z in re.finditer(r"/\*.*?(?:\*/|\Z)|\"((?:\\.|[^\"\\\n])*)(?:\"|\n|\Z)|'((?:\\.|[^'\\\n])*)(?:'|\n|\Z)", s, re.S):
+            w = z[1] if z[1] is not None else z[2]
+            if w:
+                texte.append(entwertet(w))
+        ohne = entwertet(re.sub(r"/\*.*?(?:\*/|\Z)", " ", s, flags=re.S))
+        texte += re.findall(r"@counter-style([^}]*)", ohne, re.I)
+        namen |= {n.lower() for n in re.findall(r"attr\(\s*([\w|-]+)", ohne, re.I)}
+    return texte, namen
+
+
+def entwertet(w):
+    """Löst die Schreibweisen mit umgekehrtem Strich auf, mit denen sich Text im Stil verstecken lässt."""
+    def eins(m):
+        if m[1]:
+            n = int(m[1], 16)
+            return chr(n) if 0 < n < 0x110000 and not 0xD800 <= n < 0xE000 else "\ufffd"
+        return "" if m[2] == "\n" else m[2]
+    return re.sub(r"\\(?:([0-9a-fA-F]{1,6})\s?|(.))", eins, w, flags=re.S)
+
+
 class _Lesen(HTMLParser):
     """Titel und Stammdaten (script id="stammdaten") aus einer gesicherten Seite der Werkstatt."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.wo, self.titel, self.stammdaten, self.aktiv, self.stil = "", "", "", False, ""
-        self.texte, self.links = [], []
+        self.texte, self.links, self.angaben = [], [], []
 
     def handle_starttag(self, tag, attrs):
         a = {n: w or "" for n, w in attrs}
@@ -162,10 +199,12 @@ class _Lesen(HTMLParser):
         if (tag in VERBOTEN or tag == "script" and a.get("type", "").strip().lower() != "application/json" or tag == "meta" and "http-equiv" in a
                 or any(n.startswith("on") or n == "srcdoc" or re.sub(r"[\x00-\x20]", "", w).lower().startswith(("javascript:", "vbscript:", "data:text")) for n, w in a.items())):
             self.aktiv = True
-        self.texte += [a[n] for n in ("alt", "title", "aria-label") if a.get(n, "").strip()]
+        self.texte += [a[n] for n in ("alt", "title", "aria-label", "label", "placeholder", "summary") if a.get(n, "").strip()]
         self.links += [w for n, w in a.items() if n in ("href", "xlink:href") and not w.startswith("#")]
+        self.angaben += [(n, w) for n, w in a.items() if w.strip()]
+        self.stil += "\n" + a.get("style", "")
         if tag == "style":
-            self.wo = "stil"
+            self.wo, self.stil = "stil", self.stil + "\n"
         elif tag == "script":
             self.wo = "nichts"
         if tag == "title" and not self.titel:
@@ -185,13 +224,22 @@ class _Lesen(HTMLParser):
             self.texte.append(d)
 
     def inhalt(self):
-        """Der ganze Text und alle Links, auch was nur am Handy, erst später oder aus dem Stil erscheint."""
-        stil = [re.sub(r"\\([0-9a-fA-F]{1,6})\s?", lambda m: chr(int(m[1], 16)) if 0 < int(m[1], 16) < 0x110000 else "", x[1:-1]) for z in re.findall(r"content\s*:([^;}]*)", self.stil, re.I) for x in re.findall(r"\"[^\"]*\"|'[^']*'", z)]
-        ein = lambda l, n: [x for x in dict.fromkeys(einfach(t, 2000) for t in l) if x][:n]      # noqa: E731, E741
-        return {"texte": ein([self.titel, *self.texte, *stil], 2000), "links": ein(self.links, 500)}
+        """Der ganze Text und alle Links, auch was nur am Handy, erst später oder aus dem Stil erscheint. Was nicht mehr Platz hat, steht als Zahl da."""
+        stil, namen = stil_texte(self.stil)
+        stil += [w for n, w in self.angaben if n in namen]
+
+        def ein(liste, hoechstens):
+            alle = [x for x in dict.fromkeys(einfach(t, 10**9) for t in liste) if x]
+            return [x if len(x) <= 2000 else f"{x[:2000]} … [+{len(x) - 2000}]" for x in alle[:hoechstens]], max(0, len(alle) - hoechstens)
+        texte, mehr = ein([self.titel, *self.texte, *stil], 5000)
+        links, mehr_links = ein(self.links, 1000)
+        return {"texte": texte, "links": links, "gekuerzt": mehr + mehr_links + sum(len(t) > 2000 and t.endswith("]") for t in texte)}
 
 
-class Kern:
+class Kern(Zugang):
+    GILT_ANMELDUNG = GILT_ANMELDUNG
+    _einfach = staticmethod(einfach)
+
     def __init__(self, e, uhr=time.time):
         self.e, self.uhr = e, uhr
         for o in ("seiten", "fotos"):
@@ -204,6 +252,7 @@ class Kern:
         self.bilder = threading.BoundedSemaphore(2)      # Bilder rechnen braucht viel Speicher
         with self.db() as c:
             c.executescript(SCHEMA)
+            self._zugang_start(c)
 
     def _salz(self):
         p = os.path.join(self.e["ordner"], "salz")
@@ -285,33 +334,54 @@ class Kern:
         z = c.execute("SELECT * FROM konto WHERE id=? AND rolle<>'aus'", (k["id"],)).fetchone()
         if not z:
             raise Nein(401, "anmelden")
+        if "echt" in k.keys() and k["rolle"] != k["echt"]:       # Admin ohne frischen zweiten Faktor: auch hier nur wie ein Mitglied
+            z = {**z, "rolle": k["rolle"]}
         return z
 
-    def code(self, mail, einladung="", selbst=False):
+    def code(self, mail, einladung="", selbst=False, sprache=""):
         """Legt einen Code in die Post. Die Antwort ist immer gleich, damit niemand erfährt, wer ein Konto hat."""
         mail, jetzt = mail_rein(mail), self.uhr()
         wort = f"{secrets.randbelow(10**12):012d}"
         with self.db() as c:
             c.execute("DELETE FROM codezahl WHERE zeit<?", (jetzt - 3600,))
             c.execute("DELETE FROM code WHERE bis<?", (jetzt,))
+            c.execute("DELETE FROM post WHERE bis<?", (jetzt,))
             if not selbst:
-                k = c.execute("SELECT rolle FROM konto WHERE mail=?", (mail,)).fetchone()
-                if k and k["rolle"] == "aus" or not k and not self._einladung(c, einladung):
+                k = c.execute("SELECT rolle, sprache FROM konto WHERE mail=?", (mail,)).fetchone()
+                sprache = sprache if sprache in ("de", "en") else k["sprache"] if k else "de"
+                if k and k["rolle"] == "aus":
                     return None
+                if not k and not self._einladung(c, einladung):
+                    return self._ohne_konto(c, mail, sprache)
                 n, letzte = c.execute("SELECT count(*), max(zeit) FROM codezahl WHERE mail=?", (mail,)).fetchone()
                 if n and jetzt - letzte < ABSTAND_CODE[min(n, len(ABSTAND_CODE)) - 1]:
                     return None                          # der letzte Code gilt noch, mindestens 40 Minuten
                 c.execute("INSERT INTO codezahl VALUES(?,?)", (mail, jetzt))
-                c.execute("INSERT INTO post(an,code,bis) VALUES(?,?,?)", (mail, wort, jetzt + GILT_CODE))
+                c.execute("INSERT INTO post(an,code,bis,sprache) VALUES(?,?,?,?)", (mail, wort, jetzt + GILT_CODE, sprache))
             c.execute("INSERT INTO code VALUES(?,?,?)", (self.abdruck("code", mail, wort), mail, jetzt + GILT_CODE))
         return wort if selbst else None
 
-    def anmelden(self, mail, code, einladung="", name=""):
-        mail, jetzt = mail_rein(mail), self.uhr()
+    def _ohne_konto(self, c, mail, sprache):
+        """Auch wer kein Konto hat, bekommt eine Antwort ins Postfach, auf der Seite sagen wir es nie. Gemerkt ist nur ein Abdruck der Adresse, eine Woche lang."""
+        jetzt, ab = self.uhr(), self.abdruck("fremd", mail)
+        c.execute("DELETE FROM fremdbrief WHERE zeit<?", (jetzt - 7 * TAG,))
+        if (c.execute("SELECT 1 FROM fremdbrief WHERE abdruck=?", (ab,)).fetchone()
+                or c.execute("SELECT count(*) FROM fremdbrief WHERE zeit>?", (jetzt - TAG,)).fetchone()[0] >= FREMDE_AM_TAG):
+            return
+        c.execute("INSERT INTO fremdbrief VALUES(?,?)", (ab, jetzt))
+        c.execute("INSERT INTO post(an,code,bis,art,sprache) VALUES(?,'',?,'ohne-konto',?)", (mail, jetzt + GILT_CODE, sprache))
+
+    def _mailcode(self, c, mail, code):
         code = re.sub(r"[^0-9]", "", einfach(code, 40))
+        if not c.execute("SELECT 1 FROM code WHERE abdruck=? AND bis>=?", (self.abdruck("code", mail, code), self.uhr())).fetchone():
+            raise Nein(401, "code")
+        self._post_weg(c, mail)
+
+    def anmelden(self, mail, code, einladung="", name="", sprache="", agent="", kennzeichen="", bleiben=True):
+        """Mit dem Code aus der Mail. Hat das Konto einen zweiten Faktor, ist die Anmeldung erst halb: Sie darf noch nichts, bis er bestätigt ist."""
+        mail, jetzt = mail_rein(mail), self.uhr()
         with self.db() as c:
-            if not c.execute("SELECT 1 FROM code WHERE abdruck=? AND bis>=?", (self.abdruck("code", mail, code), jetzt)).fetchone():
-                raise Nein(401, "code")
+            self._mailcode(c, mail, code)
             k = c.execute("SELECT * FROM konto WHERE mail=?", (mail,)).fetchone()
             if k and k["rolle"] == "aus":
                 raise Nein(403, "ausgeschlossen")
@@ -329,34 +399,59 @@ class Kern:
                 c.execute("DELETE FROM einladung WHERE abdruck=?", (e["abdruck"],))
             else:
                 kid = k["id"]
-            self._post_weg(c, mail)
-            c.execute("DELETE FROM sitzung WHERE bis<?", (jetzt,))
-            wort = secrets.token_urlsafe(32)
-            c.execute("INSERT INTO sitzung VALUES(?,?,?)", (self.abdruck("sitzung", wort), kid, jetzt + GILT_ANMELDUNG))
-        return {"schluessel": wort, "bis": int(jetzt + GILT_ANMELDUNG)}
+                self._hilfe_wirkt(c, kid)
+            if sprache in ("de", "en"):
+                c.execute("UPDATE konto SET sprache=? WHERE id=?", (sprache, kid))
+            self._sitzungen_weg(c, "bis<?", (jetzt,))
+            hat = self._hat(c, kid)
+            wort, bis, _ = self._sitzung_neu(c, kid, geraet_name(agent), kennzeichen, bleiben is not False, halb=bool(hat))
+        return {"schluessel": wort, "bis": int(bis), "halb": bool(hat), **({"faktoren": hat} if hat else {})}
 
     def _post_weg(self, c, mail):
-        for t, f in (("code", "mail"), ("codezahl", "mail"), ("post", "an")):
-            c.execute(f"DELETE FROM {t} WHERE {f}=?", (mail,))
+        for w in ("code WHERE mail=?", "codezahl WHERE mail=?", "post WHERE an=? AND art='code'"):
+            c.execute(f"DELETE FROM {w}", (mail,))
+
+    def _sitzungen_weg(self, c, wo, was):
+        """Beendet Anmeldungen und mit ihnen jeden Zugang, den andere Webseiten daraus haben."""
+        n = c.execute(f"DELETE FROM sitzung WHERE {wo}", was).rowcount
+        c.execute("DELETE FROM sitzung WHERE eltern<>'' AND eltern NOT IN (SELECT abdruck FROM sitzung)")
+        c.execute("DELETE FROM weiter WHERE sitzung NOT IN (SELECT abdruck FROM sitzung)")
+        return n
 
     def wer(self, wort):
+        """Das Konto zu einer Anmeldung, mit den Angaben der Anmeldung unter s_… . «rolle» ist, was sie gerade darf: Admin nur mit zweitem Faktor aus den letzten zwölf Stunden und nur auf dem Server selbst."""
         if wort:
+            jetzt = self.uhr()
             with self.db() as c:
-                k = c.execute("SELECT konto.* FROM sitzung JOIN konto ON konto.id=sitzung.konto WHERE abdruck=? AND bis>=? AND rolle<>'aus'", (self.abdruck("sitzung", wort), self.uhr())).fetchone()
+                k = c.execute("SELECT konto.*, sitzung.* FROM sitzung JOIN konto ON konto.id=sitzung.konto WHERE abdruck=? AND bis>=? AND rolle<>'aus'", (self.abdruck("sitzung", wort), jetzt)).fetchone()
+                if k and jetzt - k["gesehen"] > TAG:     # höchstens einmal am Tag, damit ein Mensch alte Geräte erkennt
+                    c.execute("UPDATE sitzung SET gesehen=? WHERE abdruck=?", (jetzt, k["abdruck"]))
             if k:
-                return k
+                spalten = [d for d in k.keys()]
+                n = spalten.index("abdruck")             # zuerst stehen die Spalten des Kontos, ab hier die der Anmeldung
+                d = {**dict(zip(spalten[:n], tuple(k)[:n])), **{"s_" + x: w for x, w in zip(spalten[n:], tuple(k)[n:])}}
+                d["echt"] = d["rolle"]
+                if d["rolle"] == "admin" and (jetzt - d["s_stark"] > STARK or d["s_webseite"] or d["s_halb"]):
+                    d["rolle"] = "mitglied"
+                return d
         raise Nein(401, "anmelden")
 
     def abmelden(self, konto, wort, ueberall=False):
         with self.db() as c:
             if ueberall:
-                c.execute("DELETE FROM sitzung WHERE konto=?", (konto["id"],))
+                self._sitzungen_weg(c, "konto=?", (konto["id"],))
+                self._ereignis(c, konto["id"], "ueberall-ab")
             else:
-                c.execute("DELETE FROM sitzung WHERE abdruck=?", (self.abdruck("sitzung", wort),))
+                self._sitzungen_weg(c, "abdruck=?", (self.abdruck("sitzung", wort),))
 
     def ich(self, k):
-        ja = json.loads(k["ja"])
-        return {"id": k["id"], "name": k["name"], "mail": k["mail"], "rolle": k["rolle"], "zustimmungen": {z: bool(ja.get(z)) for z in ZUSTIMMUNGEN}}
+        ja, d = json.loads(k["ja"]), {}
+        if "s_abdruck" in k.keys():
+            with self.db() as c:
+                d = {"faktoren": self._hat(c, k["id"]), "halb": bool(k["s_halb"]), "frisch": int(k["s_frisch"]), "stark": int(k["s_stark"]),
+                     "frisch_gilt": self.uhr() - k["s_frisch"] < FRISCH - 60, "stark_gilt": self.uhr() - k["s_stark"] < STARK - 60}
+        return {"id": k["id"], "name": k["name"], "mail": k["mail"], "rolle": k["echt"] if "echt" in k.keys() else k["rolle"], "sprache": k["sprache"], "bild": k["bild"], "ziel": k["ziel"],
+                "zustimmungen": {z: bool(ja.get(z)) for z in ZUSTIMMUNGEN}, **d}
 
     def zustimmen(self, k, neu):
         if not isinstance(neu, dict) or not neu or any(z not in ZUSTIMMUNGEN or not isinstance(w, bool) for z, w in neu.items()):
@@ -368,9 +463,10 @@ class Kern:
 
     def daten(self, k):
         """Alles, was der Server über diese Person weiss."""
+        ich = {**self.ich(k), **self.zugang(k), **self.geraete(k), **self.verlauf(k)}
         with self.db() as c:
             von = c.execute("SELECT name FROM konto WHERE id=?", (k["eingeladen_von"],)).fetchone()
-            return {**self.ich(k), "seit": int(k["zeit"]), "eingeladen_von": von["name"] if von else "",
+            return {**ich, "seit": int(k["zeit"]), "eingeladen_von": von["name"] if von else "",
                     "seiten": [self._seite(s, True) for s in c.execute("SELECT * FROM seite WHERE konto=?", (k["id"],))],
                     "fotos": [{"id": f["id"], "album": f["album"], "zeit": int(f["zeit"]), "gesperrt": bool(f["zu"])} for f in c.execute("SELECT *, EXISTS(SELECT 1 FROM sperre WHERE foto=id) zu FROM foto WHERE konto=?", (k["id"],))],
                     "gesperrt": [f["foto"] for f in c.execute("SELECT foto FROM sperre WHERE konto=?", (k["id"],))]}
@@ -378,8 +474,11 @@ class Kern:
     def menschen(self, k):
         self._admin(k)
         with self.db() as c:
-            return {"menschen": [{"id": m["id"], "name": m["name"], "mail": m["mail"], "rolle": m["rolle"], "seit": int(m["zeit"]), "eingeladen_von": m["von"] or "", "ich": m["id"] == k["id"]}
-                                 for m in c.execute("SELECT konto.*, von.name von FROM konto LEFT JOIN konto von ON von.id=konto.eingeladen_von ORDER BY konto.name COLLATE NOCASE")]}
+            alle = c.execute("""SELECT konto.*, von.name von, r.ab hilfe, EXISTS(SELECT 1 FROM schluessel WHERE konto=konto.id) OR EXISTS(SELECT 1 FROM app WHERE konto=konto.id) faktor
+                                FROM konto LEFT JOIN konto von ON von.id=konto.eingeladen_von LEFT JOIN ruecksetzung r ON r.konto=konto.id ORDER BY konto.name COLLATE NOCASE""").fetchall()
+            self._angesehen(c, k, [m["id"] for m in alle])
+            return {"menschen": [{"id": m["id"], "name": m["name"], "mail": m["mail"], "rolle": m["rolle"], "seit": int(m["zeit"]), "eingeladen_von": m["von"] or "", "ich": m["id"] == k["id"],
+                                  "faktor": bool(m["faktor"]), "hilfe": "" if m["hilfe"] is None else "laeuft" if m["hilfe"] else "wartet"} for m in alle]}
 
     def rolle(self, k, kid, rolle):
         """Rolle geben, nehmen oder jemanden ausschliessen («aus»): sofort abgemeldet, Seiten und Fotos unsichtbar, nichts gelöscht, jederzeit umkehrbar."""
@@ -395,16 +494,18 @@ class Kern:
             if rolle != "admin":                         # auch Einladungen mit mehr Rechten, die noch unterwegs sind
                 c.execute("DELETE FROM einladung WHERE von=? AND (rolle='admin' OR ?='aus')", (kid, rolle))
             if rolle == "aus":
-                c.execute("DELETE FROM sitzung WHERE konto=?", (kid,))
+                self._sitzungen_weg(c, "konto=?", (kid,))
+            self._ereignis(c, kid, "rolle-" + rolle, wer=k["id"])
 
     def _admin(self, k):
         if k["rolle"] != "admin":
-            raise Nein(403, "rolle")
+            raise Nein(403, "stark" if "echt" in k.keys() and k["echt"] == "admin" and not k["s_webseite"] else "rolle")
 
     def konto_loeschen(self, k):
         with self.db() as c:
-            if k["rolle"] == "admin" and c.execute("SELECT count(*) FROM konto WHERE rolle='admin'").fetchone()[0] < 2:
+            if [z["id"] for z in c.execute("SELECT id FROM konto WHERE rolle='admin'")] == [k["id"]]:
                 raise Nein(409, "letzter-admin")
+            self._brief(c, k["id"], "konto-weg", {})
             seiten, fotos = self._konto_weg(c, k["id"])
             self._merken(c, "konto", k["id"])
         for s in seiten:
@@ -427,9 +528,14 @@ class Kern:
         c.execute("DELETE FROM sperre WHERE konto=?", (kid,))
         c.execute("UPDATE konto SET eingeladen_von='' WHERE eingeladen_von=?", (kid,))
         c.execute("DELETE FROM einladung WHERE von=?", (kid,))
-        c.execute("DELETE FROM sitzung WHERE konto=?", (kid,))
+        self._sitzungen_weg(c, "konto=?", (kid,))
+        for t in (*FAKTOREN, "aufgabe", "fehlversuch", "geraet", "ruecksetzung", "ereignis"):
+            c.execute(f"DELETE FROM {t} WHERE konto=?", (kid,))
+        c.execute("UPDATE ereignis SET wer='' WHERE wer=?", (kid,))
+        c.execute("DELETE FROM nachricht WHERE art='zugang-verloren' AND bezug=?", (kid,))
         for m in mail:
             self._post_weg(c, m)
+            c.execute("DELETE FROM post WHERE an=? AND art<>'konto-weg'", (m,))
         c.execute("DELETE FROM konto WHERE id=?", (kid,))
         return seiten, fotos
 
@@ -674,7 +780,18 @@ class Kern:
         self.weg("fotos", fid)
 
     def _melden(self, c, konto, art, bezug, text=""):
+        """Nachricht ins Profil. Wer Mails erlaubt hat, bekommt dazu einen Hinweis ohne Inhalt."""
         c.execute("INSERT INTO nachricht(konto,art,bezug,zeit,text) VALUES(?,?,?,?,?)", (konto, art, bezug, self.uhr(), text))
+        z = c.execute("SELECT ja, brief FROM konto WHERE id=?", (konto,)).fetchone()
+        if z and json.loads(z["ja"]).get("mail") and self.uhr() - z["brief"] > ABSTAND_NEUES:
+            c.execute("UPDATE konto SET brief=? WHERE id=?", (self.uhr(), konto))
+            self._brief(c, konto, "neues", {})
+
+    def _brief(self, c, kid, art, daten):
+        """Systemnachricht an ein Konto, in seiner Sprache."""
+        k = c.execute("SELECT mail, sprache, ziel FROM konto WHERE id=?", (kid,)).fetchone()
+        c.execute("DELETE FROM post WHERE bis<?", (self.uhr(),))      # auch solange noch kein Mailversand eingerichtet ist
+        c.execute("INSERT INTO post(an,code,bis,art,sprache,daten) VALUES(?,'',?,?,?,?)", (k["mail"], self.uhr() + (GILT_CODE if art == "konto-weg" else GILT_BRIEF), art, k["sprache"], json.dumps({"zeit": self.uhr(), **daten, "_ziel": k["ziel"]})))
 
     def nachrichten(self, k, gelesen=False):
         with self.db() as c:
@@ -706,7 +823,7 @@ class Kern:
             briefe = c.execute("SELECT * FROM post WHERE frei_ab<=? ORDER BY id LIMIT 50", (jetzt,)).fetchall()
         for b in briefe:
             try:
-                (senden or self._smtp)(b["an"], b["code"])
+                senden(b["an"], b["code"]) if senden else self._smtp(b["an"], b["code"], b["art"], b["sprache"], json.loads(b["daten"]))
             except Exception as f:                       # ein kaputter Brief darf die anderen nie aufhalten
                 print(f"post: {type(f).__name__}", file=sys.stderr, flush=True)      # ohne Adresse und Inhalt
                 with self.db() as c:
@@ -715,14 +832,18 @@ class Kern:
                 with self.db() as c:
                     c.execute("DELETE FROM post WHERE id=?", (b["id"],))
 
-    def _smtp(self, an, code):
-        e, m = self.e, EmailMessage()
-        code = " ".join(code[i:i + 3] for i in range(0, 12, 3))
-        m["From"], m["To"] = f"TEIKEI <{e['smtp_name']}>", an
-        m["Subject"] = f"{code} ist dein Code für TEIKEI"
-        m["Auto-Submitted"] = "auto-generated"
-        m.set_content(f"Dein Code für die Anmeldung: {code}\n\nEr gilt eine Stunde. Hast du ihn nicht bestellt, musst du nichts tun.\n\n"
-                      f"Your sign-in code: {code}\n\nIt is valid for one hour. If you did not ask for it, you can ignore this mail.\n")
+    def _smtp(self, an, code, art="code", sprache="de", daten=None):
+        e, m, daten = self.e, EmailMessage(), dict(daten or {})
+        ziel = daten.pop("_ziel", "")
+        betreff, text, seite = briefe.brief(art, sprache, {**daten, **({"code": code} if code else {})},
+                                            {"konto": e["adresse"] + "/konto", "profil": ziel or e["adresse"] + "/konto", "hilfe": e["hilfe"].format(sprache=sprache), "logo": e["logo"]})
+        absender = e.get("absender") or e["smtp_name"]
+        m["From"], m["To"], m["Subject"] = f"TEIKEI <{absender}>", an, betreff
+        m["Date"], m["Message-ID"] = formatdate(), make_msgid(domain=absender.partition("@")[2])
+        m["Auto-Submitted"], m["X-Auto-Response-Suppress"] = "auto-generated", "All"      # keine Abwesenheitsnotizen zurück
+        m["Content-Language"] = sprache
+        m.set_content(text)
+        m.add_alternative(seite, subtype="html")
         with self._postfach() as s:
             s.send_message(m)
 
@@ -844,6 +965,9 @@ def zurueckspielen(e, stand):
             fort = {z["was"] for z in neu.execute("SELECT was FROM geloescht")}
             konten = neu.execute("SELECT rolle, ja, id FROM konto").fetchall()
             zu = neu.execute("SELECT name FROM seite WHERE gezeigt=''").fetchall()
+            tabellen = {z[0] for z in neu.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            zugang = {t: [tuple(z) for z in neu.execute(f"SELECT * FROM {t}")] for t in FAKTOREN} if tabellen >= set(FAKTOREN) else None
+            namen = neu.execute("SELECT mail, name, sprache, bild, ziel, id FROM konto").fetchall() if zugang is not None else []
             neu.close()
         except sqlite3.Error as f:
             print(f"Ein neuerer Stand ist nicht lesbar, Sperren daraus fehlen: {type(f).__name__}", file=sys.stderr)
@@ -854,6 +978,12 @@ def zurueckspielen(e, stand):
             c.executemany("INSERT OR IGNORE INTO sperre SELECT ?1, ?2 WHERE EXISTS(SELECT 1 FROM foto WHERE id=?1)", [(z["foto"], z["konto"]) for z in sperren])
             c.executemany("INSERT OR IGNORE INTO sperrbild VALUES(?)", [(z["bild"],) for z in bilder])
             c.executemany("UPDATE konto SET rolle=?, ja=? WHERE id=?", [tuple(z) for z in konten])       # Rechte und Zustimmungen, wie zuletzt
+            c.executemany("UPDATE OR IGNORE konto SET mail=?, name=?, sprache=?, bild=?, ziel=? WHERE id=?", [tuple(z) for z in namen])
+            for t, zeilen in (zugang or {}).items():     # ein entfernter Passkey lebt nicht wieder auf, ein neuer geht nicht verloren
+                c.executemany(f"DELETE FROM {t} WHERE konto=?", [(z["id"],) for z in konten])
+                for z in zeilen:
+                    c.execute(f"INSERT OR IGNORE INTO {t} VALUES({','.join('?' * len(z))})", z)
+                c.execute(f"DELETE FROM {t} WHERE konto NOT IN (SELECT id FROM konto)")
             c.executemany("UPDATE seite SET gezeigt='', stand='entwurf' WHERE name=?", [tuple(z) for z in zu])      # zurückgezogen bleibt zurückgezogen
             for z in c.execute("SELECT id FROM konto").fetchall():
                 if k.abdruck("geloescht", "konto", z["id"]) in fort:
@@ -869,7 +999,7 @@ def zurueckspielen(e, stand):
                     weg += [("seiten", x) for x in {z["fassung"], z["gezeigt"]} - {""}]
             c.executemany("INSERT OR IGNORE INTO geloescht VALUES(?,?)", [(x, k.uhr()) for x in fort])
     with k.db() as c:                                    # alte Anmeldungen, Codes und Einladungen leben nicht wieder auf
-        for t in ("sitzung", "code", "codezahl", "post", "einladung"):
+        for t in ("sitzung", "code", "codezahl", "post", "einladung", "aufgabe", "weiter", "ruecksetzung", "fehlversuch"):
             c.execute(f"DELETE FROM {t}")
     for art, x in weg:
         k.weg(art, x)
@@ -967,7 +1097,9 @@ class Annahme(BaseHTTPRequestHandler):
         self.send_response(zahl)
         h = {"Content-Type": art, "Content-Length": str(os.fstat(datei.fileno()).st_size if datei else len(daten)), "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
              "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", "Vary": "Origin", **(kopf or {})}
-        if self.headers.get("Origin") in self.kern.e["herkunft"]:
+        if self.kern.e["adresse"].startswith("https://"):
+            h["Strict-Transport-Security"] = "max-age=31536000"
+        if self.darf_fragen():
             h.update({"Access-Control-Allow-Origin": self.headers["Origin"], "Access-Control-Allow-Headers": "Authorization, Content-Type",
                       "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE", "Access-Control-Max-Age": "600"})
         for n, w in h.items():
@@ -984,6 +1116,15 @@ class Annahme(BaseHTTPRequestHandler):
                     self.wfile.write(stueck)
             else:
                 self.wfile.write(daten)
+
+    def darf_fragen(self):
+        """Aus dem Browser: das Wiki, und für die Anmeldung und mit ihrem Zugang die Webseiten auf der Liste."""
+        h, weg = self.headers.get("Origin"), urlsplit(self.path).path
+        if not h:
+            return False
+        if weg.startswith(("/oauth/", "/.well-known/", "/api/")):
+            return h in self.kern.e["herkunft"] or h in self.kern.herkuenfte()
+        return h in self.kern.e["herkunft"]
 
     def koerper(self, hoechstens):
         try:
@@ -1025,7 +1166,7 @@ class Annahme(BaseHTTPRequestHandler):
             try:
                 zahl, inhalt, art, kopf = self.weg()
             except Nein as n:
-                zahl, inhalt, art, kopf = n.zahl, {"ok": False, "fehler": n.grund}, "application/json; charset=utf-8", None
+                zahl, inhalt, art, kopf = n.zahl, {"error": n.grund} if isinstance(n, OauthNein) else {"ok": False, "fehler": n.grund}, "application/json; charset=utf-8", None
             except (ConnectionError, TimeoutError):
                 raise
             except Exception as f:
@@ -1085,6 +1226,16 @@ class Annahme(BaseHTTPRequestHandler):
             return 200, daten, "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_SEITE.format(**sperre, rahmen=sperre["wiki"]), "Cache-Control": "no-cache"}
         if m == "GET" and len(t) == 2 and t[0] == "ansehen":
             return 200, k.schein(t[1]), "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_SEITE.format(**sperre, rahmen=k.e["adresse"] if eigen else "'self'")}
+        if m == "GET" and t in (["anmelden"], ["konto"], ["oauth", "authorize"], ["oauth", "abmelden"]):
+            return 200, ANMELDEN, "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_ANMELDEN, "Cross-Origin-Opener-Policy": "same-origin"}
+        if m == "GET" and t == ["willkommen.webp"]:
+            return 200, BILD, "image/webp", {"Cache-Control": "max-age=86400"}
+        if m == "GET" and t == [".well-known", "openid-configuration"]:
+            return 200, k.oidc(), js, {"Cache-Control": "max-age=3600"}
+        if m == "GET" and t == ["oauth", "jwks"]:
+            return 200, {"keys": [k.jwk()]}, js, {"Cache-Control": "max-age=3600"}
+        if t[0] == "oauth":
+            return self.oauth(t[1:], m, wer)
         if m == "GET" and t == ["verwaltung"]:
             return 200, VERWALTUNG, "text/html; charset=utf-8", {"Content-Security-Policy": SPERRE_VERWALTUNG.format(seiten=k.e["seiten"] if eigen else "'self'")}
         if m == "GET" and t == ["geologica.woff2"]:
@@ -1094,21 +1245,32 @@ class Annahme(BaseHTTPRequestHandler):
         t = t[1:]
         if m == "GET" and t == ["kosmos"]:
             return gut(k.kosmos())
-        if m == "POST" and t == ["code"]:
-            if not self.bremse.darf_netz(wer, "code", 10):
+        # Codes, Passkeys und der eigene Zugang nur auf der Seite des Servers selbst: So lernt niemand, seinen Code woanders einzugeben
+        nur_hier = t[0] in ("code", "anmelden", "schluessel", "bestaetigen", "oauth", "zugang", "geraete", "menschen") or t[0] == "ich" and (len(t) > 1 and t[1] in ("mail", "daten", "verlauf") or m == "DELETE")
+        if nur_hier and self.headers.get("Origin") not in (None, k.e["adresse"]):
+            raise Nein(403, "herkunft")
+        agent = self.headers.get("User-Agent", "")
+        if m == "POST" and (t in (["code"], ["anmelden"]) or t[0] == "schluessel"):
+            if not self.bremse.darf_netz(wer, "code", 10 if t[0] != "schluessel" else 30):
                 raise Nein(429, "langsam")
             d = self.json()
-            an = time.monotonic()
-            try:
-                k.code(d.get("mail"), d.get("einladung", ""))
-            finally:
-                time.sleep(max(0, GLEICH_LANG - (time.monotonic() - an)))
-            return gut()
-        if m == "POST" and t == ["anmelden"]:
-            if not self.bremse.darf_netz(wer, "code", 10):
-                raise Nein(429, "langsam")
-            d = self.json()
-            return gut(k.anmelden(d.get("mail"), d.get("code"), d.get("einladung", ""), d.get("name", "")))
+            if t == ["code"]:
+                an = time.monotonic()
+                try:
+                    k.code(d.get("mail"), d.get("einladung", ""), sprache=d.get("sprache"))
+                finally:
+                    time.sleep(max(0, GLEICH_LANG - (time.monotonic() - an)))
+                return gut()
+            if t == ["anmelden"]:
+                return gut(k.anmelden(d.get("mail"), d.get("code"), d.get("einladung", ""), d.get("name", ""), d.get("sprache"), agent, d.get("kennzeichen"), d.get("bleiben")))
+            if t == ["schluessel", "frage"]:
+                return gut(k.schluessel_frage(self.ich if d.get("ich") else None))
+            if t == ["schluessel", "anmelden"]:
+                return gut(k.schluessel_anmelden(d, agent))
+        if m == "POST" and t == ["oauth", "weiter"]:
+            return gut(k.oauth_weiter(self.json(), self.ich if self.ich and not self.ich["s_webseite"] else None))
+        if m == "POST" and t == ["oauth", "abgang"]:
+            return gut(k.abgang(self.json()))
 
         # Ab hier nur mit Anmeldung
         kopf = self.headers.get("Authorization", "")
@@ -1116,22 +1278,56 @@ class Annahme(BaseHTTPRequestHandler):
         ich = self.ich
         if not ich:
             raise Nein(401, "anmelden")
+        if ich["s_webseite"] and ("api" not in ich["s_umfang"].split() or nur_hier):
+            raise Nein(403, "webseite")                  # eine andere Webseite kommt an Seiten, Alben und Nachrichten, nie an den Zugang selbst
+        if ich["s_halb"] and (m, t) not in (("GET", ["ich"]), ("POST", ["abmelden"]), ("POST", ["bestaetigen"]), ("POST", ["zugang", "hilfe"]), ("GET", ["zugang"])):
+            raise Nein(403, "halb")
         if t == ["ich"] and m == "GET":
             return gut(k.ich(ich))
+        if t == ["ich"] and m == "PUT":
+            return gut(k.profil(ich, self.json()))
         if t == ["ich"] and m == "DELETE":
+            k.frisch(ich)
             return gut(k.konto_loeschen(ich))
         if t == ["ich", "daten"] and m == "GET":
             return gut(k.daten(ich))
+        if t == ["ich", "verlauf"] and m == "GET":
+            return gut(k.verlauf(ich))
+        if t == ["ich", "mail"] and m == "POST":
+            return gut(k.mail_neu(ich, mail_rein(self.json().get("mail"))))
+        if t == ["ich", "mail"] and m == "PUT":
+            return gut(k.mail_fertig(ich, self.json().get("code")))
+        if t == ["bestaetigen"] and m == "POST":
+            return gut(k.bestaetigen(ich, self.json(), agent))
+        if t == ["geraete"] and m == "GET":
+            return gut(k.geraete(ich))
+        if t[0] == "geraete" and len(t) == 2 and m == "DELETE":
+            return gut(k.geraet_weg(ich, t[1]))
+        if t[0] == "zugang":
+            d = self.json() if m in ("POST", "PUT") else {}
+            tun = {("GET",): k.zugang, ("POST", "hilfe"): k.hilfe_bitten, ("POST", "notcodes"): k.notcodes_neu, ("POST", "app"): k.app_frage, ("DELETE", "app"): k.app_weg,
+                   ("PUT", "app"): lambda i: k.app_neu(i, d.get("code")), ("POST", "schluessel"): lambda i: k.schluessel_neu(i, d, geraet_name(agent))}.get((m, *t[1:]))
+            if tun:
+                return gut(tun(ich))
+            if len(t) == 3 and t[1] == "schluessel" and m == "DELETE":
+                return gut(k.schluessel_weg(ich, t[2]))
         if t == ["ich", "zustimmungen"] and m == "PUT":
             return gut(k.zustimmen(ich, self.json()))
         if t == ["abmelden"] and m == "POST":
-            return gut(k.abmelden(ich, wort, self.json().get("ueberall") is True))
+            return gut(k.abmelden(ich, wort, self.json().get("ueberall") is True and not ich["s_webseite"]))
         if t == ["einladungen"] and m == "POST":
             return gut({"einladung": k.einladen(ich, "admin" if self.json().get("rolle") == "admin" else "mitglied")})
         if t == ["menschen"] and m == "GET":
             return gut(k.menschen(ich))
+        if t == ["menschen", "hilfe"] and m == "GET":
+            return gut(k.hilfe_liste(ich))
         if t[0] == "menschen" and len(t) == 2 and m == "PUT":
-            return gut(k.rolle(ich, t[1], self.json().get("rolle")))
+            d = self.json()
+            k._admin(ich)
+            k.frisch(ich)
+            return gut(k.rolle(ich, t[1], d.get("rolle")))
+        if t[0] == "menschen" and len(t) == 3 and t[2] == "hilfe" and m == "POST":
+            return gut(k.hilfe_geben(ich, t[1], self.json().get("ja") is True))
         if t == ["nachrichten"] and m in ("GET", "POST"):
             return gut(k.nachrichten(ich, m == "POST"))
         if t == ["seiten"] and m == "GET":
@@ -1165,6 +1361,25 @@ class Annahme(BaseHTTPRequestHandler):
                 return gut(k.foto_loeschen(ich, t[1]))
         if t[0] == "fotos" and len(t) == 3 and t[2] == "sperre" and m in ("PUT", "DELETE"):
             return gut(k.sperren(ich, t[1], m == "PUT"))
+        raise Nein(404, "weg")
+
+    def oauth(self, t, m, wer):
+        """Was andere Webseiten selbst aufrufen: Code tauschen, Angaben zum Menschen holen."""
+        k, js, still = self.kern, "application/json; charset=utf-8", {"Pragma": "no-cache"}
+        if t == ["token"] and m == "POST":
+            if not self.bremse.darf_netz(wer, "token", 120):
+                raise OauthNein(429, "slow_down")
+            try:
+                f = parse_qs(self.koerper(MAX_JSON).decode(), keep_blank_values=True, max_num_fields=30)
+            except ValueError:
+                raise OauthNein(400, "invalid_request") from None
+            if any(len(w) > 1 for w in f.values()):
+                raise OauthNein(400, "invalid_request")
+            return 200, k.oauth_token({n: w[0] for n, w in f.items()}, self.headers.get("Authorization", "")), js, still
+        if t == ["userinfo"] and m in ("GET", "POST"):
+            if not self.ich or not self.ich["s_webseite"]:
+                raise OauthNein(401, "invalid_token")
+            return 200, k._angaben(self.ich, self.ich["s_umfang"]), js, still
         raise Nein(404, "weg")
 
 
@@ -1218,6 +1433,17 @@ def main():
     b.add_parser("dienst")
     b.add_parser("einladen").add_argument("--admin", action="store_true")
     b.add_parser("code").add_argument("mail")
+    b.add_parser("zuruecksetzen").add_argument("mail")
+    w = b.add_parser("webseite").add_subparsers(dest="tun", required=True)
+    w.add_parser("liste")
+    w.add_parser("weg").add_argument("id")
+    n = w.add_parser("neu")
+    n.add_argument("id")
+    n.add_argument("name")
+    n.add_argument("ziele", nargs="+", help="genaue Adressen, zu denen es nach dem Anmelden zurückgeht")
+    for f, h in (("geheim", "gibt ein Geheimnis aus, für Webseiten mit eigenem Server (Wiki, Messenger)"), ("api", "darf im Namen des Menschen Seiten, Alben und Nachrichten benutzen"),
+                 ("stark", "verlangt immer den zweiten Faktor"), ("ohne-pkce", "nur mit --geheim, für ältere Programme")):
+        n.add_argument("--" + f, action="store_true", help=h)
     b.add_parser("loeschen").add_argument("mail")
     b.add_parser("sichern").add_argument("ordner")
     b.add_parser("zurueckspielen").add_argument("stand")
@@ -1226,15 +1452,34 @@ def main():
         dienst(e)[0].serve_forever()
     elif a.was == "einladen":
         wort = Kern(e).einladen(rolle="admin" if a.admin else "mitglied")
-        print(f"{e['adresse']}/verwaltung#einladung={wort}" if a.admin else wort)
+        print(f"{e['adresse']}/anmelden{'?ziel=/verwaltung&brauch=stark' if a.admin else ''}#einladung={wort}")
     elif a.was == "code":
         print(Kern(e).code(a.mail, selbst=True))
-    elif a.was == "loeschen":
+    elif a.was == "webseite":
+        k = Kern(e)
+        if a.tun == "neu":
+            try:
+                wort = k.webseite_neu(a.id, a.name, a.ziele, a.geheim, a.api, a.stark, a.ohne_pkce)
+            except Nein as n:
+                raise SystemExit(f"Das geht so nicht: {n.grund}") from None
+            print(f"{a.name} darf sich jetzt anmelden lassen, Kennung {a.id}." + (f"\nGeheimnis, nur jetzt zu sehen: {wort}" if wort else ""))
+        elif a.tun == "weg":
+            print("Entfernt." if k.webseite_weg(a.id) else "Diese Kennung gibt es nicht.")
+        else:
+            with k.db() as c:
+                for z in c.execute("SELECT * FROM webseite ORDER BY id"):
+                    print(z["id"], z["name"], *json.loads(z["ziele"]), *(n for n, w in (("geheim", z["geheim"]), ("api", z["darf"]), ("stark", z["stark"]), ("ohne-pkce", z["ohne_pkce"])) if w), sep="  ")
+    elif a.was in ("loeschen", "zuruecksetzen"):
         k = Kern(e)
         with k.db() as c:
             z = c.execute("SELECT * FROM konto WHERE mail=?", (mail_rein(a.mail),)).fetchone()
         if not z:
             raise SystemExit("Dieses Konto gibt es nicht.")
+        if a.was == "zuruecksetzen":
+            with k.db() as c:
+                k._faktoren_weg(c, z["id"])
+            print("Der zweite Schritt ist weg. Anmelden geht wieder mit dem Code aus der Mail, danach gleich einen neuen einrichten.")
+            return
         k.konto_loeschen(z)
         print("Gelöscht, mit allen Seiten und Fotos.")
     elif a.was == "zurueckspielen":

@@ -19,7 +19,7 @@ main() {
   echo "1 von 5: Programme holen"
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
-  apt-get install -y -qq caddy python3-pil curl ufw unattended-upgrades >/dev/null
+  apt-get install -y -qq caddy python3-pil python3-cryptography python3-qrcode curl ufw unattended-upgrades >/dev/null
 
   echo "2 von 5: Türen schliessen, ausser Anmeldung am Server und Webseite"
   ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443 >/dev/null
@@ -125,10 +125,10 @@ zeitplan() {   # Name, Zeit
 befehl() {
   cat > /usr/local/bin/teikei-server.neu <<'U'
 #!/usr/bin/env bash
-# Befehle für den kleinen Server: stand, einladen [--admin], code <mail>, loeschen <mail>, mail, sichern, zurueckspielen [stand], aktualisieren [kennung]
+# Befehle für den kleinen Server: stand, einladen [--admin], code <mail>, loeschen <mail>, zuruecksetzen <mail>, webseite liste|neu|weg, mail, sichern, zurueckspielen [stand], aktualisieren [kennung]
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Bitte mit sudo starten."; exit 1; }
-ENV=/etc/teikei-server/einstellung.env; DA=/opt/teikei-server; ORT=/var/lib/teikei-server; SICHER=/var/backups/teikei-server; TEILE="kern.py verwaltung.html geologica.woff2"
+ENV=/etc/teikei-server/einstellung.env; DA=/opt/teikei-server; ORT=/var/lib/teikei-server; SICHER=/var/backups/teikei-server; TEILE="kern.py zugang.py briefe.py anmelden.html verwaltung.html geologica.woff2 willkommen.webp"; TESTS="test_kern.py test_zugang.py"
 wert() { sed -n "s/^$1=//p" "$ENV" | tail -1; }
 als() { runuser -u teikei -- env TEIKEI_ORDNER=$ORT TEIKEI_ADRESSE="$(wert TEIKEI_ADRESSE)" python3 -B "$@"; }
 lebt() { for _ in $(seq 15); do curl -fsS -m 3 http://127.0.0.1:8080/stand 2>/dev/null && { echo; return 0; }; sleep 1; done; return 1; }
@@ -136,7 +136,8 @@ case "${1:-stand}" in
   stand) lebt ;;
   einladen) shift; echo "Einladung: $(als $DA/kern.py einladen "$@")" ;;
   code) als $DA/kern.py code "${2:?Mailadresse fehlt}" ;;
-  loeschen) als $DA/kern.py loeschen "${2:?Mailadresse fehlt}" ;;
+  loeschen|zuruecksetzen) als $DA/kern.py "$1" "${2:?Mailadresse fehlt}" ;;
+  webseite) shift; als $DA/kern.py webseite "$@" ;;
   sichern) als $DA/kern.py sichern $SICHER ;;
   zurueckspielen)
     [ -n "${2:-}" ] || { echo "Diese Stände gibt es (Weltzeit):"; ls $SICHER | sed -n 's/^kern-\(.*\)\.db$/  \1/p'; echo "Zurückholen: sudo teikei-server zurueckspielen <stand>"; exit 0; }
@@ -145,29 +146,29 @@ case "${1:-stand}" in
     als $DA/kern.py zurueckspielen "$s" || { systemctl start teikei-server; exit 1; }
     systemctl start teikei-server; lebt ;;
   mail)
-    read -rp "Mailserver [mail.infomaniak.com]: " s </dev/tty; read -rp "Absender, ganze Mailadresse: " n </dev/tty; read -rsp "Passwort für dieses Gerät (bleibt unsichtbar): " w </dev/tty; echo
-    case "$n$w$s" in *[\'\"\\]*) echo "Anführungszeichen und \\ gehen nicht. Bitte ein anderes Passwort erzeugen."; exit 1 ;; esac
-    sed -i '/^TEIKEI_SMTP/d' "$ENV"
-    printf "TEIKEI_SMTP='%s'\nTEIKEI_SMTP_NAME='%s'\nTEIKEI_SMTP_WORT='%s'\n" "${s:-mail.infomaniak.com}" "$n" "$w" >> "$ENV"
+    read -rp "Mailserver [mail.infomaniak.com]: " s </dev/tty; read -rp "Anmeldung am Postfach, ganze Mailadresse: " n </dev/tty; read -rp "Absender [$n]: " a </dev/tty; read -rsp "Passwort für dieses Gerät (bleibt unsichtbar): " w </dev/tty; echo
+    case "$n$w$s$a" in *[\'\"\\]*) echo "Anführungszeichen und \\ gehen nicht. Bitte ein anderes Passwort erzeugen."; exit 1 ;; esac
+    sed -i '/^TEIKEI_SMTP/d;/^TEIKEI_ABSENDER/d' "$ENV"
+    printf "TEIKEI_SMTP='%s'\nTEIKEI_SMTP_NAME='%s'\nTEIKEI_SMTP_WORT='%s'\nTEIKEI_ABSENDER='%s'\n" "${s:-mail.infomaniak.com}" "$n" "$w" "${a:-$n}" >> "$ENV"
     systemctl restart teikei-server; lebt ;;
   aktualisieren)
     Q="$(wert QUELLE)"; NEU="$(mktemp -d)"; trap 'rm -rf "$NEU"' EXIT; chmod 755 "$NEU"
-    for f in $TEILE test_kern.py; do curl -fsSL -m 60 "$Q/$f" -o "$NEU/$f"; chmod 644 "$NEU/$f"; done
+    for f in $TEILE $TESTS; do curl -fsSL -m 60 "$Q/$f" -o "$NEU/$f"; chmod 644 "$NEU/$f"; done
     gleich=1; for f in $TEILE; do cmp -s "$NEU/$f" "$DA/$f" || gleich=""; done
     if [ -n "$gleich" ] && systemctl is-active -q teikei-server; then echo "Schon aktuell."; exit 0; fi
-    KENNUNG="$(cd "$NEU" && sha256sum $TEILE test_kern.py | sha256sum | cut -d" " -f1)"
+    KENNUNG="$(cd "$NEU" && sha256sum $TEILE $TESTS | sha256sum | cut -d" " -f1)"
     if [ "${2:-}" != ja ] && [ "${2:-}" != "$KENNUNG" ]; then
       echo "Es gibt eine andere Fassung, Kennung $KENNUNG. Installiert ist noch nichts."
       echo "Steht genau diese Kennung als geprüft auf deiner Karte? Dann: sudo teikei-server aktualisieren $KENNUNG"; exit 2; fi
     # Die Prüfung läuft eingesperrt: eigener Nutzer, kein Netz, keine Daten, kein Mailpasswort
     systemd-run -q --wait --pipe --collect -p DynamicUser=yes -p PrivateNetwork=yes -p ProtectSystem=strict -p ProtectHome=yes -p PrivateTmp=yes -p PrivateDevices=yes -p NoNewPrivileges=yes \
       -p CapabilityBoundingSet= -p InaccessiblePaths="$ORT $SICHER /etc/teikei-server" -p BindReadOnlyPaths="$NEU:/run/pruefung" -p MemoryMax=50% -p RuntimeMaxSec=300 \
-      python3 -B /run/pruefung/test_kern.py </dev/null >"$NEU.bericht" 2>&1 || { tail -20 "$NEU.bericht"; rm -f "$NEU.bericht"; echo "Die neue Fassung besteht die Prüfung nicht. Es bleibt alles, wie es ist."; exit 1; }
+      sh -c 'cd /run/pruefung && python3 -B test_kern.py && python3 -B test_zugang.py' </dev/null >"$NEU.bericht" 2>&1 || { tail -20 "$NEU.bericht"; rm -f "$NEU.bericht"; echo "Die neue Fassung besteht die Prüfung nicht. Es bleibt alles, wie es ist."; exit 1; }
     rm -f "$NEU.bericht"; STAND=
     if [ -f $DA/kern.py ]; then   # anhalten, sichern, tauschen: So passt der gesicherte Stand genau, falls es zurück muss
       systemctl stop teikei-server
       STAND="$(als $DA/kern.py sichern $SICHER)" || { systemctl start teikei-server; echo "Die Sicherung ging nicht. Es bleibt alles, wie es ist."; exit 1; }
-      rm -rf $DA/vorher; mkdir $DA/vorher; for f in $TEILE; do cp -p "$DA/$f" $DA/vorher/; done
+      rm -rf $DA/vorher; mkdir $DA/vorher; for f in $TEILE; do [ ! -f "$DA/$f" ] || cp -p "$DA/$f" $DA/vorher/; done
     fi
     for f in $TEILE; do install -m 644 "$NEU/$f" "$DA/$f"; done
     systemctl restart teikei-server

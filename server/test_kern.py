@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prüft kern.py über echte Anfragen auf dem eigenen Rechner, mit erfundenen Menschen. Aufruf: python3 -B test_kern.py"""
+import base64
 import http.client
 import io
 import json
@@ -12,11 +13,13 @@ import tempfile
 import threading
 import time
 import unittest
+import unittest.mock
 
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kern as K  # noqa: E402
+import zugang as Z  # noqa: E402
 
 WIKI = "https://wiki.teikei.us"
 
@@ -38,7 +41,7 @@ def html(titel="Hof Beispiel", stamm=None):
     return f"<!doctype html><html><head><title>{titel}</title>{s}</head><body>Hallo</body></html>".encode()
 
 
-class Pruefung(unittest.TestCase):
+class Basis(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.zeit = 1_800_000_000.0
@@ -66,7 +69,7 @@ class Pruefung(unittest.TestCase):
 
     def post_code(self, mail):
         with self.k.db() as c:
-            z = c.execute("SELECT code FROM post WHERE an=?", (mail,)).fetchone()
+            z = c.execute("SELECT code FROM post WHERE an=? AND art='code'", (mail,)).fetchone()
         return z and z[0]
 
     def mensch(self, name, admin=False):
@@ -74,8 +77,24 @@ class Pruefung(unittest.TestCase):
         self.assertEqual(self.ruf("POST", "/api/code", {"mail": mail, "einladung": e})[0], 200)
         z, d = self.ruf("POST", "/api/anmelden", {"mail": mail, "code": self.post_code(mail), "einladung": e, "name": name})
         self.assertEqual(z, 200, d)
+        if admin:
+            self.stark(d["schluessel"])
         return d["schluessel"]
 
+    def stark(self, wort):
+        """Zweiter Faktor wie mit einer echten Code-App. Gibt den geheimen Schlüssel der App."""
+        a = self.ruf("POST", "/api/zugang/app", {}, wort)[1]
+        geheim = base64.b32decode(a["geheim"].replace(" ", ""))
+        z, d = self.ruf("PUT", "/api/zugang/app", {"code": Z.app_code(geheim, int(self.zeit // 30))}, wort)
+        self.assertEqual((z, len(d["notcodes"])), (200, 10))
+        return geheim
+
+    def neu_anmelden(self, name):
+        m = f"{name}@beispiel.test"
+        return self.ruf("POST", "/api/anmelden", {"mail": m, "code": self.k.code(m, selbst=True)})[1]["schluessel"]
+
+
+class Pruefung(Basis):
     # --- Anmeldung
     def test_ohne_einladung_kein_konto_und_gleiche_antwort(self):
         self.mensch("anna")
@@ -446,6 +465,10 @@ class Pruefung(unittest.TestCase):
         self.ruf("POST", "/api/alben/x?ohne_kinder=ja", bild(), w)
         self.assertEqual(len(self.ruf("GET", "/api/ich/daten", wort=w)[1]["fotos"]), 1)
         self.assertEqual(self.ruf("DELETE", "/api/ich", wort=w)[0], 200)
+        raus = []
+        with unittest.mock.patch.object(self.k, "_smtp", lambda *a: raus.append(a[:3])):
+            self.k.post_senden()
+        self.assertEqual([a for a in raus if a[0].startswith("anna")], [("anna@beispiel.test", "", "konto-weg")], "zum Abschied eine letzte Mail, sonst nichts mehr")
         with self.k.db() as c:
             self.assertNotIn("anna", "\n".join(c.iterdump()))
         self.assertEqual(os.listdir(os.path.join(self.tmp.name, "seiten")) + os.listdir(os.path.join(self.tmp.name, "fotos")), [])
@@ -482,8 +505,8 @@ class Pruefung(unittest.TestCase):
         self.assertEqual([a[0] for a in s.method_calls], ["starttls", "login", "send_message"])
         m = s.send_message.call_args[0][0]
         self.assertEqual((m["To"], m["From"]), ("anna@beispiel.test", "TEIKEI <ab@sender.test>"))
-        self.assertIn("123 456 789 012", m.get_content())
-        self.assertNotIn("http", m.get_content())
+        self.assertIn("123 456 789 012", m.get_body(("plain",)).get_content())
+        self.assertNotIn("http", m.get_body(("plain",)).get_content(), "zum Code gehört kein Link")
 
     def test_sicherung_haelt_14_tage_und_schont_fremdes(self):
         w = self.mensch("anna")
@@ -510,10 +533,6 @@ class Pruefung(unittest.TestCase):
             self.k.sichern(o)
             self.assertEqual((da(), len(K.staende(o))), ([], 1), "nach 14 Tagen ist es wirklich weg")
             self.assertEqual([n for n in os.listdir(self.tmp.name) if n.startswith("vorher-")], ["vorher-2099-01-01-000000"])
-
-    def neu_anmelden(self, name):
-        m = f"{name}@beispiel.test"
-        return self.ruf("POST", "/api/anmelden", {"mail": m, "code": self.k.code(m, selbst=True)})[1]["schluessel"]
 
     def test_zurueckspielen(self):
         a, w, b = self.mensch("admin", True), self.mensch("anna"), self.mensch("bert")
