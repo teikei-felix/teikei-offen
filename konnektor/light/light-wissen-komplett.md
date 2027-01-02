@@ -193,7 +193,7 @@ Eingang bei TEIKEI (ungeprüft) → Prüfung durch einen Menschen → «teikei»
 
 # Koordinationsstandard – Light (Vorab-Fassung)
 
-Fassung L0.6 vom 2026-12-25 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude); L0.6: Konto teikeibrain · English: [coordination-standard-light-en.md](standard/coordination-standard-light-en.md)
+Fassung L0.7 vom 2027-01-01 · **Entwurf** · Im Auftrag der Produktverantwortung Agora · Erstellt über: Konto teikeicsx (KI-Assistenz Claude); L0.6: Konto teikeibrain; L0.7: Konto teikeibrain2 · English: [coordination-standard-light-en.md](standard/coordination-standard-light-en.md)
 
 **Was das ist:** Die wenigen Formatregeln, die heute schon gelten, damit Dokumente, Seiten, Daten und Code später zusammenpassen. Der Gedanke dahinter: Genormt werden nur die Übergänge – wie bei einer Schraube M10 –, nicht, wie ein Hof oder eine Region innen arbeitet.
 **Was das nicht ist:** der vollständige TEIKEI Koordinationsstandard. Produzenten-Stammdatensatz und Koordinations-Stammdatensatz liegen seit 14.12.2026 daneben (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); ihre Feldnamen sind die Spalten jeder Datenbank; beide sind noch Entwurf. Wer produktive Software für mehrere Höfe baut, fragt vorher nach (Lernbrief, Punkt «teikei»).
@@ -263,5 +263,13 @@ Angenommen am 14.12.2026. Ändern sich Vorlagen, Regeln oder Stammdatensätze, s
 5. **Meldung:** Wichtige Änderungen gehen als Nachricht an alle, die mit dem Standard arbeiten.
 6. **Fassungsliste für Maschinen:** Die Datei [fassungen.json](fassungen.json) nennt zu jeder Datei der Light-Fassung Fassung, Datum und Prüfsumme. Eine KI mit Internetzugang liest sie und sagt, was bei dir älter ist; ohne Internetzugang vergleichst du die Fassung im Kopf deiner Datei mit der Liste.
 
+## 8. Mit KI sparsam rechnen
+Eine KI liest bei jeder Nachricht das ganze bisherige Gespräch mit. Je länger es offen bleibt, desto mehr kostet jede weitere Antwort, an Geld und an Strom. Darum gilt für alle, die nach diesem Standard mit KI arbeiten:
+1. **Fertig heisst geschlossen.** Ist das Ziel geprüft erreicht, sichert die KI den Stand und schliesst das Gespräch selbst. Das ist nicht die Aufgabe des Menschen.
+2. **Lang heisst Etappe.** Hört die Arbeit nie ganz auf, schreibt die KI nach jeder Etappe den Stand in eine kurze Datei: Ziel, was steht, was offen ist, Entscheide, Links. Ein frisches Gespräch macht dort weiter.
+3. **Offen bleibt nur, was wartet:** auf einen Entscheid, eine Prüfung, eine Antwort oder einen Termin.
+4. **Wiederkehrendes läuft in einem frischen, kleinen Gespräch** und nur so oft, wie es Neues gibt.
+5. **Zuerst Vorhandenes lesen, dann rechnen.** Gespart wird am Mitlesen, nie an der Prüfung.
+
 ---
-Koordinationsstandard Light · Entwurf L0.6 · 2026-12-25 · L0.6: Kopf und Fusszeile nennen dieselbe Fassung, Satz zu den Stammdatensätzen berichtigt, Abschnitt 7 Punkt 6 (Fassungsliste), englische Fassung daneben · L0.5 (2026-12-14): Abschnitt 7
+Koordinationsstandard Light · Entwurf L0.7 · 2027-01-01 · L0.7: Abschnitt 8 «Mit KI sparsam rechnen» · L0.6: Kopf und Fusszeile nennen dieselbe Fassung, Satz zu den Stammdatensätzen berichtigt, Abschnitt 7 Punkt 6 (Fassungsliste), englische Fassung daneben · L0.5 (2026-12-14): Abschnitt 7
