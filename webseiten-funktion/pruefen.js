@@ -92,6 +92,7 @@ async function besuch(browser, ort, url, kern) {
     if (!ort.wiki) await ctx.route('**/*', r => r.request().method() === 'GET' || !/form|document/.test(r.request().resourceType()) ? r.continue() : r.abort());
     let a;
     try { a = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForLoadState('load', { timeout: 20000 }).catch(() => {}); } catch (e) { dazu('oeffnet', /Timeout/.test(e.message) ? 'nach 60 Sekunden nicht geladen' : e.message.split('\n')[0]); return { bef, links }; }
+    if (a && a.status() === 404 && /Ã/.test(sauber(p.url()))) a = await p.goto(Buffer.from(sauber(p.url()), 'latin1').toString('utf8'), { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => a);   // Umleitung mit rohem «ä»: der Prüf-Browser liest sie falsch, echte Browser kommen an (02.01.2027)
     if (a && a.status() >= 400) { dazu('oeffnet', 'Antwort ' + a.status() + (sauber(p.url()) !== sauber(url) ? ' auf ' + sauber(p.url()) : '')); return { bef, links, code: a.status() }; }
     await warte(ort.wiki ? 3000 : 1500);
 
@@ -174,10 +175,10 @@ async function grund(p, ort, dazu) {
 /* ---------- alle Seiten eines Ortes ---------- */
 const ROT = new Set(['oeffnet', 'haengt', 'klappt', 'link', 'navigator', 'suche', 'wackelt']);
 
-async function liste(ort) {   // Wiki.js nennt Gästen, was Gäste lesen dürfen
+async function liste(ort) {   // Wiki.js nennt Gästen, was Gäste lesen dürfen; «limit» zählt Schlagwörter mit, darum so hoch (mit 20000 fehlten 329 öffentliche Seiten)
   if (!ort.wiki) return null;
   const h = new URL(ort.start).origin;
-  const r = await fetch(h + '/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: '{pages{list(limit:20000,orderBy:PATH){path locale isPublished}}}' }) });
+  const r = await fetch(h + '/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: '{pages{list(limit:1000000,orderBy:PATH){path locale isPublished}}}' }) });
   const d = await r.json(), l = (d.data && d.data.pages && d.data.pages.list) || [];
   return l.filter(s => s.isPublished && !VERBORGEN.test('/' + s.path)).map(s => sauber(`${h}/${s.locale}/${s.path}`));
 }
