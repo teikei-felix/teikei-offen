@@ -1,6 +1,6 @@
 # Coordination Standard – Light (preliminary version)
 
-Version L0.7 of 2027-01-01 · **Draft** · On behalf of the Product Responsibility Agora · English version of [koordinationsstandard-light.md](koordinationsstandard-light.md); the German version is the authoritative one. Field names stay in German in both versions – they are the technical names and must not be translated.
+Version L0.8 of 2027-01-02 · **Draft** · On behalf of the Product Responsibility Agora · English version of [koordinationsstandard-light.md](koordinationsstandard-light.md); the German version is the authoritative one. Field names stay in German in both versions – they are the technical names and must not be translated.
 
 **What this is:** The few format rules that already apply today, so that documents, pages, data and code fit together later. The idea behind it: only the joints are standardised – like an M10 screw – not how a farm or a region works on the inside.
 **What this is not:** the complete TEIKEI Coordination Standard. The producer master data set and the coordination master data set have been lying next to this file since 2026-12-14 (produzentenstammdatensatz.md, koordinationsstammdatensatz.md); their field names are the columns of every database; both are still drafts. If you build productive software for several farms, ask first (learning letter, item "teikei").
@@ -78,5 +78,10 @@ With every message, an AI reads the whole conversation again. The longer it stay
 4. **Recurring work runs in a fresh, small conversation** and only as often as there is something new.
 5. **Read what exists first, then compute.** Savings come from less rereading, never from less checking.
 
+## 9. Working well together
+How people and AI work together without searching or asking twice:
+1. **A picture to upload comes with its name.** When the AI shows a picture, an icon or a file that a person is to upload somewhere, the exact file name with its extension stands alone in a code block next to it. That way it can be copied and searched for.
+2. **Store first, then ask.** Before the AI asks for the upload, it checks that the file is stored under exactly this name in the place where the person will look.
+
 ---
-Coordination Standard Light · Draft L0.7 · 2027-01-01 · L0.7: section 8 on computing power · created with the TEIKEI Intelligence (technical term: TEIKEI Ethical Artificial Intelligence)
+Coordination Standard Light · Draft L0.8 · 2027-01-02 · L0.8: section 9 on working well together · L0.7: section 8 on computing power · created with the TEIKEI Intelligence (technical term: TEIKEI Ethical Artificial Intelligence)
