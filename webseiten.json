@@ -1,0 +1,66 @@
+{
+ "gemessen": "2027-01-02T15:58:24+00:00",
+ "seit": "2026-12-30T05:32:29+00:00",
+ "seiten": {
+  "wiki": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 748
+  },
+  "org": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 866
+  },
+  "shop": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 1629
+  },
+  "de": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 1276
+  },
+  "ch": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 1212
+  },
+  "se": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 1098
+  },
+  "ente": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 1032
+  },
+  "support": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 965
+  },
+  "olive": {
+   "farbe": "gruen",
+   "code": 200,
+   "ms": 2486
+  }
+ },
+ "ausfaelle": [
+  {
+   "id": "WA-261229-1",
+   "seiten": [
+    "wiki",
+    "ente"
+   ],
+   "von": "2026-12-29T22:15:00+01:00",
+   "bis": "2026-12-29T22:18:00+01:00",
+   "genau": "etwa",
+   "befund": "Wiki antwortete mit Fehler 502, ente war nicht erreichbar. de.teikei.shop lief weiter.",
+   "ursache": "unbekannt",
+   "quelle": "Von Hand gesehen, vor dem Start des Wächters"
+  }
+ ]
+}
