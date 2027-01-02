@@ -3,7 +3,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 # Regeln der TEIKEI Intelligence – dynamisch
 
-**Kapitel 90** · Fassung **D1.158** vom 2027-01-02 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
+**Kapitel 90** · Fassung **D1.159** vom 2027-01-02 · Gilt für alle Konten laut Kontenregister der TEIKEI Intelligence (Stand 18.12.2026: Wiki, CSX, Brain, Brain 2), alle Chats, Projekte, Aufgaben und den TEIKEI Konnektor, intern und extern.
 
 > **Merksatz:** Das Profil steht fest – diese Seite lernt. Jeder Chat liest sie vor seiner ersten Antwort ganz; was hier steht, gilt sofort.
 {.is-info}
@@ -12,6 +12,7 @@ Erstellt über: Konto teikeicsx (KI-Assistenz Claude), Projekt «Kurz erledigen�
 
 Das Neueste aus den letzten Tagen, je ein Satz. Der ganze Wortlaut steht in der genannten Zeile.
 
+- **Überall zweisprachig.** Was Menschen lesen oder weiterverwenden, entsteht im selben Zug auf Deutsch und Englisch, getrennt und gegenseitig verlinkt. (Zeile 16b)
 - **Keine neuen Test-Repositories.** Prüfpakete liegen in einem bestehenden Repository, nach aussen gehen sie als ZIP-Datei. Niemand wird gebeten, eines anzulegen. (Zeile 19b)
 - **Neues Konto: die Tabellenzeile kommt ungefragt.** Je Feld ein Codeblock, das Passwort nur im Passwortmanager. (Zeile 1c)
 - **Bild zum Hochladen: der Dateiname steht im Codeblock dabei.** Die Person sucht danach, und die Datei liegt vorher am genannten Ort. (Zeile 1c)
@@ -179,7 +180,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 16a. **Neue Unterseite → im selben Zug in die Übersicht darüber:** Wer im Wiki eine Seite anlegt, trägt sie im selben Zug in die Übersicht der Seite darüber ein (Kapitelübersicht, Strukturbaum oder Liste «Unterseiten», je nach [Vorlage 2: Ordner-Übersicht](/de/intern/teikei-organisation/operations/handbuecher/wiki-handbuch/4-seitenerstellung-pfadlogik/vorlagen/ordner)), mit 🟡 bei Entwurf; beim Speichern alle Felder mitgeben, damit die Übersicht veröffentlicht bleibt. Fertig ist es erst, wenn der Eintrag am Ziel sichtbar ist. Wirkung: Was in der Seitenleiste steht, steht auch in der Übersicht – niemand findet eine Seite nur zufällig. (Finding der Produktverantwortung, 11.12.2026: «Du hast eine Seite eingefügt, die es schon in der Seitenleiste hat. Wann fügst du es in die Übersicht mit ein?» – Anlass: Benutzermatrix fehlte in der Kapitelübersicht «06 - Grundeinstellungen & Technik»)
 
-16b. **Deutsch ist die massgebliche Fassung (Finding, seit D1.87):** Keine Seite in einer anderen Sprache ohne deutsche Seite am selben Pfad. Zuerst entsteht die deutsche, daraus die Fassung; ohne deutsche Seite wird die Fassung nicht veröffentlicht. Das gilt auch für persönliche Seiten. Wirkung: Alle Sprachen gehen auf eine geprüfte Quelle zurück. (Produktverantwortung 21.12.2026 20:47; Regel R-191 Nachtrag 21.12.2026)
+16b. **Deutsch ist die massgebliche Fassung (Finding, seit D1.87):** Keine Seite in einer anderen Sprache ohne deutsche Seite am selben Pfad. Zuerst entsteht die deutsche, daraus die Fassung; ohne deutsche Seite wird die Fassung nicht veröffentlicht. Das gilt auch für persönliche Seiten. Wirkung: Alle Sprachen gehen auf eine geprüfte Quelle zurück. (Produktverantwortung 21.12.2026 20:47; Regel R-191 Nachtrag 21.12.2026) **Überall zweisprachig, im selben Zug (seit D1.159):** Was Menschen lesen oder weiterverwenden, gibt es auf Deutsch und Englisch: Wiki-Seiten, Reisen mit Stimme, Vorlagen, Anleitungen, PDFs, Präsentationen, Übergabeunterlagen und Texte zum Weitergeben. Je Sprache eine eigene Seite oder Datei, oben gegenseitig verlinkt, nie gemischt; Deutsch ist massgeblich, Englisch wird sinngemäss übertragen, Zahlen und Namen bleiben gleich. Fertig heisst: beide am Ziel gelesen. Muss eine warten, steht das mit Uhrzeit in der Meldung. Bestehendes folgt, wenn es ohnehin bearbeitet wird. Internationales bleibt ganz in Englisch, daneben liegt neu eine eigene deutsche Fassung. In einer Sprache bleiben Antworten im Chat, Mails und Karten für eine bestimmte Person, Wortlaut, Protokolle im Original, Regeln und Notizen für die KI sowie Programmcode. Wirkung: Wer nicht Deutsch spricht, liest und gestaltet genauso mit. (Produktverantwortung, Sprachgespräch 02.01.2027 07:10: «Dass wir hier zweisprachig arbeiten, überall, in allen Punkten.»; intern R-076 Nachtrag 02.01.2027)
 
 16c. **Persönliches zeigt die Begegnung zweier Menschen, nicht ein System (Finding, seit D1.87):** Beruht eine Seite oder Mail auf einer Begegnung, nennt der Kopf beide Menschen («Vorname × Vorname»), nicht «TEIKEI × Vorname». «TEIKEI × …» bleibt für Organisationen, Gruppen und Systemnachrichten. Wirkung: Niemand bekommt den Eindruck, mit einem System statt mit einem Menschen gesprochen zu haben. (Produktverantwortung 21.12.2026 20:47; Regel R-172 Nachtrag 21.12.2026)
 
@@ -277,6 +278,7 @@ Einzelheiten zu jeder Zeile stehen in den Leitplanken (Ablage teikei-wiki-wartun
 
 | Fassung | Datum | Was und warum | Rückweg |
 |---|---|---|---|
+| D1.159 | 2027-01-02 | Zeile 16b: überall zweisprachig, Deutsch und Englisch im selben Zug; ein Satz unter «Neu gelernt». Grund: Vorgabe der Produktverantwortung, Sprachgespräch 02.01.2027 07:10. Gegengeprüft: Zeilen 16, 16b, 16e, intern R-076, R-191, F12 (Internationales in Englisch, dort angepasst). | Absatz «Überall zweisprachig» in Zeile 16b und den Satz unter «Neu gelernt» streichen. |
 | D1.158 | 2027-01-02 | Neue Zeile 19b: keine neuen Test-Repositories; ein Satz unter «Neu gelernt». Grund: Vorgabe der Produktverantwortung, Sprachgespräch 02.01.2027 06:54. Gegengeprüft: Zeilen 18, 19, 19a, 11c, 15k, intern R-009, R-104, R-169. | Zeile 19b und den Satz streichen. |
 | D1.157 | 2027-01-02 | Zeile 1c, neues Konto: «Wer hat Zugangsdaten?», «Weitere Infos» und «Bereich» sind Pflicht. Grund: Auftrag der Produktverantwortung, 02.01.2027 06:35: «Immer auch weitere Infos und Beschreibungen als Pflichtinfo angeben. Das auch kontenübergreifend so einrichten». Gegengeprüft: Zeile 1c, intern R-203. | Den Satz «Pflicht sind auch» streichen. |
 | D1.156 | 2027-01-02 | Zeile 1c ergänzt: bei jedem neuen Konto die fertige Zeile für die Kontentabelle; ein Satz unter «Neu gelernt». Grund: Auftrag der Produktverantwortung, 02.01.2027 06:31. Gegengeprüft: Zeilen 1b, 1c, 2e, 18g, intern R-161, R-203, R-212. | Zusatz in Zeile 1c und den Satz streichen. |
