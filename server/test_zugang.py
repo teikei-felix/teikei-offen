@@ -525,7 +525,7 @@ class Zugang(Basis):
                 self.assertRegex(t, "Antworten liest hier niemand|Nobody reads replies here")
                 self.assertEqual(h.count("background-color:#eaff5a"), 0 if art == "konto-weg" else 1, "ein gelber Knopf")
                 self.assertLessEqual(len(b), 60)
-        self.assertEqual(briefe.brief("hilfe-ja", "de", daten, links)[1].split("Ab ")[1][:23], "15. Januar, 09:00 Uhr m")
+        self.assertEqual(briefe.brief("hilfe-ja", "de", daten, links)[1].split("Ab ")[1][:23], "15. Januar, 09:00 Uhr l")
         self.assertEqual(set(briefe.WAS["de"]), set(briefe.WAS["en"]))
 
     def test_mail_kommt_von_no_reply(self):

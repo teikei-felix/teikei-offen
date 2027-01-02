@@ -35,8 +35,8 @@ await q.click('#fpk');await q.waitForFunction(()=>/Cancelled/.test(sagt.textCont
 await q.getByText('I lost everything').click();await h1(q,'No problem, it just takes a little longer');await bild(q,'10-verloren-en');await q.click('.gelb');await h1(q,'Your request has arrived');await q.getByText('Back').click();await h1(q,'Is that you?');
 await q.getByText('Use a recovery code').click();await q.fill('#not',not[0]);await q.click('button[type=submit]');await q.waitForFunction(()=>window.wer&&wer.textContent.startsWith('Anna'),null,{timeout:9000});ok(true,'mit Notfallcode hinein und zurück zur Webseite');
 // 5 Code-App dazu, frische Bestätigung dazwischen
-await q.goto(U+'/konto');await h1(q,'My access');ok((await q.textContent('main')).includes('9 left'),'ein Notfallcode verbraucht');await bild(q,'11-zugang-rechner-dunkel-en',0,1);
-await q.getByText('Add a code app').click();await h1(q,'Connect a code app');await bild(q,'12-code-app-en');const g=await q.textContent('.geheim');await q.fill('#app',totp(g));await h1(q,'My access');ok((await q.textContent('main')).includes('six digits'),'Code-App verbunden, auf der Seite gezeichneter Code');
+await q.goto(U+'/konto');await h1(q,'Login and security');ok((await q.textContent('main')).includes('9 left'),'ein Notfallcode verbraucht');await bild(q,'11-zugang-rechner-dunkel-en',0,1);
+await q.getByText('Add a code app').click();await h1(q,'Connect a code app');await bild(q,'12-code-app-en');const g=await q.textContent('.geheim');await q.fill('#app',totp(g));await h1(q,'Login and security');ok((await q.textContent('main')).includes('six digits'),'Code-App verbunden, auf der Seite gezeichneter Code');
 await q.getByText('What happened recently').click();const v=await q.textContent('main');ok(/Recovery code used, 9 left/.test(v)&&/Logged in at TEIKEI Kultur/.test(v),'Verlauf lesbar');
 await q.getByText('Deutsch').click();await h1(q,'Mein Zugang');await q.reload();await h1(q,'Mein Zugang');ok(true,'Sprache bleibt');
 // 6 Ohne Einladung: gleiche Seite, Mailadresse ändern, Löschen braucht zwei Tipps

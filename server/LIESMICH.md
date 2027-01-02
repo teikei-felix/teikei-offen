@@ -7,7 +7,7 @@ Erstellt über: Konto teikeibrain2 (KI-Assistenz Claude, Claude Code), 01.01.202
 
 Er macht, was das Wiki nicht kann, mit einer Anmeldung für alles:
 
-- **Einloggen** nur auf Einladung, mit Passkey (Gesicht, Finger oder PIN) oder mit einem Code per Mail. Kein Passwort, keine Cookies. Gilt vier Wochen, ohne «Angemeldet bleiben» zwölf Stunden.
+- **Einloggen** nur auf Einladung, mit Passkey (Gesicht, Finger oder PIN) oder mit einem Code per Mail. Kein Passwort, keine Cookies. Gilt vier Wochen, ohne «Eingeloggt bleiben» zwölf Stunden.
 - **Zweiter Schritt:** Passkey oder Code-App, dazu zehn Notfallcodes. Wer ihn hat, kommt mit dem Mailcode allein nirgends mehr hinein. Für Admins ist er Pflicht.
 - **Eine Anmeldung für alle TEIKEI Webseiten**, mit Rücksprung (OpenID Connect).
 - **Mein Zugang** unter `/konto`: Geräte, Mailadresse, was zuletzt geschah, Daten herunterladen, Konto löschen.
