@@ -68,12 +68,24 @@ U
   systemctl disable -q --now teikei-aktualisieren.timer 2>/dev/null || true; rm -f /etc/systemd/system/teikei-aktualisieren.*
 
   cat > /etc/caddy/Caddyfile.neu <<U
+{
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 5m
+			idle 2m
+		}
+	}
+}
 $ADRESSE, $SEITEN {
 	request_body {
 		max_size 30MB
 	}
 	reverse_proxy 127.0.0.1:8080 {
 		header_up X-Forwarded-For {remote_host}
+		transport http {
+			keepalive 10s
+		}
 	}
 }
 U
@@ -143,7 +155,7 @@ case "${1:-stand}" in
     for f in $TEILE test_kern.py; do curl -fsSL -m 60 "$Q/$f" -o "$NEU/$f"; chmod 644 "$NEU/$f"; done
     gleich=1; for f in $TEILE; do cmp -s "$NEU/$f" "$DA/$f" || gleich=""; done
     if [ -n "$gleich" ] && systemctl is-active -q teikei-server; then echo "Schon aktuell."; exit 0; fi
-    KENNUNG="$(cd "$NEU" && sha256sum $TEILE test_kern.py | sha256sum | cut -c1-20)"
+    KENNUNG="$(cd "$NEU" && sha256sum $TEILE test_kern.py | sha256sum | cut -d" " -f1)"
     if [ "${2:-}" != ja ] && [ "${2:-}" != "$KENNUNG" ]; then
       echo "Es gibt eine andere Fassung, Kennung $KENNUNG. Installiert ist noch nichts."
       echo "Steht genau diese Kennung als geprüft auf deiner Karte? Dann: sudo teikei-server aktualisieren $KENNUNG"; exit 2; fi

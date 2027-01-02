@@ -290,7 +290,40 @@ class Pruefung(unittest.TestCase):
         for x in ("<script>1</script>", "<script src=x></script>", "<script type='module'>1</script>", "<img src=x onerror=1>", "<a href=' java\nscript:1'>x</a>", "<meta http-equiv=refresh content='0;url=//x'>",
                   "<iframe></iframe>", "<form></form>", "<input>", "<base href=//x>", "<link rel=stylesheet href=//x>", "<svg><a xlink:href='javascript:1'></a></svg>"):
             self.assertEqual(self.ruf("PUT", "/api/seiten/hof", html().replace(b"Hallo", x.encode()), w)[1].get("fehler"), "skript", x)
-        self.assertEqual(self.ruf("PUT", "/api/seiten/hof", html(stamm={"a": 1}).replace(b"Hallo", b"<a href='https://hof.example' target=_blank>Hof</a><button>x</button>"), w)[0], 200)
+        self.assertEqual(self.ruf("PUT", "/api/seiten/hof", html(stamm={"a": 1}).replace(b"Hallo", b"<style>@media(max-width:600px){p::before{content:'Bitte neu \\61nmelden'}}</style><p hidden>Spaeter</p><a href='https://hof.example' target=_blank>Hof</a><button>x</button>"), w)[0], 200)
+        for x in ("<fo<script type='application/json'>1</script>rm><input>", "<scr<script type='application/json'></script>ipt>1</scr<script type='application/json'></script>ipt>"):
+            self.assertEqual(self.ruf("PUT", "/api/seiten/hof", html().replace(b"Hallo", x.encode()), w)[1].get("fehler"), "skript", x)
+        a = self.mensch("admin", True)
+        self.ruf("POST", "/api/seiten/hof/einreichen", {}, w)
+        d = self.ruf("POST", "/api/seiten/hof/ansehen", {}, a)[1]
+        self.assertEqual(d["links"], ["https://hof.example"])
+        for t in ("Bitte neu anmelden", "Spaeter", "Hof Beispiel", "Hof"):
+            self.assertIn(t, d["texte"])
+
+    def test_langsame_sperren_niemanden_aus(self):
+        K.FRIST_KURZ = 2
+        offen = []
+        try:
+            for i in range(60):
+                c = socket.create_connection(self.s.server_address)
+                c.sendall(b"POST /api/code HTTP/1.1\r\nHost: x\r\nX-Forwarded-For: 2001:db8::%x\r\nContent-Length: 50\r\n\r\n{" % (i + 1))
+                offen.append(c)
+            time.sleep(0.5)
+            self.assertLessEqual(sum(n for w, n in self.s.RequestHandlerClass.bremse.offen.items() if w.startswith("offen")), K.JE_ANSCHLUSS)
+            an = time.monotonic()
+            self.assertEqual(self.ruf("GET", "/stand")[0], 200)
+            self.assertLess(time.monotonic() - an, 1)
+            for _ in range(5):                           # Tröpfeln verlängert die Frist nicht
+                time.sleep(1.5)
+                for c in offen:
+                    try:
+                        c.sendall(b" ")
+                    except OSError:
+                        pass
+            self.assertEqual(sum(self.s.RequestHandlerClass.bremse.offen.values()), 0, "alle Langsamen sind weg")
+        finally:
+            K.FRIST_KURZ = 10
+            [c.close() for c in offen]
 
     def test_eigene_adresse_fuer_seiten(self):
         self.k.e["seiten"] = self.k.seiten_adresse = "https://seiten.test"
@@ -378,7 +411,7 @@ class Pruefung(unittest.TestCase):
         vor, offen = rss(), []
         for _ in range(30):
             c = socket.create_connection(self.s.server_address)
-            c.sendall(f"GET /api/seiten/hof HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer {w}\r\n\r\n".encode())
+            c.sendall(f"GET /api/seiten/hof HTTP/1.1\r\nHost: x\r\nX-Forwarded-For: 10.9.9.{len(offen)}\r\nAuthorization: Bearer {w}\r\n\r\n".encode())
             offen.append(c)
         [c.recv(100) for c in offen]
         self.assertLess(rss() - vor, 60_000_000)
@@ -461,6 +494,8 @@ class Pruefung(unittest.TestCase):
                 self.zeit += K.TAG
                 self.k.sichern(o)
             self.assertEqual(len(K.staende(o)), 15)
+            self.zeit += K.TAG / 2
+            self.assertEqual(self.ruf("GET", "/stand")[1]["gesichert_vor_tagen"], 0.5)
             self.ruf("DELETE", f"/api/fotos/{fid}", wort=self.neu_anmelden("anna"))
             self.k.sichern(o)
             self.assertEqual(da(), [fid], "ältere Stände brauchen es noch")

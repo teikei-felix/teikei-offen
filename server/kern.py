@@ -39,7 +39,7 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
-FASSUNG = "0.2"
+FASSUNG = "0.3"
 TAG = 86400
 GILT_ANMELDUNG = 28 * TAG        # Entscheid der Produktverantwortung: vier Wochen
 GILT_CODE = 60 * 60
@@ -57,7 +57,10 @@ MAX_KONTEN = 500                 # so viele Menschen, dann nimmt er keine neuen 
 MAX_SEITEN = 20                  # je Konto
 MAX_PLATZ_FOTOS = 500_000_000    # je Konto
 AEHNLICH = 12                    # so viele von 256 Bildpunkten dürfen abweichen, damit ein Foto noch als dasselbe gilt
-GLEICHZEITIG = 400               # offene Verbindungen insgesamt
+GLEICHZEITIG = 1000              # offene Verbindungen insgesamt
+JE_ANSCHLUSS = 20                # Anfragen gleichzeitig ohne Anmeldung, je Anschluss
+JE_KONTO = 60                    # mit Anmeldung, ein Album lädt viele Fotos auf einmal
+FRIST_KURZ, FRIST_LANG = 10, 300 # Sekunden für die ganze Anfrage: kurze Texte, Dateien
 JE_MENSCH = 3                    # gleichzeitige Uploads je Konto
 HALTEN = 14 * TAG                # so lange bleiben Sicherungen
 KANTE = 2000                     # längste Seite eines Fotos in Pixeln
@@ -150,7 +153,8 @@ class _Lesen(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.wo, self.titel, self.stammdaten, self.aktiv = "", "", "", False
+        self.wo, self.titel, self.stammdaten, self.aktiv, self.stil = "", "", "", False, ""
+        self.texte, self.links = [], []
 
     def handle_starttag(self, tag, attrs):
         a = {n: w or "" for n, w in attrs}
@@ -158,6 +162,12 @@ class _Lesen(HTMLParser):
         if (tag in VERBOTEN or tag == "script" and a.get("type", "").strip().lower() != "application/json" or tag == "meta" and "http-equiv" in a
                 or any(n.startswith("on") or n == "srcdoc" or re.sub(r"[\x00-\x20]", "", w).lower().startswith(("javascript:", "vbscript:", "data:text")) for n, w in a.items())):
             self.aktiv = True
+        self.texte += [a[n] for n in ("alt", "title", "aria-label") if a.get(n, "").strip()]
+        self.links += [w for n, w in a.items() if n in ("href", "xlink:href") and not w.startswith("#")]
+        if tag == "style":
+            self.wo = "stil"
+        elif tag == "script":
+            self.wo = "nichts"
         if tag == "title" and not self.titel:
             self.wo = "titel"
         elif tag == "script" and a.get("id") == "stammdaten" and not self.stammdaten:
@@ -167,8 +177,18 @@ class _Lesen(HTMLParser):
         self.wo = ""
 
     def handle_data(self, d):
+        if self.wo == "nichts":
+            return
         if self.wo:
             setattr(self, self.wo, getattr(self, self.wo) + d)
+        elif d.strip():
+            self.texte.append(d)
+
+    def inhalt(self):
+        """Der ganze Text und alle Links, auch was nur am Handy, erst später oder aus dem Stil erscheint."""
+        stil = [re.sub(r"\\([0-9a-fA-F]{1,6})\s?", lambda m: chr(int(m[1], 16)) if 0 < int(m[1], 16) < 0x110000 else "", x[1:-1]) for z in re.findall(r"content\s*:([^;}]*)", self.stil, re.I) for x in re.findall(r"\"[^\"]*\"|'[^']*'", z)]
+        ein = lambda l, n: [x for x in dict.fromkeys(einfach(t, 2000) for t in l) if x][:n]      # noqa: E731, E741
+        return {"texte": ein([self.titel, *self.texte, *stil], 2000), "links": ein(self.links, 500)}
 
 
 class Kern:
@@ -457,7 +477,13 @@ class Kern:
             except (ValueError, RecursionError):
                 raise Nein(400, "stammdaten") from None
         # Die Stammdaten gehören der Person: gemerkt sind sie, in der Seite, die alle sehen, stehen sie nicht
-        daten = re.sub(r"<script\b.*?</script\s*>", "", text, flags=re.S | re.I).encode()
+        text = re.sub(r"<script\b.*?</script\s*>", "", text, flags=re.S | re.I)
+        nach = _Lesen()                                  # beim Herausschneiden darf nichts Verbotenes zusammenwachsen
+        nach.feed(text)
+        nach.close()
+        if nach.aktiv or "<script" in text.lower():
+            raise Nein(400, "skript")
+        daten = text.encode()
         fassung = secrets.token_hex(16)
         self.ablegen("seiten", fassung, daten)
         alt = ""
@@ -556,12 +582,15 @@ class Kern:
         """Schein für genau eine eingereichte Fassung, fünf Minuten gültig. So läuft die Seite eingesperrt unter eigener Adresse."""
         self._admin(k)
         d, f = self.seite_lesen(name, k)
-        d.close()
+        with d:
+            leser = _Lesen()
+            leser.feed(d.read().decode())
+            leser.close()
         wort, jetzt = secrets.token_urlsafe(24), self.uhr()
         with self.scheinschloss:
             self.scheine = {w: s for w, s in self.scheine.items() if s[1] >= jetzt}
             self.scheine[wort] = (f, jetzt + 300)
-        return {"adresse": f"{self.e.get('seiten', '')}/ansehen/{wort}", "fassung": f}
+        return {"adresse": f"{self.e.get('seiten', '')}/ansehen/{wort}", "fassung": f, **leser.inhalt()}
 
     def schein(self, wort):
         f, bis = self.scheine.get(wort, ("", 0))
@@ -660,7 +689,14 @@ class Kern:
         with self.db() as c:
             c.execute("SELECT 1 FROM konto LIMIT 1")
         frei = shutil.disk_usage(self.e["ordner"]).free
-        return {"ok": frei > PLATZ_RESERVE, "fassung": FASSUNG, "mail": bool(self.e["smtp"]) and self.post_gut, "frei_gb": round(frei / 1e9, 1)}
+        return {"ok": frei > PLATZ_RESERVE, "fassung": FASSUNG, "mail": bool(self.e["smtp"]) and self.post_gut, "frei_gb": round(frei / 1e9, 1), "gesichert_vor_tagen": self._gesichert()}
+
+    def _gesichert(self):
+        """Alter der letzten gelungenen Sicherung in Tagen, None: noch nie."""
+        try:
+            return round(max(0, self.uhr() - os.path.getmtime(os.path.join(self.e["ordner"], "gesichert"))) / TAG, 1)
+        except FileNotFoundError:
+            return None
 
     def post_senden(self, senden=None):
         """Verschickt wartende Codes. Abgelaufene fallen weg, ein Fehler wird später nochmals versucht."""
@@ -748,6 +784,10 @@ class Kern:
                     os.replace(os.path.join(da, n + ".neu"), os.path.join(da, n))
             for n in set(os.listdir(da)) - namen:
                 os.unlink(os.path.join(da, n))
+        marke = os.path.join(self.e["ordner"], "gesichert")
+        with open(marke, "w"):
+            pass
+        os.utime(marke, (self.uhr(), self.uhr()))
         return ziel
 
 
@@ -875,10 +915,10 @@ class Bremse:
         self.schloss, self.minute, self.zahl, self.offen = threading.Condition(), 0, {}, {}
 
     @contextlib.contextmanager
-    def einer(self, wer):
-        """Höchstens JE_MENSCH grosse Uploads gleichzeitig je Konto, sonst füllt ein Mensch den Speicher. Weitere warten kurz."""
+    def einer(self, wer, hoechstens=JE_MENSCH, warten=30):
+        """So viele gleichzeitig und nicht mehr, weitere warten kurz. Ohne Zahl gilt es für grosse Uploads, sonst füllt ein Mensch den Speicher."""
         with self.schloss:
-            if not self.schloss.wait_for(lambda: self.offen.get(wer, 0) < JE_MENSCH, 30):
+            if not self.schloss.wait_for(lambda: self.offen.get(wer, 0) < hoechstens, warten):
                 raise Nein(429, "langsam")
             self.offen[wer] = self.offen.get(wer, 0) + 1
         try:
@@ -890,17 +930,18 @@ class Bremse:
                     del self.offen[wer]
                 self.schloss.notify_all()
 
-    def darf_netz(self, wer, art, hoechstens):
-        """Wie darf, aber ganze Netze zählen mit: Mit IPv6 hat jeder Anschluss Milliarden eigener Nummern (/64), ein Anbieter leicht viele davon (/48)."""
+    @staticmethod
+    def netze(wer):
+        """Mit IPv6 hat jeder Anschluss Milliarden eigener Nummern (/64), ein Anbieter leicht viele davon (/48)."""
         try:
             ip = ipaddress.ip_address(wer)
         except ValueError:
-            return self.darf(wer, art, hoechstens)
-        if ip.version == 4:
-            return self.darf(wer, art, hoechstens)
-        if ip.ipv4_mapped:
-            return self.darf(str(ip.ipv4_mapped), art, hoechstens)
-        return self.darf(f"{int(ip) >> 64:x}/64", art, hoechstens) and self.darf(f"{int(ip) >> 80:x}/48", art, hoechstens * 5)
+            return [wer]
+        ip = getattr(ip, "ipv4_mapped", None) or ip
+        return [str(ip)] if ip.version == 4 else [f"{int(ip) >> 64:x}/64", f"{int(ip) >> 80:x}/48"]
+
+    def darf_netz(self, wer, art, hoechstens):
+        return all(self.darf(n, art, hoechstens * (5 if n.endswith("/48") else 1)) for n in self.netze(wer))
 
     def darf(self, wer, art, hoechstens):
         with self.schloss:
@@ -914,7 +955,7 @@ class Bremse:
 class Annahme(BaseHTTPRequestHandler):
     server_version, sys_version = "TEIKEI", ""
     protocol_version = "HTTP/1.1"
-    timeout = 60
+    timeout = 15
     kern = bremse = None
 
     def log_message(self, *a):
@@ -936,7 +977,11 @@ class Annahme(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command != "HEAD":
             if datei:
-                shutil.copyfileobj(datei, self.wfile, 65536)
+                frist = time.monotonic() + FRIST_LANG
+                while stueck := datei.read(65536):
+                    if time.monotonic() > frist:
+                        raise TimeoutError
+                    self.wfile.write(stueck)
             else:
                 self.wfile.write(daten)
 
@@ -950,10 +995,20 @@ class Annahme(BaseHTTPRequestHandler):
         if n > hoechstens:
             raise Nein(413, "gross")
         self.gelesen = True
-        daten = self.rfile.read(n)
-        if len(daten) != n:
-            raise Nein(400, "abgebrochen")
-        return daten
+        frist, daten = time.monotonic() + (FRIST_KURZ if hoechstens <= MAX_JSON else FRIST_LANG), bytearray()
+        try:
+            while len(daten) < n:                        # die Frist gilt für alles zusammen, nicht für jedes Tröpfchen
+                rest = frist - time.monotonic()
+                if rest <= 0:
+                    raise TimeoutError
+                self.connection.settimeout(min(rest, self.timeout))
+                stueck = self.rfile.read1(min(65536, n - len(daten)))
+                if not stueck:
+                    raise Nein(400, "abgebrochen")
+                daten += stueck
+        finally:
+            self.connection.settimeout(self.timeout)
+        return bytes(daten)
 
     def json(self):
         try:
@@ -985,7 +1040,24 @@ class Annahme(BaseHTTPRequestHandler):
             if hasattr(inhalt, "close"):
                 inhalt.close()
 
-    do_GET = do_HEAD = do_POST = do_PUT = do_DELETE = do_OPTIONS = handle_any
+    def einlass(self):
+        """Ohne Anmeldung wenige Anfragen gleichzeitig je Anschluss, sonst hält einer alle anderen draussen."""
+        wer = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[-1].strip()
+        kopf = self.headers.get("Authorization", "")
+        self.ich = None
+        if kopf.startswith("Bearer ") and self.command != "OPTIONS":
+            with contextlib.suppress(Nein):
+                self.ich = self.kern.wer(kopf[7:].strip())
+        platz = ("konto " + self.ich["id"], JE_KONTO) if self.ich else (self.bremse.netze(wer)[0], JE_ANSCHLUSS)
+        try:
+            with self.bremse.einer("offen " + platz[0], platz[1], 3):
+                self.handle_any()
+        except Nein as n:
+            self.close_connection = True
+            with contextlib.suppress(ConnectionError, TimeoutError):
+                self.antwort(n.zahl, {"ok": False, "fehler": n.grund})
+
+    do_GET = do_HEAD = do_POST = do_PUT = do_DELETE = do_OPTIONS = einlass
 
     def weg(self):
         k, m = self.kern, "GET" if self.command == "HEAD" else self.command
@@ -1041,7 +1113,9 @@ class Annahme(BaseHTTPRequestHandler):
         # Ab hier nur mit Anmeldung
         kopf = self.headers.get("Authorization", "")
         wort = kopf[7:].strip() if kopf.startswith("Bearer ") else ""
-        ich = k.wer(wort)
+        ich = self.ich
+        if not ich:
+            raise Nein(401, "anmelden")
         if t == ["ich"] and m == "GET":
             return gut(k.ich(ich))
         if t == ["ich"] and m == "DELETE":

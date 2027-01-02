@@ -3,7 +3,7 @@ Erstellt über: Konto teikeibrain2 (KI-Assistenz Claude, Claude Code), 01.01.202
 
 # Kleiner Server fürs Netzwerk
 
-**Stand 01.01.2027, Fassung 0.2: gebaut und auf einem Übungsserver erprobt, nicht in Betrieb.** Eine unabhängige Prüfung fand in Fassung 0.1 sieben Schwächen, sie sind hier behoben; die Nachprüfung steht aus. Bestellt ist nichts. Echte Menschen und echte Fotos kommen erst hinein, wenn eine Fachperson für Datenschutz draufgeschaut hat.
+**Stand 01.01.2027, Fassung 0.3: gebaut und auf einem Übungsserver erprobt, nicht in Betrieb.** Eine unabhängige Prüfung fand in Fassung 0.1 sieben Schwächen, sie sind behoben; die letzten drei Punkte der Nachprüfung stecken in 0.3, ihr Urteil steht aus. Bestellt ist nichts. Echte Menschen und echte Fotos kommen erst hinein, wenn eine Fachperson für Datenschutz draufgeschaut hat.
 
 Er macht, was das Wiki nicht kann, mit einer Anmeldung für alles:
 
@@ -29,7 +29,7 @@ Danach auf dem Server `sudo teikei-server` mit:
 
 **Neue Fassungen kommen nie von selbst.** Ein Mensch nennt die Kennung der geprüften Fassung, nur genau die wird installiert. So bestimmt niemand über den Server, nur weil er hier auf `main` schreiben darf. Vor dem Tausch laufen die Prüfungen eingesperrt, ohne Daten, Netz und Passwort. Startet die neue Fassung nicht, kommen die vorherige und ihre Datenbank zurück. Die Kennung rechnet jeder selbst nach:
 
-    sha256sum kern.py verwaltung.html geologica.woff2 test_kern.py | sha256sum | cut -c1-20
+    sha256sum kern.py verwaltung.html geologica.woff2 test_kern.py | sha256sum
 
 Sicherheitsflicken von Ubuntu kommen weiter jede Nacht von selbst.
 
@@ -55,15 +55,16 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 | `GET`, `DELETE /api/fotos/<id>` | Bild holen (mit Kopfzeile, darum im Browser als Blob zeigen), eigenes löschen |
 | `PUT`, `DELETE /api/fotos/<id>/sperre` | sperren, zurücknehmen (nur die eigene Sperre; sichtbar wird es erst, wenn alle zurückgenommen sind) |
 | `GET`, `POST /api/nachrichten` | lesen, als gelesen merken: `foto-gesperrt`, `seite-eingereicht`, `seite-oeffentlich`, `seite-zurueckgegeben`, `seite-zurueckgezogen`. In `text` steht der Satz des Admins, falls es einen gibt |
-| `GET /stand` | läuft er, geht Mail hinaus (eigene Probe alle zehn Minuten), wie viel Platz ist frei |
+| `GET /stand` | läuft er, geht Mail hinaus (eigene Probe alle zehn Minuten), wie viel Platz ist frei, wie alt ist die letzte Sicherung |
 
 ## Schutz
 
 - Gespeichert sind Name, Mailadresse, wer eingeladen hat, und was jemand selbst hochlädt. Kein Protokoll über Besuche, keine Internetadressen.
 - Anmeldungen, Einladungen und Codes liegen nur als Abdruck in der Datenbank. Ein Code steht bis zum Versand, höchstens eine Stunde, lesbar in der Post.
 - Niemand kann andere aussperren: Es gibt keine Sperre nach falschen Codes (zwölf Ziffern, Raten lohnt sich nie), und wer für fremde Adressen Codes bestellt, verhindert keine Anmeldung.
+- Langsame oder sehr viele Anfragen eines Anschlusses halten die anderen nicht auf: 20 gleichzeitig ohne Anmeldung, zehn Sekunden für kurze Anfragen, fünf Minuten für Dateien.
 - Fotos zeichnet der Server neu. Ort, Zeit und Gerät fallen weg. Ein gesperrtes Foto nimmt er auch verkleinert oder neu gespeichert nicht mehr an, in keinem Album. Zugeschnitten oder stark verändert erkennt er es nicht. Er vergleicht Bilder, keine Gesichter.
-- Seiten von Menschen können nichts ausführen und nichts hinaussenden, der Admin sieht dasselbe wie alle. Täuschen kann eine Seite noch mit Text, Bild und gewöhnlichen Links: Darauf achtet der Mensch, der sie freigibt.
+- Seiten von Menschen können nichts ausführen und nichts hinaussenden, der Admin sieht sie vor der Freigabe wie am Rechner, wie am Handy und als Liste mit allem Text und allen Links, auch dem, was erst später erscheint. Täuschen kann eine Seite noch mit Text, Bild und gewöhnlichen Links: Darauf achtet der Mensch, der sie freigibt.
 - Wer sein Konto löscht, nimmt Seiten und Fotos mit. Was jemand gesperrt hat, bleibt gesperrt. In den Sicherungen steht Gelöschtes noch 14 Tage, dann ist es weg.
 - Beim Zurückspielen gelten Sperren, Löschungen, Rückzüge und Rechte aus neueren Ständen weiter. Ist der Server samt Platte verloren, fehlt, was seit der letzten Nacht dazukam, auch Sperren: dann zuerst die Menschen fragen, bevor Alben wieder offen sind.
 
@@ -77,7 +78,7 @@ Antworten sind JSON mit `ok`, bei einem Nein mit `fehler`. Angemeldet heisst: Ko
 
 ## Prüfen
 
-`python3 -B test_kern.py` (33 Prüfungen, rund zehn Sekunden, braucht Pillow). Auf dem Übungsserver erprobt am 01.01.2027: Einrichten zweimal, erste Person, stille Seite aus der Werkstatt, Fassung ohne und mit falscher Kennung, ausspähende, fehlerhafte und nicht startende Fassung, Sichern, Zurückspielen auf denselben und auf einen leeren Server. Mail nur nachgestellt.
+`python3 -B test_kern.py` (34 Prüfungen, rund zwanzig Sekunden, braucht Pillow). Auf dem Übungsserver erprobt am 01.01.2027: Einrichten zweimal, erste Person, stille Seite aus der Werkstatt, Fassung ohne und mit falscher Kennung, ausspähende, fehlerhafte und nicht startende Fassung, Sichern, Zurückspielen auf denselben und auf einen leeren Server. Mail nur nachgestellt.
 
 Die Ansicht für Admins: `node pruefen_verwaltung.js` (Handy, Rechner, hell, dunkel, ohne Netz).
 Die Schrift `geologica.woff2` ist frei (SIL Open Font License 1.1), © The Geologica Project Authors.
