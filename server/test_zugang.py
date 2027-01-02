@@ -324,7 +324,106 @@ class Zugang(Basis):
         self.zeit += Z.WARTEN + 60
         self.assertTrue(self.mailcode("anna")["halb"], "der Dieb kommt nicht hinein")
 
+    def test_auch_wer_schon_drin_ist_beendet_fremde_hilfe(self):
+        self.mensch("admin", True)
+        w = self.mensch("anna")
+        g, d = self.passkey(w)
+        for art in ("schluessel", "not"):
+            self.ruf("POST", "/api/zugang/hilfe", {}, self.mailcode("anna")["schluessel"])
+            self.ruf("POST", f"/api/menschen/{g.mensch.decode()}/hilfe", {"ja": True}, self.neu_stark("admin"))
+            self.assertEqual(self.ruf("GET", "/api/zugang", wort=w)[1]["hilfe"], "laeuft", "«Mein Zugang» zeigt es")
+            self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": art, **(g.zeigen(self.frage(w)) if art == "schluessel" else {"code": d["notcodes"][0]})}, w)[0], 200)
+            self.assertEqual(self.ruf("GET", "/api/zugang", wort=w)[1]["hilfe"], "")
+        self.assertIn("hilfe-ende", [x["art"] for x in self.ruf("GET", "/api/ich/verlauf", wort=w)[1]["verlauf"]])
+        self.zeit += Z.WARTEN + 60
+        self.assertTrue(self.mailcode("anna")["halb"])
+        self.assertEqual(self.ruf("GET", "/api/ich", wort=w)[0], 200)
+
+    def test_raten_ueber_monate_und_ohne_den_menschen_auszusperren(self):
+        kz = "k" * 24
+        w = self.mensch("anna")
+        g = self.stark(w)
+        nc = self.ruf("POST", "/api/zugang/notcodes", {}, w)[1]["notcodes"]
+        eigen = self.mailcode("anna", kennzeichen=kz)["schluessel"]
+        self.zeit += 60
+        self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "app", "code": Z.app_code(g, int(self.zeit // 30))}, eigen)[0], 200)
+        self.briefe()
+        geraten, gemeldet = 0, 0
+        for _ in range(20 * 24):
+            dieb = self.mailcode("anna", kennzeichen="d" * 24)["schluessel"]
+            for _ in range(11):
+                if self.ruf("POST", "/api/bestaetigen", {"art": "app", "code": "x"}, dieb)[0] != 401:
+                    break
+                geraten += 1
+            gemeldet += self.briefe().count(("anna", "geraten"))
+            self.zeit += 3601
+        self.assertEqual((geraten, gemeldet), (50, 1))
+        self.assertIn("geraten", [x["art"] for x in self.ruf("GET", "/api/ich/verlauf", wort=eigen)[1]["verlauf"]])
+        # Der Mensch selbst: am bekannten Gerät mit der App, anderswo mit dem Notfallcode
+        b = self.mailcode("anna", kennzeichen=kz)["schluessel"]
+        self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "app", "code": Z.app_code(g, int(self.zeit // 30))}, b)[0], 200)
+        b = self.mailcode("anna", kennzeichen="n" * 24)["schluessel"]
+        self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "app", "code": Z.app_code(g, int(self.zeit // 30) + 1)}, b)[0], 429)
+        self.assertEqual(self.ruf("POST", "/api/bestaetigen", {"art": "not", "code": nc[0]}, b)[0], 200)
+
+    def test_admin_nie_nur_mit_dem_postfach(self):
+        a, w = self.mensch("admin", True), self.mensch("anna")
+        kid = self.ruf("GET", "/api/ich", wort=w)[1]["id"]
+        rolle = lambda x: self.ruf("GET", "/api/ich", wort=x)[1]["rolle"]      # noqa: E731
+        self.assertEqual(self.ruf("PUT", "/api/menschen/" + kid, {"rolle": "admin"}, a)[1]["fehler"], "schritt-fehlt")
+        g = self.stark(w)
+        self.assertEqual(self.ruf("PUT", "/api/menschen/" + kid, {"rolle": "admin"}, a)[0], 200)
+        self.assertEqual(self.ruf("DELETE", "/api/zugang/app", wort=w)[1]["fehler"], "admin-schritt", "den letzten Schritt gibt ein Admin nicht ab")
+        self.assertTrue(g)
+        with self.k.db() as c:
+            self.k._faktoren_weg(c, kid)
+        w = self.mailcode("anna")["schluessel"]
+        self.stark(w)
+        self.assertEqual((rolle(w), self.ruf("GET", "/api/menschen", wort=w)[0]), ("mitglied", 403), "nach dem Zurücksetzen gibt ein anderer Admin die Rechte neu")
+        # Mit der Einladung eingeloggt, zweiter Schritt erst später von einer anderen Anmeldung: kein Admin
+        m, e = "cem@beispiel.test", self.k.einladen(rolle="admin")
+        self.ruf("POST", "/api/anmelden", {"mail": m, "code": self.k.code(m, selbst=True), "einladung": e, "name": "Cem"})
+        w = self.mailcode("cem")["schluessel"]
+        self.stark(w)
+        self.assertEqual(rolle(w), "mitglied")
+        # Eine neue Einladung geht auch, wenn es das Konto schon gibt
+        d = self.mailcode("cem", einladung=self.k.einladen(rolle="admin"))
+        self.assertEqual((d["halb"], rolle(d["schluessel"])), (True, "admin"))
+        self.mensch("dora")
+        w = self.mailcode("dora", einladung=self.k.einladen(rolle="admin"))["schluessel"]
+        self.stark(w)
+        self.assertEqual((rolle(w), self.ruf("GET", "/api/menschen", wort=w)[0]), ("admin", 200))
+
     # --- Mailadresse und Profil
+    def test_geaenderte_mailadresse_zurueckholen(self):
+        w = self.mensch("anna")
+        worte = []
+        for neu in ("dieb@beispiel.test", "dieb2@beispiel.test"):
+            self.ruf("POST", "/api/ich/mail", {"mail": neu}, w)
+            self.ruf("PUT", "/api/ich/mail", {"code": self.post_code(neu)}, w)
+        with self.k.db() as c:
+            worte = [json.loads(z["daten"])["_wort"] for z in c.execute("SELECT daten FROM post WHERE art='mail-neu' ORDER BY id")]
+            self.assertFalse([z for z in c.execute("SELECT * FROM aufgabe") if worte[0] in tuple(z)], "nur als Abdruck")
+        for falsch in ("", "x", None, 5):
+            self.assertIn(self.ruf("POST", "/api/mail-zurueck", {"wort": falsch})[0], (400, 404))
+        self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": worte[0]}, kopf={"Origin": "https://boese.test"})[0], 403)
+        self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": worte[0]})[0], 200)
+        self.assertEqual(self.ruf("GET", "/api/ich", wort=w)[0], 401, "alle Geräte abgemeldet")
+        for x in worte:
+            self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": x})[0], 404)
+        w = self.mailcode("anna")["schluessel"]
+        self.assertEqual(self.ruf("GET", "/api/ich", wort=w)[1]["mail"], "anna@beispiel.test")
+        self.ruf("POST", "/api/ich/mail", {"mail": "neu@beispiel.test"}, w)
+        self.ruf("PUT", "/api/ich/mail", {"code": self.post_code("neu@beispiel.test")}, w)
+        with self.k.db() as c:
+            wort = json.loads(c.execute("SELECT daten FROM post WHERE art='mail-neu' ORDER BY id DESC").fetchone()[0])["_wort"]
+        self.zeit += Z.ZURUECK + 1
+        self.assertEqual(self.ruf("POST", "/api/mail-zurueck", {"wort": wort})[0], 404, "nach sieben Tagen vorbei")
+
+    def test_halbe_zeichen_sind_ein_falsches_format(self):
+        for weg, d in (("anmelden", b'{"mail":"a@b.ch","code":"1","einladung":"\\ud800"}'), ("oauth/weiter", b'{"client_id":"\\udfff"}')):
+            self.assertEqual(self.ruf("POST", "/api/" + weg, d)[0], 400)
+
     def test_mailadresse_aendern(self):
         w, _ = self.mensch("anna"), self.mensch("bert")
         self.briefe()
@@ -601,6 +700,22 @@ class Zugang(Basis):
                 self.assertIn(teil, p)
             self.assertEqual((h["Strict-Transport-Security"], h["Set-Cookie"], h["Referrer-Policy"]), ("max-age=31536000", None, "no-referrer"))
         self.assertEqual(self.ruf("GET", "/willkommen.webp", roh=True)[2]["Content-Type"], "image/webp")
+
+    def test_stil_steht_nie_als_text_in_der_seite(self):
+        seite = """<!doctype html><html><head><title>T</title><style>style{display:block!important} p::after{content:'aus dem Stil'}</style></head><body>
+        <p>Hallo</p><style media="(max-width: 600px)">p{color:red}</style><svg><style><![CDATA[.s{fill:red}]]></style></svg><STYLE id=x>*{display:block}</STYLE ></body></html>"""
+        aus = K.stile_heraus(seite)
+        self.assertNotIn("<style", aus.lower())
+        stil = base64.b64decode(aus.split(K.VERWEIS)[1].split('"')[0]).decode()
+        self.assertIn("@media (max-width: 600px){p{color:red}}", stil)
+        self.assertNotIn("CDATA", stil)
+        w = self.mensch("anna")
+        self.assertEqual(self.ruf("PUT", "/api/seiten/hof", seite.encode(), w)[0], 200)
+        leser = K._Lesen()
+        leser.feed(aus)
+        self.assertEqual((leser.aktiv, "aus dem Stil" in leser.inhalt()["texte"]), (False, True), "die Textliste liest den Stil weiter")
+        for boese in ("<svg><![CDATA[sichtbar]]></svg>", "<p><![cdata[x]]></p>", '<link rel="stylesheet" href="https://x.test/a.css">', '<link rel="stylesheet" href="data:text/css,p{}">', "<sty<style></style>le x", f'<link rel="stylesheet" href="{K.VERWEIS}***">'):
+            self.assertEqual(self.ruf("PUT", "/api/seiten/hof", seite.replace("<p>Hallo</p>", boese).encode(), w)[0], 400, boese)
 
     def test_textliste_zeigt_auch_verstecktes(self):
         seite = r'''<!doctype html><html><head><title>T</title><style>

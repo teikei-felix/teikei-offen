@@ -49,7 +49,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import briefe  # noqa: E402
 from zugang import FAKTOREN, FRISCH, STARK, TAG, Nein, OauthNein, Zugang, geraet_name  # noqa: E402
 
-FASSUNG = "0.4"
+FASSUNG = "0.5"
 GILT_ANMELDUNG = 28 * TAG        # Entscheid der Produktverantwortung: vier Wochen
 GILT_CODE = 60 * 60
 GILT_EINLADUNG = 30 * TAG
@@ -87,7 +87,7 @@ VERGEBEN = {"admin", "api", "teikei", "login", "anmelden", "stand", "wiki", "ago
 # Seiten von Menschen sind still: kein Skript, keine Verbindung, kein Formular, keine Weiterleitung von selbst. So sieht der Admin genau das,
 # was alle sehen, und die Seite kann nichts hinaussenden. Nur Bilder und Schrift dürfen aus dem Wiki kommen.
 SPERRE_SEITE = ("sandbox allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation; "
-                "default-src 'none'; style-src 'unsafe-inline'; img-src data: {wiki}; media-src data:; font-src data: {wiki}; "
+                "default-src 'none'; style-src 'unsafe-inline' data:; img-src data: {wiki}; media-src data:; font-src data: {wiki}; "
                 "form-action 'none'; base-uri 'none'; frame-ancestors {rahmen}")
 VERBOTEN = {"iframe", "frame", "frameset", "object", "embed", "applet", "base", "link", "form", "input", "textarea", "select", "portal"}
 
@@ -185,6 +185,25 @@ def entwertet(w):
     return re.sub(r"\\(?:([0-9a-fA-F]{1,6})\s?|(.))", eins, w, flags=re.S)
 
 
+STIL = re.compile(r"<style(?=[\s/>])([^>]*)>(.*?)(?:</style\s*>|\Z)", re.S | re.I)
+VERWEIS = "data:text/css;charset=utf-8;base64,"
+
+
+def stile_heraus(text):
+    """Alle Stile in einem Verweis vor dem Ende des Kopfs. Ein Stil-Block liesse sich sonst mit seinem eigenen Inhalt als sichtbarer Text auf die Seite stellen."""
+    stuecke = []
+    for m in STIL.finditer(text):
+        nur, stil = re.search(r"\bmedia\s*=\s*(\"[^\"{};]*\"|'[^'{};]*'|[^\s\"'{};]+)", m[1], re.I), re.sub(r"<!\[CDATA\[|\]\]>", "", m[2])
+        stuecke.append(f"@media {nur[1].strip(chr(34) + chr(39))}{{{stil}}}" if nur else stil)
+    alle = "\n".join(stuecke)
+    ohne = STIL.sub("", text)
+    if not alle.strip():
+        return ohne
+    verweis = f'<link rel="stylesheet" href="{VERWEIS}{base64.b64encode(alle.encode()).decode()}">'
+    i = re.search(r"</head\s*>|<body\b", ohne, re.I)
+    return ohne[:i.start()] + verweis + ohne[i.start():] if i else ohne.replace(">", ">" + verweis, 1)
+
+
 class _Lesen(HTMLParser):
     """Titel und Stammdaten (script id="stammdaten") aus einer gesicherten Seite der Werkstatt."""
 
@@ -195,6 +214,12 @@ class _Lesen(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {n: w or "" for n, w in attrs}
+        if tag == "link" and set(a) == {"rel", "href"} and a["rel"] == "stylesheet" and a["href"].startswith(VERWEIS):      # so legt der Server die Stile selbst ab
+            try:
+                self.stil += "\n" + base64.b64decode(a["href"][len(VERWEIS):], validate=True).decode()
+            except ValueError:
+                self.aktiv = True
+            return
         # Die eigentliche Sperre ist SPERRE_SEITE. Hier geht es darum, dass niemand eine Seite einreicht, die dann nicht funktioniert.
         if (tag in VERBOTEN or tag == "script" and a.get("type", "").strip().lower() != "application/json" or tag == "meta" and "http-equiv" in a
                 or any(n.startswith("on") or n == "srcdoc" or re.sub(r"[\x00-\x20]", "", w).lower().startswith(("javascript:", "vbscript:", "data:text")) for n, w in a.items())):
@@ -398,13 +423,21 @@ class Kern(Zugang):
                 c.execute("INSERT INTO konto(id,mail,name,rolle,zeit,eingeladen_von) VALUES(?,?,?,?,?,?)", (kid, mail, name, e["rolle"], jetzt, e["von"]))
                 c.execute("DELETE FROM einladung WHERE abdruck=?", (e["abdruck"],))
             else:
-                kid = k["id"]
+                kid, e = k["id"], self._einladung(c, einladung)
                 self._hilfe_wirkt(c, kid)
+                if e and e["rolle"] == "admin" and c.execute("SELECT 1 FROM konto WHERE id=? AND rolle<>'admin'", (kid,)).fetchone():      # auch wer schon dabei ist, wird mit so einem Link Admin
+                    c.execute("UPDATE konto SET rolle='admin' WHERE id=?", (kid,))
+                    c.execute("DELETE FROM einladung WHERE abdruck=?", (e["abdruck"],))
+                    self._ereignis(c, kid, "rolle-admin", wer=e["von"] or kid)
+                else:
+                    e = None
             if sprache in ("de", "en"):
                 c.execute("UPDATE konto SET sprache=? WHERE id=?", (sprache, kid))
             self._sitzungen_weg(c, "bis<?", (jetzt,))
             hat = self._hat(c, kid)
-            wort, bis, _ = self._sitzung_neu(c, kid, geraet_name(agent), kennzeichen, bleiben is not False, halb=bool(hat))
+            wort, bis, sid = self._sitzung_neu(c, kid, geraet_name(agent), kennzeichen, bleiben is not False, halb=bool(hat))
+            if e and e["rolle"] == "admin" and not hat:
+                c.execute("UPDATE konto SET anwaerter=? WHERE id=?", (sid, kid))      # gilt erst, wenn genau diese Anmeldung den zweiten Faktor einrichtet
         return {"schluessel": wort, "bis": int(bis), "halb": bool(hat), **({"faktoren": hat} if hat else {})}
 
     def _post_weg(self, c, mail):
@@ -489,6 +522,8 @@ class Kern(Zugang):
             self._admin(self._da(c, k))
             if kid == k["id"]:
                 raise Nein(409, "selbst")                # so bleibt immer mindestens ein Admin
+            if rolle == "admin" and c.execute("SELECT 1 FROM konto WHERE id=?", (kid,)).fetchone() and not self._hat(c, kid):
+                raise Nein(409, "schritt-fehlt")         # sonst würde Admin, wer nur das Postfach dieses Menschen hat
             if not c.execute("UPDATE konto SET rolle=? WHERE id=?", (rolle, kid)).rowcount:
                 raise Nein(404, "mensch")
             if rolle != "admin":                         # auch Einladungen mit mehr Rechten, die noch unterwegs sind
@@ -584,10 +619,11 @@ class Kern(Zugang):
                 raise Nein(400, "stammdaten") from None
         # Die Stammdaten gehören der Person: gemerkt sind sie, in der Seite, die alle sehen, stehen sie nicht
         text = re.sub(r"<script\b.*?</script\s*>", "", text, flags=re.S | re.I)
+        text = stile_heraus(text)
         nach = _Lesen()                                  # beim Herausschneiden darf nichts Verbotenes zusammenwachsen
         nach.feed(text)
         nach.close()
-        if nach.aktiv or "<script" in text.lower():
+        if nach.aktiv or "<script" in text.lower() or "<![cdata[" in text.lower() or re.search(r"<style[\s/>]", text, re.I):
             raise Nein(400, "skript")
         daten = text.encode()
         fassung = secrets.token_hex(16)
@@ -834,9 +870,9 @@ class Kern(Zugang):
 
     def _smtp(self, an, code, art="code", sprache="de", daten=None):
         e, m, daten = self.e, EmailMessage(), dict(daten or {})
-        ziel = daten.pop("_ziel", "")
+        ziel, wort = daten.pop("_ziel", ""), daten.pop("_wort", "")
         betreff, text, seite = briefe.brief(art, sprache, {**daten, **({"code": code} if code else {})},
-                                            {"konto": e["adresse"] + "/konto", "profil": ziel or e["adresse"] + "/konto", "hilfe": e["hilfe"].format(sprache=sprache), "logo": e["logo"]})
+                                            {"konto": e["adresse"] + "/konto", "profil": ziel or e["adresse"] + "/konto", "zurueck": f"{e['adresse']}/anmelden#zurueck={wort}", "hilfe": e["hilfe"].format(sprache=sprache), "logo": e["logo"]})
         absender = e.get("absender") or e["smtp_name"]
         m["From"], m["To"], m["Subject"] = f"TEIKEI <{absender}>", an, betreff
         m["Date"], m["Message-ID"] = formatdate(), make_msgid(domain=absender.partition("@")[2])
@@ -1154,6 +1190,7 @@ class Annahme(BaseHTTPRequestHandler):
     def json(self):
         try:
             d = json.loads(self.koerper(MAX_JSON) or b"{}")
+            json.dumps(d, ensure_ascii=False).encode()   # halbe Zeichen (einzelne Surrogate) gibt es in keinem Text
         except (ValueError, RecursionError):
             raise Nein(400, "format") from None
         if not isinstance(d, dict):
@@ -1246,7 +1283,7 @@ class Annahme(BaseHTTPRequestHandler):
         if m == "GET" and t == ["kosmos"]:
             return gut(k.kosmos())
         # Codes, Passkeys und der eigene Zugang nur auf der Seite des Servers selbst: So lernt niemand, seinen Code woanders einzugeben
-        nur_hier = t[0] in ("code", "anmelden", "schluessel", "bestaetigen", "oauth", "zugang", "geraete", "menschen") or t[0] == "ich" and (len(t) > 1 and t[1] in ("mail", "daten", "verlauf") or m == "DELETE")
+        nur_hier = t[0] in ("code", "anmelden", "schluessel", "bestaetigen", "oauth", "zugang", "geraete", "menschen", "mail-zurueck") or t[0] == "ich" and (len(t) > 1 and t[1] in ("mail", "daten", "verlauf") or m == "DELETE")
         if nur_hier and self.headers.get("Origin") not in (None, k.e["adresse"]):
             raise Nein(403, "herkunft")
         agent = self.headers.get("User-Agent", "")
@@ -1267,6 +1304,10 @@ class Annahme(BaseHTTPRequestHandler):
                 return gut(k.schluessel_frage(self.ich if d.get("ich") else None))
             if t == ["schluessel", "anmelden"]:
                 return gut(k.schluessel_anmelden(d, agent))
+        if m == "POST" and t == ["mail-zurueck"]:
+            if not self.bremse.darf_netz(wer, "zurueck", 10):
+                raise Nein(429, "langsam")
+            return gut(k.mail_zurueck(self.json().get("wort")))
         if m == "POST" and t == ["oauth", "weiter"]:
             return gut(k.oauth_weiter(self.json(), self.ich if self.ich and not self.ich["s_webseite"] else None))
         if m == "POST" and t == ["oauth", "abgang"]:
@@ -1479,6 +1520,8 @@ def main():
             with k.db() as c:
                 k._faktoren_weg(c, z["id"])
             print("Der zweite Schritt ist weg. Anmelden geht wieder mit dem Code aus der Mail, danach gleich einen neuen einrichten.")
+            if z["rolle"] == "admin":
+                print("Die Admin-Rechte sind damit weg. Neu geben: einladen --admin, und den Link beim Einloggen mit derselben Mailadresse benutzen.")
             return
         k.konto_loeschen(z)
         print("Gelöscht, mit allen Seiten und Fotos.")
